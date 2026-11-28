@@ -16,7 +16,7 @@
       "art": "res://tiles/tavern/actor/player_front-right.png",
       "walk": true,
       "walk_fps": 10.0,
-      "notes": "Seed 8301 walk v20. Front-right SE, front-left SW, back-left NW, back-right NE."
+      "notes": "Seed 8301 walk v20. Up NW, down SE, left SW, right NE. One screen tile per step."
     }
   ]
 }
