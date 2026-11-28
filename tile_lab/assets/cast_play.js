@@ -6,7 +6,8 @@
 (function () {
   "use strict";
 
-  const PLAY_HREF = "../play/index.html";
+  // Pages ships level_picker.html flat under tile_lab/, next to play/.
+  const PLAY_HREF = "./play/index.html";
 
   function $(id) {
     return document.getElementById(id);
