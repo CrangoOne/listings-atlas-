@@ -6,8 +6,8 @@
 (function () {
   "use strict";
 
-  // Pages ships level_picker.html flat under tile_lab/, next to play/.
-  const PLAY_HREF = "./play/index.html";
+  // New folder so the phone does not keep the previous broken play cache.
+  const PLAY_HREF = "./play5/index.html";
 
   function $(id) {
     return document.getElementById(id);
