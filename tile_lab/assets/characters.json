@@ -16,7 +16,7 @@
       "art": "res://tiles/tavern/actor/player_front-right.png",
       "walk": true,
       "walk_fps": 10.0,
-      "notes": "Locked FR walk v13bc only. FL and BL mirror that sheet. BR reuses it unflipped until those facing sheets exist."
+      "notes": "Seed 8301 walk v20. Front-right SE, front-left SW, back-left NW, back-right NE."
     }
   ]
 }

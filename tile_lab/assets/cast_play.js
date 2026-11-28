@@ -7,7 +7,7 @@
   "use strict";
 
   // New folder so the phone does not keep the previous broken play cache.
-  const PLAY_HREF = "./play6/index.html";
+  const PLAY_HREF = "./play7/index.html";
 
   function $(id) {
     return document.getElementById(id);
