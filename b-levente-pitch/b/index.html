@@ -60,8 +60,7 @@
     }
     .media {
       position: absolute; inset: 0;
-      background: #07090e center/cover no-repeat;
-      background-image: url("../assets/hero-kick-poster.jpg");
+      background: #07090e;
       overflow: hidden;
     }
     .media video {
@@ -73,10 +72,12 @@
       object-position: center 18%;
       filter: contrast(1.08) saturate(0.9) brightness(0.82);
     }
+    .media.is-still {
+      background: #07090e center/cover no-repeat;
+    }
     .media.is-still video { opacity: 0; pointer-events: none; }
     .media[data-shot="ring"] { background-image: url("../assets/hero-ring.jpg"); background-position: center 28%; }
     .media[data-shot="team"] { background-image: url("../assets/hero-team.jpg"); background-position: center 30%; }
-    .media[data-shot="pads"] { background-image: url("../assets/hero-kick-poster.jpg"); }
     .media[data-shot="pads"] video { object-position: center 35%; filter: contrast(1.05) saturate(0.85) brightness(0.78); }
     .wash {
       position: absolute; inset: 0;
