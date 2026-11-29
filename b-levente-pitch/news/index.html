@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/reel-player.css" />
   <style>
     :root {
       --bg: #0c0d12;
@@ -211,17 +210,6 @@
       display: block;
       background: #111;
     }
-    .reel-card .vid-play {
-      left: 50%;
-      right: auto;
-      top: 50%;
-      bottom: auto;
-      transform: translate(-50%, -50%);
-      color: #fff;
-      width: 3.6rem;
-      height: 3.6rem;
-    }
-    .reel-card .vid-play:hover { transform: translate(-50%, -50%) scale(1.06); }
     .reel-card .cap {
       position: absolute; left: 0; right: 0; bottom: 0;
       padding: 0.65rem 0.7rem;
@@ -359,42 +347,30 @@
 
     <section class="reels" aria-labelledby="reels-title">
       <div class="reels-head">
-        <h2 id="reels-title">Reels hier abspielen</h2>
+        <h2 id="reels-title">Action-Reels</h2>
         <a href="https://www.instagram.com/levente.bertalan/" target="_blank" rel="noopener">Alle auf IG ↗</a>
       </div>
       <div class="reels-grid">
-        <article class="reel-card" data-reel-player data-reel-autoplay="false">
-          <video muted loop playsinline preload="metadata" poster="../assets/hero-kick-poster.jpg">
+        <article class="reel-card">
+          <video autoplay muted loop playsinline preload="metadata" poster="../assets/hero-kick-poster.jpg">
             <source src="../assets/hero-kick-loop.mp4" type="video/mp4" />
           </video>
-          <button type="button" class="vid-play" data-state="paused" aria-label="Video abspielen">
-            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-          </button>
           <div class="cap">NYC Kick</div>
         </article>
-        <article class="reel-card" data-reel-player data-reel-autoplay="false">
-          <video muted loop playsinline preload="metadata" poster="../assets/hero-brooklyn-poster.jpg">
+        <article class="reel-card">
+          <video autoplay muted loop playsinline preload="metadata" poster="../assets/hero-brooklyn-poster.jpg">
             <source src="../assets/hero-brooklyn-loop.mp4" type="video/mp4" />
           </video>
-          <button type="button" class="vid-play" data-state="paused" aria-label="Video abspielen">
-            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-          </button>
           <div class="cap">Brooklyn</div>
         </article>
-        <article class="reel-card" data-reel-player data-reel-autoplay="false">
-          <video muted loop playsinline preload="metadata" poster="../assets/hero-pads-poster.jpg">
+        <article class="reel-card">
+          <video autoplay muted loop playsinline preload="metadata" poster="../assets/hero-pads-poster.jpg">
             <source src="../assets/hero-pads-loop.mp4" type="video/mp4" />
           </video>
-          <button type="button" class="vid-play" data-state="paused" aria-label="Video abspielen">
-            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-          </button>
           <div class="cap">Pads</div>
         </article>
       </div>
-      <p class="note">Echte In-Page-Wiedergabe (Play/Pause). Das Instagram-Embed darunter öffnet Reels nur auf Instagram.</p>
+      <p class="note">Stumme Autoplay-Loops aus @levente.bertalan. Das Instagram-Embed darunter öffnet Posts auf Instagram.</p>
     </section>
 
     <section class="posts" aria-labelledby="posts-title">
@@ -423,8 +399,6 @@
   <footer class="wrap">
     Shared News für Demos A, B, C, E · Quelle: instagram.com/levente.bertalan
   </footer>
-
-  <script src="../assets/reel-player.js"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const demo = (params.get("demo") || "a").toLowerCase();

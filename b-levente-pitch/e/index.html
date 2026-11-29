@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/reel-player.css" />
   <style>
     :root {
       --demo-accent: #e11d2e;
@@ -97,12 +96,6 @@
       overflow: hidden;
       pointer-events: none;
       z-index: 1;
-    }
-    .bg .vid-play {
-      pointer-events: auto;
-      color: #fff;
-      right: 1rem;
-      bottom: 1.25rem;
     }
     .bg::after { pointer-events: none; }
     .bg video {
@@ -239,14 +232,10 @@
   </div>
 
   <header class="hero">
-    <div class="bg" data-reel-player>
-      <video id="hero-video" muted loop playsinline preload="metadata" poster="../assets/hero-nyc-poster.jpg">
+    <div class="bg">
+      <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="../assets/hero-nyc-poster.jpg">
         <source src="../assets/hero-nyc-loop.mp4" type="video/mp4" />
       </video>
-      <button type="button" class="vid-play" data-state="paused" aria-label="Video abspielen">
-        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-      </button>
     </div>
     <div class="slash" aria-hidden="true"></div>
     <div class="stack">
@@ -266,6 +255,5 @@
       <a class="cta" id="news" href="mailto:trainwith@b-levente.at">Kontakt</a>
     </div>
   </header>
-  <script src="../assets/reel-player.js"></script>
 </body>
 </html>

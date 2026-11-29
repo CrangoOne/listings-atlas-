@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/reel-player.css" />
   <style>
     :root {
       --demo-accent: #c9a14a;
@@ -73,6 +72,7 @@
         padding: 0.55rem 1rem;
       }
     }
+
     .hero {
       position: relative;
       min-height: 100svh;
@@ -87,21 +87,87 @@
       width: min(52vw, 560px);
       background: #0c0c0e;
       overflow: hidden;
-      pointer-events: none;
-      z-index: 1;
+      z-index: 3;
+      touch-action: pan-y;
     }
-    .hero-media .vid-play {
-      pointer-events: auto;
-      color: var(--gold);
-      right: 1rem;
-      bottom: 1.25rem;
-    }
-    .hero-media video {
+    .hero-media video,
+    .hero-media .slide-still {
+      position: absolute; inset: 0;
       width: 100%; height: 100%;
       object-fit: cover;
       object-position: center 18%;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      pointer-events: none;
+    }
+    .hero-media video.is-active,
+    .hero-media .slide-still.is-active {
+      opacity: 1;
+    }
+    .hero-media[data-shot="kick"] video[data-shot="kick"],
+    .hero-media[data-shot="pads"] video[data-shot="pads"] {
       filter: grayscale(1) contrast(1.12) brightness(0.95);
     }
+    .hero-media[data-shot="pads"] video[data-shot="pads"] {
+      filter: grayscale(1) contrast(1.08) brightness(0.9);
+      object-position: center 35%;
+    }
+
+    .media-slider {
+      position: absolute;
+      z-index: 4;
+      right: 1rem;
+      left: auto;
+      bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: system-ui, sans-serif;
+      font-size: 0.72rem;
+      color: var(--mute);
+      pointer-events: auto;
+    }
+    .hero-media .media-slider {
+      /* sits on the video panel */
+    }
+    .media-slider .track {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.25rem;
+      border: 1px solid rgba(201, 161, 74, 0.35);
+      border-radius: 999px;
+      background: rgba(12, 12, 14, 0.72);
+      backdrop-filter: blur(8px);
+    }
+    .media-slider button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--paper);
+      border-radius: 999px;
+      padding: 0.4rem 0.8rem;
+      font: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .media-slider button[aria-pressed="true"] {
+      background: var(--gold);
+      color: #111;
+      font-weight: 600;
+    }
+    .media-slider .dots {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .media-slider .dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 999px;
+      background: rgba(244, 240, 230, 0.35);
+    }
+    .media-slider .dot.is-on { background: var(--gold); }
+
     .hero-shade {
       position: absolute; inset: 0;
       background:
@@ -112,7 +178,7 @@
     }
     .nav, .hero-copy { z-index: 3; }
     .nav {
-      position: relative; z-index: 2;
+      position: relative;
       display: flex; justify-content: space-between; align-items: center;
       width: min(1120px, calc(100% - 2rem));
       margin: 1rem auto 0;
@@ -126,7 +192,7 @@
     .nav-links a:hover { color: var(--paper); }
 
     .hero-copy {
-      position: relative; z-index: 2;
+      position: relative;
       align-self: end;
       width: min(1120px, calc(100% - 2rem));
       margin: 0 auto 3rem;
@@ -252,8 +318,6 @@
     @media (max-width: 720px) {
       .nav-links { gap: 0.8rem; font-size: 0.75rem; }
       .fact-grid { grid-template-columns: 1fr; }
-
-      /* Stack: clear kick photo on top, copy below — readable on phones */
       .hero {
         min-height: auto;
         padding-top: calc(5.75rem + env(safe-area-inset-top, 0px));
@@ -269,12 +333,18 @@
         height: min(52svh, 420px);
         margin: 0;
       }
-      .hero-media video {
+      .hero-media video,
+      .hero-media .slide-still {
         filter: grayscale(1) contrast(1.12) brightness(1.05);
         object-position: center 15%;
       }
-      .hero-shade {
-        display: none;
+      .hero-shade { display: none; }
+      .hero-media .media-slider {
+        position: absolute;
+        left: 50%;
+        right: auto;
+        bottom: 0.85rem;
+        transform: translateX(-50%);
       }
       .nav {
         grid-row: 1;
@@ -299,10 +369,9 @@
     @media (prefers-reduced-motion: reduce) {
       .hero-copy { animation: none; }
       .hero-media video { display: none; }
-      .hero-media {
-        background: transparent center bottom / contain no-repeat;
-        background-image: url("../assets/hero-kick-poster.jpg");
-        filter: grayscale(1) contrast(1.08);
+      .hero-media .slide-still {
+        opacity: 1;
+        background: center/cover no-repeat url("../assets/hero-kick-poster.jpg");
       }
     }
   </style>
@@ -320,16 +389,27 @@
   </div>
 
   <header class="hero">
-    <div class="hero-media" data-reel-player>
-      <video id="hero-video" muted loop playsinline preload="metadata" poster="../assets/hero-kick-poster.jpg">
+    <div class="hero-media" id="hero-media" data-shot="kick" aria-hidden="true">
+      <video class="is-active" data-shot="kick" muted loop playsinline autoplay preload="metadata" poster="../assets/hero-kick-poster.jpg">
         <source src="../assets/hero-kick-loop.mp4" type="video/mp4" />
       </video>
-      <button type="button" class="vid-play" data-state="paused" aria-label="Video abspielen">
-        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-      </button>
+      <video data-shot="pads" muted loop playsinline preload="metadata" poster="../assets/hero-pads-poster.jpg">
+        <source src="../assets/hero-pads-loop.mp4" type="video/mp4" />
+      </video>
+      <div class="slide-still" aria-hidden="true"></div>
+      <div class="media-slider" aria-label="Medien wählen">
+        <div class="track" role="group">
+          <button type="button" data-shot="kick" aria-pressed="true">Kick</button>
+          <button type="button" data-shot="pads" aria-pressed="false">Pads</button>
+        </div>
+        <div class="dots" aria-hidden="true">
+          <span class="dot is-on" data-shot="kick"></span>
+          <span class="dot" data-shot="pads"></span>
+        </div>
+      </div>
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
+
     <nav class="nav" aria-label="Hauptnavigation">
       <a class="nav-brand" href="./">Levente B.</a>
       <div class="nav-links">
@@ -429,6 +509,49 @@
       </p>
     </div>
   </section>
-  <script src="../assets/reel-player.js"></script>
+
+  <script>
+    const media = document.getElementById("hero-media");
+    const videos = [...media.querySelectorAll("video")];
+    const buttons = [...document.querySelectorAll(".media-slider button")];
+    const dots = [...document.querySelectorAll(".media-slider .dot")];
+    const order = ["kick", "pads"];
+    let index = 0;
+
+    function setShot(shot) {
+      index = Math.max(0, order.indexOf(shot));
+      media.dataset.shot = shot;
+      videos.forEach((v) => {
+        const on = v.dataset.shot === shot;
+        v.classList.toggle("is-active", on);
+        if (on) {
+          v.muted = true;
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      });
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.shot === shot)));
+      dots.forEach((d) => d.classList.toggle("is-on", d.dataset.shot === shot));
+    }
+
+    buttons.forEach((btn) => btn.addEventListener("click", () => setShot(btn.dataset.shot)));
+
+    // Light swipe on the media panel (phone)
+    let startX = null;
+    media.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+    media.addEventListener("pointerup", (e) => {
+      if (startX == null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) < 40) return;
+      const next = dx < 0 ? Math.min(order.length - 1, index + 1) : Math.max(0, index - 1);
+      setShot(order[next]);
+    });
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShot("kick");
+    }
+  </script>
 </body>
 </html>

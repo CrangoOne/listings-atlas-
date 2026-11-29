@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/reel-player.css" />
   <style>
     :root {
       --demo-accent: #8eacc2;
@@ -63,15 +62,6 @@
       position: absolute; inset: 0;
       background: #07090e;
       overflow: hidden;
-    }
-    .media .vid-play {
-      right: max(1rem, calc(50% - min(26vw, 280px) + 1rem));
-      bottom: 8vh;
-      color: var(--warm);
-    }
-    .media.is-still .vid-play { display: none; }
-    @media (max-width: 640px) {
-      .media .vid-play { right: 1rem; bottom: 1rem; }
     }
     .media video {
       position: absolute;
@@ -340,9 +330,10 @@
   </div>
 
   <header class="hero">
-    <div class="media" id="hero-media" data-shot="kick" data-reel-player>
+    <div class="media" id="hero-media" data-shot="kick">
       <video
         id="hero-video"
+        autoplay
         muted
         loop
         playsinline
@@ -358,10 +349,6 @@
         />
       </video>
       <div class="wash" aria-hidden="true"></div>
-      <button type="button" class="vid-play" data-state="paused" aria-label="Video abspielen">
-        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-      </button>
     </div>
 
     <div class="photo-pick" aria-label="Hintergrund wählen">
@@ -471,12 +458,9 @@
     Personal Brand Demo · Gym nur als Link:
     <a href="https://tae-kibo.at/" target="_blank" rel="noopener">tae-kibo.at</a>
   </footer>
-
-  <script src="../assets/reel-player.js"></script>
   <script>
     const media = document.getElementById("hero-media");
     const video = document.getElementById("hero-video");
-    const playBtn = media.querySelector(".vid-play");
     const source = video.querySelector("source");
     const buttons = [...document.querySelectorAll(".photo-pick button")];
 
@@ -497,13 +481,9 @@
           video.load();
         }
         video.muted = true;
-        video.play().then(() => window.bleventeReelPlayer.sync(playBtn, video)).catch(() => {
-          video.pause();
-          window.bleventeReelPlayer.sync(playBtn, video);
-        });
+        video.play().catch(() => {});
       } else {
         video.pause();
-        window.bleventeReelPlayer.sync(playBtn, video);
       }
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.shot === shot)));
     }
@@ -514,6 +494,8 @@
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShot("team");
+    } else {
+      video.play().catch(() => setShot("team"));
     }
   </script>
 </body>
