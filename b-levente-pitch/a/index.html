@@ -119,6 +119,23 @@
       filter: grayscale(1) contrast(1.08) brightness(0.9);
       object-position: center 35%;
     }
+    /* Soft dissolve into page black — same seamless feel as the cutout */
+    .reel-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      background:
+        radial-gradient(ellipse 78% 72% at 50% 42%, transparent 42%, rgba(12, 12, 14, 0.55) 78%, var(--bg) 100%),
+        linear-gradient(90deg, var(--bg) 0%, transparent 14%, transparent 86%, var(--bg) 100%),
+        linear-gradient(180deg, rgba(12, 12, 14, 0.55) 0%, transparent 18%, transparent 72%, var(--bg) 100%);
+    }
+    .hero-media[data-shot="nyc"] .reel-veil,
+    .hero-media[data-shot="pads"] .reel-veil {
+      opacity: 1;
+    }
 
     .media-slider {
       position: absolute;
@@ -358,14 +375,27 @@
         background-size: contain;
         filter: grayscale(1) contrast(1.1) brightness(1.12);
       }
-      /* Vertical reels: show full frame on phone, no hard crop */
+      /* Full-bleed reels + edge fade — no letterbox “photo box” */
       .hero-media video {
-        object-fit: contain;
-        object-position: center center;
+        object-fit: cover;
+        object-position: center 28%;
+        width: 100%;
         filter: grayscale(1) contrast(1.1) brightness(1.05);
+      }
+      .hero-media video[data-shot="nyc"] {
+        object-position: center 32%;
       }
       .hero-media video[data-shot="pads"] {
         object-position: center 40%;
+      }
+      .reel-veil {
+        top: 0;
+        bottom: auto;
+        height: min(58svh, 480px);
+        background:
+          radial-gradient(ellipse 88% 78% at 50% 40%, transparent 38%, rgba(12, 12, 14, 0.5) 74%, var(--bg) 100%),
+          linear-gradient(90deg, var(--bg) 0%, transparent 18%, transparent 82%, var(--bg) 100%),
+          linear-gradient(180deg, rgba(12, 12, 14, 0.65) 0%, transparent 16%, transparent 70%, var(--bg) 100%);
       }
       .hero-shade { display: none; }
       /* Slider under the photo — never covers feet */
@@ -429,6 +459,7 @@
       <video data-shot="pads" muted loop playsinline preload="metadata" poster="../assets/hero-pads-poster.jpg">
         <source src="../assets/hero-pads-loop.mp4" type="video/mp4" />
       </video>
+      <div class="reel-veil" aria-hidden="true"></div>
       <div class="media-slider" aria-label="Medien wählen">
         <div class="track" role="group">
           <button type="button" data-shot="kick" aria-pressed="true">Kick</button>
