@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/reel-player.css" />
   <style>
     :root {
       --bg: #0c0d12;
@@ -182,6 +183,59 @@
     }
     .story b { display: block; color: var(--paper); font-weight: 600; margin-top: 0.15rem; }
 
+    .reels {
+      padding: 0 0 2.25rem;
+      animation: rise 0.8s ease 0.08s both;
+    }
+    .reels-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 1rem; margin-bottom: 0.85rem;
+    }
+    .reels-head h2 { margin: 0; font-family: var(--font-display); letter-spacing: 0.06em; font-size: 1.6rem; }
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .reel-card {
+      position: relative;
+      aspect-ratio: 9/16;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #111;
+      border-radius: 4px;
+    }
+    .reel-card video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #111;
+    }
+    .reel-card .vid-play {
+      left: 50%;
+      right: auto;
+      top: 50%;
+      bottom: auto;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      width: 3.6rem;
+      height: 3.6rem;
+    }
+    .reel-card .vid-play:hover { transform: translate(-50%, -50%) scale(1.06); }
+    .reel-card .cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 0.65rem 0.7rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      z-index: 2;
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .reels-grid { grid-template-columns: 1fr; }
+      .reel-card { aspect-ratio: 16/10; max-height: 360px; }
+    }
+
     /* Posts / embed */
     .posts {
       padding: 0 0 3rem;
@@ -303,9 +357,49 @@
       <p class="note">Aktive Stories laufen nur 24h auf Instagram — Tippen öffnet die Story-Ansicht im Profil.</p>
     </section>
 
+    <section class="reels" aria-labelledby="reels-title">
+      <div class="reels-head">
+        <h2 id="reels-title">Reels hier abspielen</h2>
+        <a href="https://www.instagram.com/levente.bertalan/" target="_blank" rel="noopener">Alle auf IG ↗</a>
+      </div>
+      <div class="reels-grid">
+        <article class="reel-card" data-reel-player data-reel-autoplay="false">
+          <video muted loop playsinline preload="metadata" poster="../assets/hero-kick-poster.jpg">
+            <source src="../assets/hero-kick-loop.mp4" type="video/mp4" />
+          </video>
+          <button type="button" class="vid-play" data-state="paused" aria-label="Video abspielen">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          </button>
+          <div class="cap">NYC Kick</div>
+        </article>
+        <article class="reel-card" data-reel-player data-reel-autoplay="false">
+          <video muted loop playsinline preload="metadata" poster="../assets/hero-brooklyn-poster.jpg">
+            <source src="../assets/hero-brooklyn-loop.mp4" type="video/mp4" />
+          </video>
+          <button type="button" class="vid-play" data-state="paused" aria-label="Video abspielen">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          </button>
+          <div class="cap">Brooklyn</div>
+        </article>
+        <article class="reel-card" data-reel-player data-reel-autoplay="false">
+          <video muted loop playsinline preload="metadata" poster="../assets/hero-pads-poster.jpg">
+            <source src="../assets/hero-pads-loop.mp4" type="video/mp4" />
+          </video>
+          <button type="button" class="vid-play" data-state="paused" aria-label="Video abspielen">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          </button>
+          <div class="cap">Pads</div>
+        </article>
+      </div>
+      <p class="note">Echte In-Page-Wiedergabe (Play/Pause). Das Instagram-Embed darunter öffnet Reels nur auf Instagram.</p>
+    </section>
+
     <section class="posts" aria-labelledby="posts-title">
       <div class="posts-head">
-        <h2 id="posts-title">Posts</h2>
+        <h2 id="posts-title">Posts auf Instagram</h2>
         <a href="https://www.instagram.com/levente.bertalan/" target="_blank" rel="noopener">@levente.bertalan ↗</a>
       </div>
       <div class="embed-shell">
@@ -322,7 +416,7 @@
           <a href="https://www.instagram.com/levente.bertalan/" target="_blank" rel="noopener">Profil auf Instagram öffnen</a>
         </div>
       </div>
-      <p class="note">Offizielles Instagram-Profil-Embed. Stories brauchen Meta Graph API für In-Page-Playback — hier Deep-Link.</p>
+      <p class="note">IG-Play-Badges im Embed starten keine In-Page-Wiedergabe — sie öffnen den Post auf Instagram.</p>
     </section>
   </main>
 
@@ -330,6 +424,7 @@
     Shared News für Demos A, B, C, E · Quelle: instagram.com/levente.bertalan
   </footer>
 
+  <script src="../assets/reel-player.js"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const demo = (params.get("demo") || "a").toLowerCase();
