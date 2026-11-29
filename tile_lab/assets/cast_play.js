@@ -6,8 +6,9 @@
 (function () {
   "use strict";
 
-  // New folder so the phone does not keep the previous broken play cache.
-  const PLAY_HREF = "./play8/index.html";
+  // Same play8 folder so the phone keeps the cached engine wasm.
+  // v=fast1 only busts this HTML document. The wasm URL stays index.wasm.
+  const PLAY_HREF = "./play8/index.html?v=fast1";
 
   function $(id) {
     return document.getElementById(id);
@@ -34,7 +35,8 @@
 
   function buildPlayUrl(level, cast) {
     // Spec form: ?level=tavern&cast=marker:0:2 (colons stay literal).
-    let url = PLAY_HREF + "?level=" + encodeURIComponent(level);
+    const join = PLAY_HREF.indexOf("?") >= 0 ? "&" : "?";
+    let url = PLAY_HREF + join + "level=" + encodeURIComponent(level);
     const castQ = encodeCast(cast);
     if (castQ) url += "&cast=" + castQ;
     return url;
