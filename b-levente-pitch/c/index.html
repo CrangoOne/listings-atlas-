@@ -148,14 +148,19 @@
       aspect-ratio: 4/5;
       overflow: hidden;
       border: 1px solid rgba(212,179,90,0.35);
+      background: #050505;
       animation: rise 0.9s ease 0.25s both;
     }
-    .shot img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center top;
-      filter: contrast(1.15) grayscale(0.15);
+    .shot img, .shot video {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+      filter: contrast(1.12) saturate(0.95);
+      display: block;
+    }
+    .shot video {
+      position: absolute; inset: 0;
       transition: transform 8s ease;
     }
-    .shot:hover img { transform: scale(1.06); }
+    .shot:hover video { transform: scale(1.04); }
     .shot figcaption {
       position: absolute; left: 0; right: 0; bottom: 0;
       padding: 0.7rem 0.85rem;
@@ -171,7 +176,10 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .num, .copy, .shot { animation: none; }
-      .shot img { transition: none; }
+      .shot video { display: none; }
+      .shot {
+        background: center/cover no-repeat url("../assets/hero-brooklyn-poster.jpg");
+      }
     }
   </style>
 </head>
@@ -202,7 +210,9 @@
       <a class="cta" href="mailto:trainwith@b-levente.at">Mit dem Champion trainieren</a>
     </div>
     <figure class="shot">
-      <img src="../assets/hero-kick.png" alt="Levente Bertalan beim Kick" />
+      <video autoplay muted loop playsinline preload="metadata" poster="../assets/hero-brooklyn-poster.jpg" aria-label="Levente Bertalan beim High Kick">
+        <source src="../assets/hero-brooklyn-loop.mp4" type="video/mp4" />
+      </video>
       <figcaption id="news">~196× Gold · WAKO PRO · Nationaltrainer</figcaption>
     </figure>
   </header>

@@ -76,9 +76,9 @@
       background: #07090e center/cover no-repeat;
     }
     .media.is-still video { opacity: 0; pointer-events: none; }
-    .media[data-shot="ring"] { background-image: url("../assets/hero-ring.jpg"); background-position: center 28%; }
     .media[data-shot="team"] { background-image: url("../assets/hero-team.jpg"); background-position: center 30%; }
     .media[data-shot="pads"] video { object-position: center 35%; filter: contrast(1.05) saturate(0.85) brightness(0.78); }
+    .media[data-shot="brooklyn"] video { object-position: center 30%; filter: contrast(1.06) saturate(0.95) brightness(0.85); }
     .wash {
       position: absolute; inset: 0;
       background:
@@ -337,16 +337,22 @@
         preload="metadata"
         poster="../assets/hero-kick-poster.jpg"
       >
-        <source src="../assets/hero-kick-loop.mp4" type="video/mp4" data-src-kick="../assets/hero-kick-loop.mp4" data-src-pads="../assets/hero-pads-loop.mp4" />
+        <source
+          src="../assets/hero-kick-loop.mp4"
+          type="video/mp4"
+          data-src-kick="../assets/hero-kick-loop.mp4"
+          data-src-pads="../assets/hero-pads-loop.mp4"
+          data-src-brooklyn="../assets/hero-brooklyn-loop.mp4"
+        />
       </video>
       <div class="wash" aria-hidden="true"></div>
     </div>
 
     <div class="photo-pick" aria-label="Hintergrund wählen">
       <span>Hintergrund:</span>
-      <button type="button" data-shot="kick" aria-pressed="true">Reel · Kick</button>
+      <button type="button" data-shot="kick" aria-pressed="true">Reel · NYC Kick</button>
+      <button type="button" data-shot="brooklyn" aria-pressed="false">Reel · Brooklyn</button>
       <button type="button" data-shot="pads" aria-pressed="false">Reel · Pads</button>
-      <button type="button" data-shot="ring" aria-pressed="false">Interview</button>
       <button type="button" data-shot="team" aria-pressed="false">Team</button>
     </div>
 
@@ -456,12 +462,18 @@
     const source = video.querySelector("source");
     const buttons = [...document.querySelectorAll(".photo-pick button")];
 
+    const videoSrc = {
+      kick: () => source.dataset.srcKick,
+      pads: () => source.dataset.srcPads,
+      brooklyn: () => source.dataset.srcBrooklyn,
+    };
+
     function setShot(shot) {
       media.dataset.shot = shot;
-      const isVideo = shot === "kick" || shot === "pads";
+      const isVideo = Boolean(videoSrc[shot]);
       media.classList.toggle("is-still", !isVideo);
       if (isVideo) {
-        const next = shot === "pads" ? source.dataset.srcPads : source.dataset.srcKick;
+        const next = videoSrc[shot]();
         if (source.getAttribute("src") !== next) {
           source.setAttribute("src", next);
           video.load();
@@ -478,9 +490,9 @@
     });
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShot("ring");
+      setShot("team");
     } else {
-      video.play().catch(() => setShot("ring"));
+      video.play().catch(() => setShot("team"));
     }
   </script>
 </body>
