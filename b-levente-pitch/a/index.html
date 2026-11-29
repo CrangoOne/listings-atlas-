@@ -334,10 +334,13 @@
         bottom: auto;
         grid-row: 2;
         width: 100%;
-        height: min(56svh, 460px);
+        height: min(60svh, 500px);
         margin: 0;
       }
       .hero-media .slide-still[data-shot="kick"] {
+        /* inset so head/foot stay inside the panel above the slider */
+        top: 0.4rem;
+        bottom: 2.85rem;
         background-position: center bottom;
         background-size: contain;
         filter: grayscale(1) contrast(1.1) brightness(1.12);
