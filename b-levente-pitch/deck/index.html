@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Levente B. — 4 Richtungen</title>
+  <meta name="description" content="Fünf Konzept-Richtungen für die Personal-Brand-Website von Levente Bertalan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #12141a;
+      --ink-soft: #1c2030;
+      --paper: #f2efe8;
+      --mute: #9a9488;
+      --line: rgba(242, 239, 232, 0.14);
+      --gold: #c9a14a;
+      --steel: #7a93a8;
+      --crimson: #b83a3a;
+      --lime: #b8d44a;
+      --focus: #e8e2d4;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--paper);
+      font-family: "Sora", system-ui, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(201, 161, 74, 0.18), transparent 55%),
+        radial-gradient(900px 500px at 90% 0%, rgba(122, 147, 168, 0.16), transparent 50%),
+        linear-gradient(180deg, #0e1016 0%, var(--ink) 40%, #0a0b10 100%);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1080px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    /* —— Hero —— */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      align-content: end;
+      padding: 2rem 0 3.5rem;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, transparent 20%, rgba(10, 11, 16, 0.75) 70%, #0a0b10 100%),
+        repeating-linear-gradient(
+          -12deg,
+          transparent,
+          transparent 40px,
+          rgba(242, 239, 232, 0.02) 40px,
+          rgba(242, 239, 232, 0.02) 41px
+        );
+      pointer-events: none;
+      animation: grain-drift 18s linear infinite;
+    }
+
+    @keyframes grain-drift {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 0 0, 120px 60px; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 1.25rem;
+      max-width: 40rem;
+      animation: rise 0.9s ease-out both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(4.5rem, 16vw, 8.5rem);
+      line-height: 0.88;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--gold);
+      font-size: 0.42em;
+      letter-spacing: 0.18em;
+      margin-top: 0.35rem;
+    }
+
+    .lede {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      color: rgba(242, 239, 232, 0.78);
+      max-width: 28rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.85rem 1.35rem;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--ink);
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--paper);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-top: 0.25rem;
+      color: var(--mute);
+      font-size: 0.8rem;
+    }
+
+    /* —— Scope —— */
+    .scope {
+      padding: 2.5rem 0 1rem;
+      border-top: 1px solid var(--line);
+      animation: rise 0.9s ease-out 0.15s both;
+    }
+    .scope h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.06em;
+      margin: 0 0 0.5rem;
+    }
+    .scope p {
+      margin: 0;
+      color: rgba(242, 239, 232, 0.7);
+      max-width: 40rem;
+      line-height: 1.5;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.78rem;
+      color: rgba(242, 239, 232, 0.85);
+    }
+
+    /* —— Proposals —— */
+    .proposals {
+      padding: 2rem 0 4rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .proposal {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem;
+      align-items: start;
+      padding: 1.35rem 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: linear-gradient(135deg, rgba(28, 32, 48, 0.55), rgba(14, 16, 22, 0.35));
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .proposal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .proposal:hover {
+      border-color: rgba(242, 239, 232, 0.35);
+      transform: translateY(-2px);
+    }
+    .proposal[aria-pressed="true"] {
+      border-color: var(--accent, var(--gold));
+      background: linear-gradient(135deg, rgba(28, 32, 48, 0.85), rgba(14, 16, 22, 0.55));
+      box-shadow: inset 3px 0 0 var(--accent, var(--gold));
+    }
+
+    .letter {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 3.2rem;
+      line-height: 1;
+      color: var(--accent, var(--gold));
+      min-width: 2.2rem;
+    }
+
+    .proposal h3 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.85rem;
+      letter-spacing: 0.04em;
+      margin: 0 0 0.35rem;
+    }
+    .vibe {
+      margin: 0 0 0.9rem;
+      color: rgba(242, 239, 232, 0.78);
+      font-size: 0.95rem;
+    }
+    .grid-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 1.25rem;
+    }
+    .fact dt {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mute);
+      margin: 0 0 0.2rem;
+    }
+    .fact dd {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.4;
+      color: rgba(242, 239, 232, 0.9);
+    }
+
+    .p-a { --accent: var(--gold); }
+    .p-b { --accent: var(--steel); }
+    .p-c { --accent: #d4b35a; }
+    .p-e { --accent: var(--lime); }
+
+    /* —— Ask —— */
+    .ask {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 0 4rem;
+    }
+    .ask h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      margin: 0 0 1rem;
+    }
+    .ask ol {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.55rem;
+      color: rgba(242, 239, 232, 0.85);
+      line-height: 1.45;
+    }
+    .pick-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      margin-top: 1.5rem;
+      padding: 0.85rem 0 calc(0.85rem + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(180deg, transparent, rgba(10, 11, 16, 0.92) 28%);
+    }
+    .pick {
+      padding: 1rem 1.15rem;
+      border: 1px dashed rgba(201, 161, 74, 0.45);
+      border-radius: 4px;
+      min-height: 3.2rem;
+      color: rgba(242, 239, 232, 0.9);
+      background: rgba(14, 16, 22, 0.92);
+      backdrop-filter: blur(8px);
+    }
+    .pick strong { color: var(--gold); }
+    .demo-link {
+      display: inline-flex;
+      margin-top: 1rem;
+      padding: 0.55rem 0.95rem;
+      border: 1px solid var(--accent, var(--gold));
+      border-radius: 999px;
+      color: var(--accent, var(--gold));
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .demo-link:hover {
+      background: var(--accent, var(--gold));
+      color: #0a0b10;
+    }
+
+    footer {
+      padding: 0 0 2.5rem;
+      color: var(--mute);
+      font-size: 0.75rem;
+    }
+
+    @media (max-width: 640px) {
+      .proposal { grid-template-columns: 1fr; gap: 0.5rem; }
+      .grid-facts { grid-template-columns: 1fr; }
+      .letter { font-size: 2.4rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { animation: none !important; transition: none !important; }
+      .proposal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <h1 class="brand">LEVENTE B.<span>PERSONAL BRAND · WIEN</span></h1>
+      <p class="lede">Vier Richtungen für die neue Website — Champion first, Gym nur als Link.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#proposals">Richtungen ansehen</a>
+        <a class="btn btn-ghost" href="https://b-levente.at/" target="_blank" rel="noopener">Aktuelle Seite</a>
+      </div>
+      <div class="meta">
+        <span>Home · Bio · News (Instagram)</span>
+        <span>TAE-KIBO → tae-kibo.at</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="scope wrap" aria-labelledby="scope-title">
+      <h2 id="scope-title">Gemeinsamer Rahmen</h2>
+      <p>Jede Richtung hat dieselben drei Seiten. Unterschied ist Look, Ton und wie Titel vs. Coaching betont werden. Tippen Sie eine Karte — oder öffnen Sie die Homepage-Demo.</p>
+      <div class="chips">
+        <span class="chip">Startseite (Demo live)</span>
+        <span class="chip">Bio</span>
+        <span class="chip"><a href="../news/" style="color:inherit;text-decoration:none">News · Posts + Stories (live)</a></span>
+        <span class="chip">CTA · Personal Training</span>
+      </div>
+    </section>
+
+    <section id="proposals" class="proposals wrap" aria-label="Fünf Konzept-Richtungen">
+      <article class="proposal p-a" tabindex="0" role="button" aria-pressed="false" data-name="Goldene Linie" data-letter="A">
+        <div class="letter" aria-hidden="true">A</div>
+        <div>
+          <h3>Goldene Linie</h3>
+          <p class="vibe">Ruhige Autorität — Titel sprechen lauter als Verkaufstext.</p>
+          <dl class="grid-facts">
+            <div class="fact"><dt>Visual</dt><dd>Charcoal + Gold · S/W Action-Reel (NYC Kick)</dd></div>
+            <div class="fact"><dt>Home</dt><dd>LEVENTE BERTALAN · WAKO PRO · Nationaltrainer · Wien</dd></div>
+            <div class="fact"><dt>Bio</dt><dd>Medaillenwand, Ehrenzeichen, Dan / Uni Wien</dd></div>
+            <div class="fact"><dt>News</dt><dd>Live Instagram — Posts &amp; Stories, kein Blog</dd></div>
+          </dl>
+          <a class="demo-link" href="../a/" data-demo>Homepage-Demo A öffnen</a>
+        </div>
+      </article>
+
+      <article class="proposal p-b" tabindex="0" role="button" aria-pressed="false" data-name="Ringlicht Wien" data-letter="B">
+        <div class="letter" aria-hidden="true">B</div>
+        <div>
+          <h3>Ringlicht Wien</h3>
+          <p class="vibe">Ruhig, filmisch — Action-Reel im Hero, Angebot &amp; Original-Stimmen.</p>
+          <dl class="grid-facts">
+            <div class="fact"><dt>Visual</dt><dd>IG-Reels (NYC / Brooklyn / Pads) · kein Kamera-BTS</dd></div>
+            <div class="fact"><dt>Home</dt><dd>Name · Nationaltrainer · Anfragen + WhatsApp · Testimonials</dd></div>
+            <div class="fact"><dt>Bio</dt><dd>Kurz und ehrlich — wer er ist, was er macht</dd></div>
+            <div class="fact"><dt>News</dt><dd>Instagram-Feed, wie er kommt</dd></div>
+          </dl>
+          <a class="demo-link" href="../b/" data-demo>Homepage-Demo B öffnen</a>
+        </div>
+      </article>
+
+      <article class="proposal p-c" tabindex="0" role="button" aria-pressed="false" data-name="196 Gold" data-letter="C">
+        <div class="letter" aria-hidden="true">C</div>
+        <div>
+          <h3>196 Gold</h3>
+          <p class="vibe">Rekordhalter-Energie — die Zahl ist die Identität.</p>
+          <dl class="grid-facts">
+            <div class="fact"><dt>Visual</dt><dd>Große 196 · gerahmtes Brooklyn-Kick-Reel</dd></div>
+            <div class="fact"><dt>Home</dt><dd>LEVENTE + 196 · Gold. Europa. Welt.</dd></div>
+            <div class="fact"><dt>Bio</dt><dd>Titel-Ledger (WAKO PRO, Ehrenzeichen, 4. Dan)</dd></div>
+            <div class="fact"><dt>News</dt><dd>IG-Grid statt veralteter Workshop-Liste</dd></div>
+          </dl>
+          <a class="demo-link" href="../c/" data-demo>Homepage-Demo C öffnen</a>
+        </div>
+      </article>
+
+      <article class="proposal p-e" tabindex="0" role="button" aria-pressed="false" data-name="Faustschrift" data-letter="E">
+        <div class="letter" aria-hidden="true">E</div>
+        <div>
+          <h3>Faustschrift</h3>
+          <p class="vibe">Typografischer Punch — Editorial Sport, kein WordPress-Theme.</p>
+          <dl class="grid-facts">
+            <div class="fact"><dt>Visual</dt><dd>Signalrot + NYC-Street-Reel · extreme Type</dd></div>
+            <div class="fact"><dt>Home</dt><dd>B · LEVENTE · Kickbox-Champion. Personal Brand.</dd></div>
+            <div class="fact"><dt>Bio</dt><dd>Kurzkapitel: Ring / Titel / Lehre / Training</dd></div>
+            <div class="fact"><dt>News</dt><dd>Feed + Stories = einzige „Aktuell“-Fläche</dd></div>
+          </dl>
+          <a class="demo-link" href="../e/" data-demo>Homepage-Demo E öffnen</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="ask wrap" aria-labelledby="ask-title">
+      <h2 id="ask-title">Drei Fragen</h2>
+      <ol>
+        <li>Welche Richtung fühlt sich nach Ihnen an (A, B, C oder E)?</li>
+        <li>Welches Reel gefällt (NYC Kick / Brooklyn / Pads)?</li>
+        <li>Sprache: nur Deutsch, oder DE + EN?</li>
+      </ol>
+      <div class="pick-bar">
+        <div class="pick" id="pick" aria-live="polite">Noch keine Richtung gewählt — tippen Sie A, B, C oder E.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    Pitch für b-levente.at · Gym bleibt auf tae-kibo.at · Stand Nov 2026
+  </footer>
+
+  <script>
+    const pick = document.getElementById("pick");
+    const cards = [...document.querySelectorAll(".proposal")];
+
+    function select(card) {
+      const letter = card.dataset.letter.toLowerCase();
+      cards.forEach((c) => c.setAttribute("aria-pressed", String(c === card)));
+      pick.innerHTML = `Gewählt: <strong>${card.dataset.letter} · ${card.dataset.name}</strong> — <a href="../${letter}/" style="color:var(--gold)">Homepage-Demo öffnen</a>`;
+    }
+
+    cards.forEach((card, i) => {
+      card.style.transitionDelay = `${i * 60}ms`;
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("[data-demo]")) return;
+        select(card);
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          select(card);
+        }
+      });
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    cards.forEach((c) => io.observe(c));
+  </script>
+</body>
+</html>
