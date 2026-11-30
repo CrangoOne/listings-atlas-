@@ -249,9 +249,11 @@
     .quote-viewport {
       overflow: hidden;
       touch-action: pan-y;
+      transition: height 0.4s ease;
     }
     .quote-track {
       display: flex;
+      align-items: flex-start;
       transition: transform 0.45s ease;
     }
     .quote-card {
@@ -263,13 +265,40 @@
       box-sizing: border-box;
     }
     .quote-card p {
-      margin: 0 0 1rem;
+      margin: 0 0 0.65rem;
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
       font-size: clamp(1.1rem, 2.4vw, 1.3rem);
       line-height: 1.45;
       color: var(--paper);
     }
+    /* Long quotes start collapsed so short ones don’t inherit empty space */
+    .quote-card[data-long] p {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 5;
+      overflow: hidden;
+    }
+    .quote-card[data-long].is-open p {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
+    .quote-more {
+      appearance: none;
+      border: 0;
+      background: none;
+      padding: 0;
+      margin: 0 0 0.85rem;
+      font: inherit;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--warm);
+      cursor: pointer;
+    }
+    .quote-more:hover { color: var(--steel); }
+    .quote-card:not([data-long]) .quote-more { display: none; }
     .quote-card cite {
       display: block;
       font-style: normal;
@@ -402,6 +431,8 @@
     @media (prefers-reduced-motion: reduce) {
       .frame { animation: none; }
       .media video { display: none; }
+      .quote-viewport,
+      .quote-track { transition: none; }
     }
   </style>
 </head>
@@ -514,8 +545,9 @@
     <div class="quote-carousel" data-carousel>
       <div class="quote-viewport">
         <div class="quote-track" data-track>
-          <blockquote class="quote-card">
+          <blockquote class="quote-card" data-long>
             <p>„Mit fast 38 Jahren und ohne Kampfsporterfahrung habe ich bei Levente mit Kickboxen angefangen. Er war der einzige Mensch, der damals in mir eine Möglichkeit erkannt hat — etwas, was ich selbst in mir nie gesehen habe. Er forderte und förderte mich, inspirierte und begleitete mich bis zu den ersten Wettkämpfen. Ein absolut außergewöhnlicher Trainer und Coach, der dir zeigt, was du werden kannst, und dich bis zum Ziel begleitet.“</p>
+            <button type="button" class="quote-more" data-more aria-expanded="false">Mehr lesen</button>
             <cite>Andriy Karamazov<span>Solution Architect, SAP</span></cite>
           </blockquote>
           <blockquote class="quote-card">
@@ -606,6 +638,7 @@
     (function initQuoteCarousel() {
       const root = document.querySelector("[data-carousel]");
       if (!root) return;
+      const viewport = root.querySelector(".quote-viewport");
       const track = root.querySelector("[data-track]");
       const slides = [...track.querySelectorAll(".quote-card")];
       const dotsWrap = root.querySelector("[data-dots]");
@@ -614,6 +647,7 @@
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let index = 0;
       let timer = null;
+      let paused = false;
 
       slides.forEach((_, i) => {
         const dot = document.createElement("button");
@@ -624,25 +658,59 @@
       });
       const dots = [...dotsWrap.querySelectorAll("button")];
 
+      function syncHeight() {
+        const slide = slides[index];
+        if (!slide) return;
+        viewport.style.height = `${slide.offsetHeight}px`;
+      }
+
       function go(i, user) {
         index = (i + slides.length) % slides.length;
         track.style.transform = `translateX(-${index * 100}%)`;
         dots.forEach((d, di) => d.setAttribute("aria-current", String(di === index)));
+        // Collapse other long quotes when leaving them
+        slides.forEach((s, si) => {
+          if (si === index) return;
+          if (!s.hasAttribute("data-long")) return;
+          s.classList.remove("is-open");
+          const btn = s.querySelector("[data-more]");
+          if (btn) {
+            btn.setAttribute("aria-expanded", "false");
+            btn.textContent = "Mehr lesen";
+          }
+        });
+        requestAnimationFrame(syncHeight);
         if (user) restart();
       }
 
       function restart() {
-        if (reduce) return;
+        if (reduce || paused) return;
         clearInterval(timer);
-        timer = setInterval(() => go(index + 1, false), 7000);
+        timer = setInterval(() => go(index + 1, false), 8000);
       }
+
+      root.querySelectorAll("[data-more]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".quote-card");
+          const open = !card.classList.contains("is-open");
+          card.classList.toggle("is-open", open);
+          btn.setAttribute("aria-expanded", String(open));
+          btn.textContent = open ? "Weniger" : "Mehr lesen";
+          paused = open;
+          if (open) clearInterval(timer);
+          else restart();
+          requestAnimationFrame(syncHeight);
+        });
+      });
 
       prev.addEventListener("click", () => go(index - 1, true));
       next.addEventListener("click", () => go(index + 1, true));
 
       let startX = null;
-      const viewport = root.querySelector(".quote-viewport");
-      viewport.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+      viewport.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("[data-more]")) return;
+        startX = e.clientX;
+      });
       viewport.addEventListener("pointerup", (e) => {
         if (startX == null) return;
         const dx = e.clientX - startX;
@@ -651,6 +719,7 @@
         go(index + (dx < 0 ? 1 : -1), true);
       });
 
+      window.addEventListener("resize", syncHeight);
       go(0, false);
       restart();
     })();
