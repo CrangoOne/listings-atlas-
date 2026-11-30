@@ -79,17 +79,19 @@
     .media[data-shot="team"] { background-image: url("../assets/hero-team.jpg"); background-position: center 30%; }
     .media[data-shot="pads"] video { object-position: center 35%; filter: contrast(1.05) saturate(0.85) brightness(0.78); }
     .media[data-shot="brooklyn"] video { object-position: center 30%; filter: contrast(1.06) saturate(0.95) brightness(0.85); }
-    /* Soft dissolve into page black — same seamless treatment as Demo A NYC */
+    /* Soft dissolve into page black — same seamless treatment as Demo A NYC.
+       Desktop: veil tracks the right-side video panel (not the full hero). */
     .reel-veil {
       position: absolute;
-      inset: 0;
+      top: 0; right: 0; bottom: 0;
+      width: min(52vw, 560px);
       z-index: 2;
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.45s ease;
       background:
-        radial-gradient(ellipse 78% 72% at 72% 42%, transparent 42%, rgba(7, 9, 14, 0.55) 78%, var(--bg) 100%),
-        linear-gradient(90deg, var(--bg) 0%, transparent 14%, transparent 86%, var(--bg) 100%),
+        radial-gradient(ellipse 78% 72% at 50% 42%, transparent 42%, rgba(7, 9, 14, 0.55) 78%, var(--bg) 100%),
+        linear-gradient(90deg, var(--bg) 0%, transparent 18%, transparent 88%, rgba(7, 9, 14, 0.35) 100%),
         linear-gradient(180deg, rgba(7, 9, 14, 0.55) 0%, transparent 18%, transparent 72%, var(--bg) 100%);
     }
     .media[data-shot="kick"] .reel-veil,
@@ -315,6 +317,9 @@
       .media[data-shot="pads"] video { object-position: center 40%; }
       .media[data-shot="brooklyn"] video { object-position: center 30%; }
       .reel-veil {
+        left: 0;
+        right: 0;
+        width: 100%;
         background:
           radial-gradient(ellipse 88% 78% at 50% 40%, transparent 38%, rgba(7, 9, 14, 0.5) 74%, var(--bg) 100%),
           linear-gradient(90deg, var(--bg) 0%, transparent 18%, transparent 82%, var(--bg) 100%),
