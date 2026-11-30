@@ -242,22 +242,32 @@
     }
     .offer p { margin: 0; color: var(--mute); font-size: 0.92rem; line-height: 1.45; }
 
-    .quotes {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+    .quote-carousel {
+      position: relative;
+      max-width: 42rem;
+    }
+    .quote-viewport {
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .quote-track {
+      display: flex;
+      transition: transform 0.45s ease;
     }
     .quote-card {
-      padding: 1.35rem 1.2rem 1.25rem;
+      flex: 0 0 100%;
+      margin: 0;
+      padding: 1.5rem 1.35rem 1.4rem;
       border-left: 2px solid var(--warm);
       background: rgba(238, 243, 247, 0.03);
+      box-sizing: border-box;
     }
     .quote-card p {
-      margin: 0 0 0.9rem;
+      margin: 0 0 1rem;
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
-      font-size: 1.15rem;
-      line-height: 1.4;
+      font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+      line-height: 1.45;
       color: var(--paper);
     }
     .quote-card cite {
@@ -267,7 +277,52 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--steel);
+      line-height: 1.45;
     }
+    .quote-card cite span {
+      display: block;
+      margin-top: 0.2rem;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      font-size: 0.82rem;
+      color: var(--mute);
+    }
+    .quote-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+    }
+    .quote-nav button {
+      appearance: none;
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(7, 9, 14, 0.55);
+      color: var(--paper);
+      font: inherit;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .quote-nav button:hover { border-color: var(--steel); color: var(--steel); }
+    .quote-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .quote-dots button {
+      width: 0.5rem;
+      height: 0.5rem;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(238, 243, 247, 0.28);
+      cursor: pointer;
+    }
+    .quote-dots button[aria-current="true"] { background: var(--warm); width: 1.1rem; }
 
     .close {
       margin: 3rem auto 0;
@@ -289,7 +344,7 @@
 
     @media (max-width: 900px) {
       .facts, .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .quotes { grid-template-columns: 1fr; }
+      .quote-carousel { max-width: none; }
     }
     @media (max-width: 640px) {
       .hero {
@@ -455,24 +510,41 @@
 
   <section class="section" id="stimmen" aria-labelledby="quotes-title">
     <h2 id="quotes-title">Stimmen aus dem Training</h2>
-    <p class="sub">Übernommen von b-levente.at — die stärksten Originalstimmen.</p>
-    <div class="quotes">
-      <blockquote class="quote-card">
-        <p>„Levente hat eine eigene Philosophie des Trainings: dein persönliches Limit ist noch lange nicht die Grenze deines Könnens. Und er lebt es vor.“</p>
-        <cite>Mag. Bertram Eisner · Rechtsanwalt</cite>
-      </blockquote>
-      <blockquote class="quote-card">
-        <p>„Sein Wissen um den Körper und die dazu nötigen Übungen garantieren eine bessere Gesundheit — Anima sana in corpore sano.“</p>
-        <cite>Prof. Mag. Paul Halwax · Wiener Philharmoniker</cite>
-      </blockquote>
-      <blockquote class="quote-card">
-        <p>„Vorbild, Sportler, Rekordhalter, Inspiration — und vor allem ein Freund. Jedes Training ist individuell und eine Herausforderung.“</p>
-        <cite>Mag. Markus Krula · Strabag</cite>
-      </blockquote>
-      <blockquote class="quote-card">
-        <p>„Ich suchte Fitness, Kampfsport und mentales Training in einem. Das war die beste Entscheidung, die ich je getroffen habe.“</p>
-        <cite>Claudia Rusek</cite>
-      </blockquote>
+    <p class="sub">Originalstimmen von Klienten — durchblättern.</p>
+    <div class="quote-carousel" data-carousel>
+      <div class="quote-viewport">
+        <div class="quote-track" data-track>
+          <blockquote class="quote-card">
+            <p>„Mit fast 38 Jahren und ohne Kampfsporterfahrung habe ich bei Levente mit Kickboxen angefangen. Er war der einzige Mensch, der damals in mir eine Möglichkeit erkannt hat — etwas, was ich selbst in mir nie gesehen habe. Er forderte und förderte mich, inspirierte und begleitete mich bis zu den ersten Wettkämpfen. Ein absolut außergewöhnlicher Trainer und Coach, der dir zeigt, was du werden kannst, und dich bis zum Ziel begleitet.“</p>
+            <cite>Andriy Karamazov<span>Solution Architect, SAP</span></cite>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>„Ich trainiere seit einem Jahr bei Levente. Er hat mich aus meiner Komfortzone geholt und mir beigebracht, Dinge durchzuziehen, auch an Tagen, an denen ich eigentlich keine Lust hab.“</p>
+            <cite>Mag. Roman Motloch<span>Jurist im Bereich Datenschutz</span></cite>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>„Levente hat eine eigene Philosophie des Trainings: dein persönliches Limit ist noch lange nicht die Grenze deines Könnens. Und er lebt es vor.“</p>
+            <cite>Mag. Bertram Eisner<span>Rechtsanwalt</span></cite>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>„Sein Wissen um den Körper und die dazu nötigen Übungen garantieren eine bessere Gesundheit — Anima sana in corpore sano.“</p>
+            <cite>Prof. Mag. Paul Halwax<span>Wiener Philharmoniker</span></cite>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>„Vorbild, Sportler, Rekordhalter, Inspiration — und vor allem ein Freund. Jedes Training ist individuell und eine Herausforderung.“</p>
+            <cite>Mag. Markus Krula<span>Strabag</span></cite>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>„Ich suchte Fitness, Kampfsport und mentales Training in einem. Das war die beste Entscheidung, die ich je getroffen habe.“</p>
+            <cite>Claudia Rusek</cite>
+          </blockquote>
+        </div>
+      </div>
+      <div class="quote-nav" aria-label="Testimonials steuern">
+        <button type="button" data-prev aria-label="Vorheriges Testimonial">‹</button>
+        <div class="quote-dots" data-dots></div>
+        <button type="button" data-next aria-label="Nächstes Testimonial">›</button>
+      </div>
     </div>
   </section>
 
@@ -530,6 +602,58 @@
     } else {
       video.play().catch(() => setShot("team"));
     }
+
+    (function initQuoteCarousel() {
+      const root = document.querySelector("[data-carousel]");
+      if (!root) return;
+      const track = root.querySelector("[data-track]");
+      const slides = [...track.querySelectorAll(".quote-card")];
+      const dotsWrap = root.querySelector("[data-dots]");
+      const prev = root.querySelector("[data-prev]");
+      const next = root.querySelector("[data-next]");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let index = 0;
+      let timer = null;
+
+      slides.forEach((_, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Testimonial ${i + 1}`);
+        dot.addEventListener("click", () => go(i, true));
+        dotsWrap.appendChild(dot);
+      });
+      const dots = [...dotsWrap.querySelectorAll("button")];
+
+      function go(i, user) {
+        index = (i + slides.length) % slides.length;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((d, di) => d.setAttribute("aria-current", String(di === index)));
+        if (user) restart();
+      }
+
+      function restart() {
+        if (reduce) return;
+        clearInterval(timer);
+        timer = setInterval(() => go(index + 1, false), 7000);
+      }
+
+      prev.addEventListener("click", () => go(index - 1, true));
+      next.addEventListener("click", () => go(index + 1, true));
+
+      let startX = null;
+      const viewport = root.querySelector(".quote-viewport");
+      viewport.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+      viewport.addEventListener("pointerup", (e) => {
+        if (startX == null) return;
+        const dx = e.clientX - startX;
+        startX = null;
+        if (Math.abs(dx) < 40) return;
+        go(index + (dx < 0 ? 1 : -1), true);
+      });
+
+      go(0, false);
+      restart();
+    })();
   </script>
 </body>
 </html>
