@@ -79,6 +79,24 @@
     .media[data-shot="team"] { background-image: url("../assets/hero-team.jpg"); background-position: center 30%; }
     .media[data-shot="pads"] video { object-position: center 35%; filter: contrast(1.05) saturate(0.85) brightness(0.78); }
     .media[data-shot="brooklyn"] video { object-position: center 30%; filter: contrast(1.06) saturate(0.95) brightness(0.85); }
+    /* Soft dissolve into page black — same seamless treatment as Demo A NYC */
+    .reel-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      background:
+        radial-gradient(ellipse 78% 72% at 72% 42%, transparent 42%, rgba(7, 9, 14, 0.55) 78%, var(--bg) 100%),
+        linear-gradient(90deg, var(--bg) 0%, transparent 14%, transparent 86%, var(--bg) 100%),
+        linear-gradient(180deg, rgba(7, 9, 14, 0.55) 0%, transparent 18%, transparent 72%, var(--bg) 100%);
+    }
+    .media[data-shot="kick"] .reel-veil,
+    .media[data-shot="brooklyn"] .reel-veil,
+    .media[data-shot="pads"] .reel-veil {
+      opacity: 1;
+    }
     .wash {
       position: absolute; inset: 0;
       background:
@@ -289,11 +307,21 @@
       .media video {
         width: 100%;
         left: 0; right: 0;
-        object-position: center 15%;
+        object-fit: cover;
+        object-position: center 28%;
         filter: contrast(1.08) saturate(0.92) brightness(0.9);
       }
+      .media[data-shot="kick"] video { object-position: center 32%; }
+      .media[data-shot="pads"] video { object-position: center 40%; }
+      .media[data-shot="brooklyn"] video { object-position: center 30%; }
+      .reel-veil {
+        background:
+          radial-gradient(ellipse 88% 78% at 50% 40%, transparent 38%, rgba(7, 9, 14, 0.5) 74%, var(--bg) 100%),
+          linear-gradient(90deg, var(--bg) 0%, transparent 18%, transparent 82%, var(--bg) 100%),
+          linear-gradient(180deg, rgba(7, 9, 14, 0.65) 0%, transparent 16%, transparent 70%, var(--bg) 100%);
+      }
       .wash {
-        background: linear-gradient(180deg, transparent 50%, rgba(7,9,14,0.55) 78%, var(--bg) 100%);
+        background: linear-gradient(180deg, transparent 55%, rgba(7,9,14,0.45) 82%, var(--bg) 100%);
       }
       .photo-pick { order: 1; margin-bottom: 0.5rem; }
       .frame {
@@ -347,6 +375,7 @@
           data-src-brooklyn="../assets/hero-brooklyn-loop.mp4"
         />
       </video>
+      <div class="reel-veil" aria-hidden="true"></div>
       <div class="wash" aria-hidden="true"></div>
     </div>
 
