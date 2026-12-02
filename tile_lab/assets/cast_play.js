@@ -7,8 +7,8 @@
   "use strict";
 
   // Same play8 folder so the phone keeps the cached engine wasm.
-  // v=fast8 only busts this HTML document. The wasm URL stays index.wasm.
-  const PLAY_HREF = "./play8/index.html?v=fast8";
+  // v=fast9 only busts this HTML document. The wasm URL stays index.wasm.
+  const PLAY_HREF = "./play8/index.html?v=fast9";
 
   function $(id) {
     return document.getElementById(id);
