@@ -568,7 +568,6 @@ const InternalConfig = function (initConfig) { // eslint-disable-line no-unused-
 				function fromBuffer(response) {
 					response.arrayBuffer().then(compileBuffer).catch(function (err) {
 						console.error(err);
-						// The rewrapped response has no URL. Fetch the real wasm again.
 						fetch('index.wasm').then(function (retry) {
 							if (!retry.ok) {
 								throw new Error("Failed loading file 'index.wasm'.");
@@ -580,8 +579,6 @@ const InternalConfig = function (initConfig) { // eslint-disable-line no-unused-
 				const wasmResponse = r;
 				r = null;
 				if (wasmResponse && typeof (WebAssembly.instantiateStreaming) !== 'undefined') {
-					// Keep a second body. Safari rejects streaming on a rewrapped
-					// response and, without this, the engine never calls back.
 					const backup = wasmResponse.clone();
 					WebAssembly.instantiateStreaming(Promise.resolve(wasmResponse), imports).then(done).catch(function (err) {
 						console.error(err);
