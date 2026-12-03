@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Levente B. — Ringlicht Wien (Demo B)</title>
+  <title>Levente B. — Hybrid Bio (Vorschlag B)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -223,6 +223,66 @@
     }
     .fact span { color: var(--mute); font-size: 0.86rem; line-height: 1.35; }
 
+    .weg-intro {
+      margin: 0 0 1.5rem;
+      max-width: 40rem;
+      color: var(--mute);
+      line-height: 1.55;
+      font-size: 0.98rem;
+    }
+    .epochs { display: grid; gap: 0.85rem; }
+    .epoch {
+      border: 1px solid var(--line);
+      background: rgba(238, 243, 247, 0.02);
+    }
+    .epoch summary {
+      list-style: none;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 7.5rem 1fr auto;
+      gap: 0.85rem;
+      align-items: baseline;
+      padding: 1rem 1.1rem;
+      font-family: system-ui, sans-serif;
+    }
+    .epoch summary::-webkit-details-marker { display: none; }
+    .epoch-range {
+      color: var(--warm);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .epoch-title {
+      font-size: 1.02rem;
+      letter-spacing: 0.02em;
+    }
+    .epoch-hint {
+      color: var(--mute);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+    .epoch[open] .epoch-hint { opacity: 0; }
+    .epoch-body {
+      padding: 0 1.1rem 1.15rem 1.1rem;
+      margin: 0;
+      border-top: 1px solid rgba(142, 172, 194, 0.15);
+    }
+    .epoch-body ul {
+      margin: 0.9rem 0 0;
+      padding: 0 0 0 1.1rem;
+      color: var(--mute);
+      line-height: 1.5;
+      font-size: 0.92rem;
+    }
+    .epoch-body li { margin: 0.35rem 0; }
+    .epoch-body strong { color: var(--paper); font-weight: 600; }
+    .weg-note {
+      margin: 1.25rem 0 0;
+      color: var(--mute);
+      font-size: 0.86rem;
+    }
+    .weg-note a { color: var(--steel); }
+
     .offers {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -374,6 +434,8 @@
     @media (max-width: 900px) {
       .facts, .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .quote-carousel { max-width: none; }
+      .epoch summary { grid-template-columns: 1fr; gap: 0.25rem; }
+      .epoch-hint { display: none; }
     }
     @media (max-width: 640px) {
       .hero {
@@ -438,12 +500,10 @@
 </head>
 <body>
   <div class="demo-bar">
-    <div class="demo-bar-label"><strong>Demo B · Ringlicht Wien</strong> — Video-Hero + Testimonials</div>
-    <nav class="demo-bar-links" aria-label="Demo wechseln">
-      <a href="../a/">A</a>
-      <a href="./" aria-current="page">B</a>
-      <a href="../c/">C</a>
-      <a href="../e/">E</a>
+    <div class="demo-bar-label"><strong>Vorschlag B · Hybrid</strong> — Hardfacts + Weg auf einer Seite</div>
+    <nav class="demo-bar-links" aria-label="Vorschlag wechseln">
+      <a href="./" aria-current="page">B · Hybrid</a>
+      <a href="../b2/">B2 · Bio-Seite</a>
     </nav>
   </div>
 
@@ -483,13 +543,13 @@
         <b>Levente B.</b>
         <div>
           <a href="#facts">Erfolge</a>
-          <a href="#angebot">Angebot</a>
+          <a href="#weg">Weg</a>
           <a href="#stimmen">Stimmen</a>
           <a href="../news/?demo=b">News</a>
         </div>
       </nav>
       <h1>Levente Bertalan</h1>
-      <p class="tag">Kickbox-Champion · Nationaltrainer · Wien</p>
+      <p class="tag">5. DAN Kickboxen · WMAC Nationaltrainer · Wien</p>
       <p class="quote">„Aua macht schlauer“</p>
       <p class="lede">
         Personal Training auf höchstem Niveau — personalisiert, individuell, zielgerichtet.
@@ -509,15 +569,104 @@
 
   <section class="section" id="facts" aria-labelledby="facts-title">
     <h2 id="facts-title">Titel, die für sich sprechen</h2>
-    <p class="sub">Aus dem Original und dem Rekord — kurz, ohne Verkaufsrauschen.</p>
+    <p class="sub">Aktuelle Hardfacts — kompakt, ohne Vereinskatalog.</p>
     <div class="facts">
-      <article class="fact"><strong>~196× Gold</strong><span>Medaillen weltweit</span></article>
-      <article class="fact"><strong>WAKO PRO</strong><span>Weltmeister</span></article>
-      <article class="fact"><strong>Nationalteam</strong><span>Trainer Österreich</span></article>
-      <article class="fact"><strong>Ehrenzeichen</strong><span>Republik Österreich</span></article>
-      <article class="fact"><strong>Universität Wien</strong><span>Unterricht am USI</span></article>
-      <article class="fact"><strong>500+</strong><span>Klienten &amp; Schüler</span></article>
+      <article class="fact"><strong>300+ Gold</strong><span>Medaillen weltweit</span></article>
+      <article class="fact"><strong>5. DAN</strong><span>Kickboxen · staatlich geprüfter Instruktor</span></article>
+      <article class="fact"><strong>1200+</strong><span>Kämpfe in 7 Disziplinen</span></article>
+      <article class="fact"><strong>WMAC</strong><span>Nationalteam-Trainer Österreich</span></article>
+      <article class="fact"><strong>Ehrenzeichen</strong><span>Republik Österreich · Stadt Wien</span></article>
+      <article class="fact"><strong>USI Wien</strong><span>Unterricht · Team TAE-KIBO</span></article>
     </div>
+  </section>
+
+  <section class="section" id="weg" aria-labelledby="weg-title">
+    <h2 id="weg-title">Der Weg</h2>
+    <p class="sub">In Epochen statt Jahresliste — Details aufklappen.</p>
+    <p class="weg-intro">
+      Geboren in Transsilvanien, mit sieben Jahren nach Österreich (OÖ).
+      Vom Shotokan-Start 1995 über Nationalteam und Team TAE-KIBO bis zu WMAC-Weltmeisterschaften und Ultra-Projekten —
+      und Personal Training in Wien.
+    </p>
+    <div class="epochs">
+      <details class="epoch" open>
+        <summary>
+          <span class="epoch-range">–1999</span>
+          <span class="epoch-title">Herkunft &amp; Einstieg</span>
+          <span class="epoch-hint">öffnen</span>
+        </summary>
+        <div class="epoch-body">
+          <ul>
+            <li>Geboren in Transsilvanien; mit 7 Jahren nach Österreich (Oberösterreich)</li>
+            <li><strong>1995</strong> — Trainingsstart Kampfsport (Shotokan Karate)</li>
+            <li><strong>1999</strong> — Landesmeister Pointfighting</li>
+          </ul>
+        </div>
+      </details>
+      <details class="epoch">
+        <summary>
+          <span class="epoch-range">2000–2007</span>
+          <span class="epoch-title">Nationalteam &amp; Titeljahre</span>
+          <span class="epoch-hint">öffnen</span>
+        </summary>
+        <div class="epoch-body">
+          <ul>
+            <li><strong>2000</strong> — Staatsmeister Pointfighting &amp; Leichtkontakt; Einberufung Nationalteam</li>
+            <li><strong>2001–2004</strong> — 1. &amp; 2. DAN Kickboxen; weitere Staatsmeistertitel</li>
+            <li><strong>2005–2007</strong> — Europameister Pointfighting/Leichtkontakt; WAKO-PRO Europa- &amp; Weltmeister; mehrfache World-Cup-Siege</li>
+          </ul>
+        </div>
+      </details>
+      <details class="epoch">
+        <summary>
+          <span class="epoch-range">2008–2015</span>
+          <span class="epoch-title">Team TAE-KIBO &amp; Ehrenzeichen</span>
+          <span class="epoch-hint">öffnen</span>
+        </summary>
+        <div class="epoch-body">
+          <ul>
+            <li><strong>2008</strong> — Mitgründer <a href="https://tae-kibo.at/" target="_blank" rel="noopener">Team TAE-KIBO</a></li>
+            <li><strong>2010</strong> — 4. DAN; goldenes Ehrenzeichen der Republik Österreich; Team-Staatsmeister</li>
+            <li><strong>2012–2015</strong> — ISKA-Weltmeister (Orlando); Präsident Wiener Landesfachverband; BSO-Auszeichnung; Film „The DOJO“</li>
+          </ul>
+        </div>
+      </details>
+      <details class="epoch">
+        <summary>
+          <span class="epoch-range">2016–2020</span>
+          <span class="epoch-title">Trainer, USI &amp; Stadt Wien</span>
+          <span class="epoch-hint">öffnen</span>
+        </summary>
+        <div class="epoch-body">
+          <ul>
+            <li><strong>2016</strong> — Kickbox-Unterricht am USI Universität Wien; North American Champion; Charity IndoorCYCLE300</li>
+            <li><strong>2017</strong> — Sportehrenzeichen der Stadt Wien; 5× Gold Staatsmeisterschaft</li>
+            <li><strong>2018–2020</strong> — Offene Wiener Landesmeisterschaften; 1. DAN Taekwon-Do ITF</li>
+          </ul>
+        </div>
+      </details>
+      <details class="epoch">
+        <summary>
+          <span class="epoch-range">2022–2027</span>
+          <span class="epoch-title">Ultra &amp; WMAC</span>
+          <span class="epoch-hint">öffnen</span>
+        </summary>
+        <div class="epoch-body">
+          <ul>
+            <li><strong>2022–2023</strong> — Charity Run / 100-km-Projekte; <strong>5. DAN</strong> Kickboxen; 4× WMAC-Weltmeister</li>
+            <li><strong>2024–2025</strong> — weitere WMAC-Titel; Nationalteam-Trainer WMAC; RUN24H (160 km)</li>
+            <li><strong>2026</strong> — RUN48H (230 km); 3× WMAC-Weltmeister Bregenz</li>
+            <li><strong>2027</strong> — in Vorbereitung: Projekt RUN500 (500 km)</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <p class="weg-note">
+      Vollständige Jahresliste:
+      <a href="../bio/?demo=b">Bio-Detailseite →</a>
+      · Gym nur als Link:
+      <a href="https://tae-kibo.at/" target="_blank" rel="noopener">tae-kibo.at</a>
+    </p>
   </section>
 
   <section class="section" id="angebot" aria-labelledby="offer-title">

@@ -300,12 +300,10 @@
 </head>
 <body>
     <div class="demo-bar">
-    <div class="demo-bar-label"><strong>News</strong> · Instagram @levente.bertalan · für alle Demos</div>
-    <nav class="demo-bar-links" aria-label="Demo wechseln">
-      <a href="../a/">A</a>
-      <a href="../b/">B</a>
-      <a href="../c/">C</a>
-      <a href="../e/">E</a>
+    <div class="demo-bar-label"><strong>News</strong> · Instagram @levente.bertalan · für B / B2</div>
+    <nav class="demo-bar-links" aria-label="Vorschlag wechseln">
+      <a href="../b/">B · Hybrid</a>
+      <a href="../b2/">B2 · Bio-Seite</a>
     </nav>
   </div>
 
@@ -315,8 +313,8 @@
       <h1>Stories &amp; Posts</h1>
       <p class="lede">Live aus dem Instagram-Profil von Levente Bertalan — Stories öffnen auf Instagram, Posts laufen im Feed darunter.</p>
       <nav class="site-nav" aria-label="Seitennavigation">
-        <a id="home-link" href="../a/">Home</a>
-        <a href="#bio-stub">Bio</a>
+        <a id="home-link" href="../b/">Home</a>
+        <a id="bio-link" href="../bio/?demo=b">Bio</a>
         <a class="is-active" href="./">News</a>
         <a href="mailto:trainwith@b-levente.at">Kontakt</a>
       </nav>
@@ -396,17 +394,19 @@
   </main>
 
   <footer class="wrap">
-    Shared News für Demos A, B, C, E · Quelle: instagram.com/levente.bertalan
+    Shared News für Vorschläge B / B2 · Quelle: instagram.com/levente.bertalan
   </footer>
   <script>
     const params = new URLSearchParams(location.search);
-    const demo = (params.get("demo") || "a").toLowerCase();
-    const allowed = ["a", "b", "c", "e"];
-    const key = allowed.includes(demo) ? demo : "a";
+    const demo = (params.get("demo") || "b").toLowerCase();
+    const allowed = ["b", "b2"];
+    const key = allowed.includes(demo) ? demo : "b";
     document.documentElement.dataset.demo = key;
 
     const home = document.getElementById("home-link");
     home.href = `../${key}/`;
+    const bio = document.getElementById("bio-link");
+    bio.href = `../bio/?demo=${key}`;
 
     document.querySelectorAll(".demo-bar-links a").forEach((a) => {
       const href = a.getAttribute("href") || "";
@@ -418,16 +418,10 @@
     frame.addEventListener("error", () => document.body.classList.add("embed-failed"));
 
     // Load demo-specific display fonts when needed
-    if (key === "b") {
+    if (key === "b" || key === "b2") {
       const l = document.createElement("link");
       l.rel = "stylesheet";
       l.href = "https://fonts.googleapis.com/css2?family=Syne:wght@700&display=swap";
-      document.head.appendChild(l);
-    }
-    if (key === "c") {
-      const l = document.createElement("link");
-      l.rel = "stylesheet";
-      l.href = "https://fonts.googleapis.com/css2?family=Anton&display=swap";
       document.head.appendChild(l);
     }
   </script>

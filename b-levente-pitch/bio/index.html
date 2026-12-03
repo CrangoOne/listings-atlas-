@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Levente Bertalan — Bio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --demo-accent: #8eacc2;
+      --bg: #07090e;
+      --steel: #8eacc2;
+      --warm: #e8b48a;
+      --paper: #eef3f7;
+      --mute: rgba(238, 243, 247, 0.7);
+      --line: rgba(142, 172, 194, 0.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--paper); font-family: "Syne", system-ui, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+
+    .demo-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+      display: flex; flex-direction: column; align-items: stretch; gap: 0.45rem;
+      padding: 0.55rem 0.85rem;
+      padding-top: calc(0.55rem + env(safe-area-inset-top, 0px));
+      background: rgba(7, 9, 14, 0.94);
+      border-bottom: 1px solid color-mix(in srgb, var(--demo-accent) 45%, transparent);
+      backdrop-filter: blur(10px);
+      font-size: 0.75rem;
+      font-family: system-ui, sans-serif;
+    }
+    .demo-bar-label { line-height: 1.3; color: rgba(242,239,232,0.85); }
+    .demo-bar-label strong { color: var(--demo-accent); font-weight: 600; }
+    .demo-bar-links { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .demo-bar-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 2rem; min-height: 2rem; padding: 0.3rem 0.65rem;
+      border: 1px solid rgba(238,243,247,0.28); border-radius: 999px; line-height: 1; white-space: nowrap;
+    }
+    .demo-bar-links a:hover,
+    .demo-bar-links a[aria-current="page"] { border-color: var(--demo-accent); color: var(--demo-accent); }
+    @media (min-width: 720px) {
+      .demo-bar {
+        flex-direction: row; align-items: center; justify-content: space-between;
+        gap: 0.75rem; padding: 0.55rem 1rem;
+      }
+    }
+
+    .page {
+      width: min(860px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: calc(5.5rem + env(safe-area-inset-top, 0px)) 0 3.5rem;
+    }
+    .back {
+      display: inline-flex;
+      margin-bottom: 1.5rem;
+      color: var(--steel);
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+    .back:hover { color: var(--warm); }
+    h1 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(2.2rem, 7vw, 3.4rem);
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+    }
+    .tag {
+      margin: 0 0 1.25rem;
+      color: var(--steel);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+    .lede {
+      margin: 0 0 2rem;
+      color: var(--mute);
+      line-height: 1.55;
+      max-width: 40rem;
+      font-size: 1.02rem;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .summary article {
+      border-top: 1px solid var(--line);
+      padding: 0.85rem 0.1rem 0.2rem;
+    }
+    .summary strong { display: block; margin-bottom: 0.2rem; }
+    .summary span { color: var(--mute); font-size: 0.84rem; line-height: 1.35; }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      letter-spacing: 0.03em;
+    }
+    .timeline { display: grid; gap: 0; }
+    .year {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid rgba(142, 172, 194, 0.18);
+    }
+    .year:first-child { border-top: 0; }
+    .year time {
+      color: var(--warm);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+    }
+    .year ul {
+      margin: 0;
+      padding: 0 0 0 1.05rem;
+      color: var(--mute);
+      line-height: 1.5;
+      font-size: 0.94rem;
+    }
+    .year li { margin: 0.25rem 0; }
+    .year .soon { color: var(--steel); font-style: italic; }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      color: rgba(238,243,247,0.45);
+      font-size: 0.78rem;
+    }
+    footer a { color: var(--steel); }
+
+    @media (max-width: 640px) {
+      .summary { grid-template-columns: 1fr; }
+      .year { grid-template-columns: 1fr; gap: 0.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="demo-bar-label"><strong>Bio</strong> — vollständige Timeline (geteilt)</div>
+    <nav class="demo-bar-links" aria-label="Vorschlag wechseln">
+      <a href="../b/">B · Hybrid</a>
+      <a href="../b2/">B2 · Bio-Seite</a>
+    </nav>
+  </div>
+
+  <main class="page">
+    <a class="back" id="back-home" href="../b2/">← Zurück zur Homepage</a>
+    <h1>Levente Bertalan</h1>
+    <p class="tag">Kickboxen · Personal Training · Wien</p>
+    <p class="lede">
+      Träger des 5. DAN in Kickboxen, WMAC-Nationalteam-Trainer für Österreich und Leiter von
+      <a href="https://tae-kibo.at/" target="_blank" rel="noopener">Team TAE-KIBO</a>.
+      Coach für Fitness, Körperdefinition, Koordination, Gesundwerden, Hobby- und Wettkampfsport —
+      staatlich geprüfter Instruktor, Unterricht am USI der Universität Wien, internationale Trainingslager.
+    </p>
+
+    <div class="summary" aria-label="Kurzprofil">
+      <article><strong>300+ Gold</strong><span>Medaillen weltweit</span></article>
+      <article><strong>1200+</strong><span>Kämpfe in 7 Disziplinen</span></article>
+      <article><strong>5. DAN</strong><span>Kickboxen</span></article>
+      <article><strong>Ehrenzeichen</strong><span>Republik Österreich · Stadt Wien</span></article>
+    </div>
+
+    <h2>Chronik</h2>
+    <div class="timeline">
+      <div class="year">
+        <time>Früh</time>
+        <ul>
+          <li>Geboren in Transsilvanien</li>
+          <li>Mit 7 Jahren nach Österreich (Oberösterreich) gezogen</li>
+        </ul>
+      </div>
+      <div class="year"><time>1995</time><ul><li>Trainingsstart Kampfsport mit Shotokan Karate</li></ul></div>
+      <div class="year"><time>1999</time><ul><li>Landesmeister in Pointfighting</li></ul></div>
+      <div class="year">
+        <time>2000</time>
+        <ul>
+          <li>Staatsmeister in Pointfighting und Leichtkontakt Kickboxen</li>
+          <li>Einberufung ins österreichische Nationalteam</li>
+        </ul>
+      </div>
+      <div class="year"><time>2001</time><ul><li>Schwarzer Gürtel in Kickboxen (1. DAN)</li></ul></div>
+      <div class="year">
+        <time>2004</time>
+        <ul>
+          <li>Staatsmeister in Pointfighting und Leichtkontakt Kickboxen</li>
+          <li>Schwarzer Gürtel (2. DAN) in Kickboxen</li>
+        </ul>
+      </div>
+      <div class="year">
+        <time>2005</time>
+        <ul>
+          <li>Europameister in Pointfighting und Silber in Leichtkontakt Kickboxen</li>
+          <li>WAKO-PRO Europameister in Leichtkontakt Kickboxen</li>
+          <li>Dreifacher Staatsmeister und weitere internationale Preise</li>
+        </ul>
+      </div>
+      <div class="year">
+        <time>2006</time>
+        <ul>
+          <li>Europameister in Pointfighting und Leichtkontakt</li>
+          <li>Landesmeister, Staatsmeister und Golden-Belt-Gewinner</li>
+        </ul>
+      </div>
+      <div class="year">
+        <time>2007</time>
+        <ul>
+          <li>Europameister in Pointfighting und Leichtkontakt</li>
+          <li>3-facher World-Cup-Sieger</li>
+          <li>Landesmeister, Staatsmeister und WAKO-PRO Weltmeister in Leichtkontakt Kickboxen</li>
+        </ul>
+      </div>
+      <div class="year">
+        <time>2008</time>
+        <ul><li>Mitgründer des Vereins <a href="https://tae-kibo.at/" target="_blank" rel="noopener">Team TAE-KIBO</a></li></ul>
+      </div>
+      <div class="year">
+        <time>2010</time>
+        <ul>
+          <li>4-facher Staatsmeister (Pointfighting, Leichtkontakt, Vollkontakt und Team)</li>
+          <li>World-Cup-Sieg und weitere internationale Siege</li>
+          <li>Goldenes Ehrenzeichen für Verdienste um die Republik Österreich</li>
+          <li>Schwarzer Gürtel (4. DAN) in Kickboxen</li>
+          <li>Team TAE-KIBO wird Team-Staatsmeister in Pointfighting</li>
+        </ul>
+      </div>
+      <div class="year">
+        <time>2011</time>
+        <ul>
+          <li>2-facher WAKO-PRO Austrian Champion</li>
+          <li>World-Cup-Siege</li>
+        </ul>
+      </div>
+      <div class="year">
+        <time>2012</time>
+        <ul>
+          <li>2× Gold bei der ISKA-Weltmeisterschaft in Orlando (USA)</li>
+          <li>Irish Open Sieger in Vollkontakt</li>
+        </ul>
+      </div>
+      <div class="year">
+        <time>2013</time>
+        <ul>
+          <li>World-Cup-Sieg in Innsbruck und Rimini</li>
+          <li>PRO Light Contact Battle Sieger in München und WAKO-Weltmeister in Antalya</li>
+        </ul>
+      </div>
+      <div class="year">
+        <time>2014</time>
+        <ul><li>Ernennung zum Präsidenten des Wiener Landesfachverbands für Kickboxen und Thaiboxen</li></ul>
+      </div>
+      <div class="year">
+        <time>2015</time>
+        <ul>
+          <li>Drei World-Cup-Siege</li>
+          <li>Vier Staatsmeistertitel</li>
+          <li>2-facher ISKA-Weltmeister in Orlando (USA) sowie Dutch Open Gewinner in Amsterdam</li>
+          <li>Team TAE-KIBO wird bei der BSO Crystal Gala ausgezeichnet</li>
+          <li>Filmproduktion mit der Filmakademie Wien „The DOJO“</li>
+        </ul>
+      </div>
+      <div class="year">
+        <time>2016</time>
+        <ul>
+          <li>Sportunterricht in Kickboxen am Universitätssportinstitut (USI)</li>
+          <li>North American Champion in Las Vegas</li>
+          <li>Nordic Open in Kopenhagen und 5-facher Staatsmeister</li>
+          <li>300 km Rad-Ergometer (IndoorCYCLE300) — Spenden 100 % an Jugend am Werk</li>
+        </ul>
+      </div>
+      <div class="year">
+        <time>2017</time>
+        <ul>
+          <li>Staatsmeister in Kickboxen (5× Gold)</li>
+          <li>Verleihung des Sportehrenzeichens der Stadt Wien</li>
+          <li>Erneutes IndoorCYCLE300 für Jugend am Werk</li>
+        </ul>
+      </div>
+      <div class="year">
+        <time>2018</time>
+        <ul><li>Organisation der „Offenen Wiener Landesmeisterschaften“</li></ul>
+      </div>
+      <div class="year">
+        <time>2020</time>
+        <ul><li>Schwarzer Gürtel (1. DAN) in Taekwon-Do ITF</li></ul>
+      </div>
+      <div class="year">
+        <time>2022</time>
+        <ul><li>Vienna Charity Run — die meisten Kilometer in 6 Stunden (58,5 km)</li></ul>
+      </div>
+      <div class="year">
+        <time>2023</time>
+        <ul>
+          <li>100-km-Marsch mit 18 kg Gepäck in 20 Stunden</li>
+          <li>100-km-Lauf in 10 Stunden 14 Minuten</li>
+          <li>Schwarzer Gürtel (5. DAN) in Kickboxen</li>
+          <li>4-facher WMAC-Weltmeister in Schwabmünchen (GER)</li>
+        </ul>
+      </div>
+      <div class="year">
+        <time>2024</time>
+        <ul><li>4-facher WMAC-Weltmeister in Chomutov (CZE)</li></ul>
+      </div>
+      <div class="year">
+        <time>2025</time>
+        <ul>
+          <li>Nationalteam-Trainer WMAC</li>
+          <li>Projekt „RUN24H“ — 160 km Laufen in 24 Stunden</li>
+          <li>3-facher WMAC-Weltmeister in Hull (GBR)</li>
+        </ul>
+      </div>
+      <div class="year">
+        <time>2026</time>
+        <ul>
+          <li>Projekt „RUN48H“ — 230 km Laufen in 48 Stunden</li>
+          <li>3-facher WMAC-Weltmeister in Bregenz (AUT)</li>
+        </ul>
+      </div>
+      <div class="year">
+        <time>2027</time>
+        <ul><li class="soon">In Vorbereitung: Projekt „RUN500“ — 500 km Laufen</li></ul>
+      </div>
+    </div>
+
+    <footer>
+      Personal Brand · Gym nur als Link:
+      <a href="https://tae-kibo.at/" target="_blank" rel="noopener">tae-kibo.at</a>
+      · <a href="mailto:trainwith@b-levente.at">trainwith@b-levente.at</a>
+    </footer>
+  </main>
+
+  <script>
+    const demo = new URLSearchParams(location.search).get("demo");
+    const back = document.getElementById("back-home");
+    if (demo === "b") {
+      back.href = "../b/#weg";
+      back.textContent = "← Zurück zu Vorschlag B (Hybrid)";
+    } else {
+      back.href = "../b2/";
+      back.textContent = "← Zurück zu Vorschlag B2";
+    }
+  </script>
+</body>
+</html>
