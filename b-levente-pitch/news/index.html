@@ -302,7 +302,6 @@
     <div class="demo-bar">
     <div class="demo-bar-label"><strong>News</strong> · Instagram @levente.bertalan</div>
     <nav class="demo-bar-links" aria-label="Vorschlag wechseln">
-      <a href="../b/">B · Hybrid</a>
       <a href="../b2/">B2 · Bio-Seite</a>
       <a href="../c/">C · Karte</a>
       <a href="../d/">D · Ort</a>
@@ -315,8 +314,8 @@
       <h1>Stories &amp; Posts</h1>
       <p class="lede">Live aus dem Instagram-Profil von Levente Bertalan — Stories öffnen auf Instagram, Posts laufen im Feed darunter.</p>
       <nav class="site-nav" aria-label="Seitennavigation">
-        <a id="home-link" href="../b/">Home</a>
-        <a id="bio-link" href="../bio/?demo=b">Bio</a>
+        <a id="home-link" href="../b2/">Home</a>
+        <a id="bio-link" href="../bio/?demo=b2">Bio</a>
         <a class="is-active" href="./">News</a>
         <a href="mailto:trainwith@b-levente.at">Kontakt</a>
       </nav>
@@ -400,9 +399,9 @@
   </footer>
   <script>
     const params = new URLSearchParams(location.search);
-    const demo = (params.get("demo") || "b").toLowerCase();
-    const allowed = ["b", "b2", "c", "d"];
-    const key = allowed.includes(demo) ? demo : "b";
+    const demo = (params.get("demo") || "b2").toLowerCase();
+    const allowed = ["b2", "c", "d"];
+    const key = demo === "b" || !allowed.includes(demo) ? "b2" : demo;
     document.documentElement.dataset.demo = key;
 
     const home = document.getElementById("home-link");
@@ -420,7 +419,7 @@
     frame.addEventListener("error", () => document.body.classList.add("embed-failed"));
 
     // Load demo-specific display fonts when needed
-    if (key === "b" || key === "b2" || key === "c" || key === "d") {
+    if (key === "b2" || key === "c" || key === "d") {
       const l = document.createElement("link");
       l.rel = "stylesheet";
       l.href = "https://fonts.googleapis.com/css2?family=Syne:wght@700&display=swap";
