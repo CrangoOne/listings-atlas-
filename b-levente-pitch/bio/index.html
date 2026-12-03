@@ -147,6 +147,8 @@
     <nav class="demo-bar-links" aria-label="Vorschlag wechseln">
       <a href="../b/">B · Hybrid</a>
       <a href="../b2/">B2 · Bio-Seite</a>
+      <a href="../c/">C · Karte</a>
+      <a href="../d/">D · Ort</a>
     </nav>
   </div>
 
@@ -339,13 +341,15 @@
   <script>
     const demo = new URLSearchParams(location.search).get("demo");
     const back = document.getElementById("back-home");
-    if (demo === "b") {
-      back.href = "../b/#weg";
-      back.textContent = "← Zurück zu Vorschlag B (Hybrid)";
-    } else {
-      back.href = "../b2/";
-      back.textContent = "← Zurück zu Vorschlag B2";
-    }
+    const homes = {
+      b: ["../b/#weg", "← Zurück zu Vorschlag B (Hybrid)"],
+      b2: ["../b2/", "← Zurück zu Vorschlag B2"],
+      c: ["../c/#ort", "← Zurück zu Vorschlag C (Karte)"],
+      d: ["../d/#angebot", "← Zurück zu Vorschlag D (Ort)"],
+    };
+    const [href, text] = homes[demo] || homes.b2;
+    back.href = href;
+    back.textContent = text;
   </script>
 </body>
 </html>

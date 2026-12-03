@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Levente B. — Ort an den Angeboten (Vorschlag D)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --demo-accent: #d4a574;
+      --bg: #07090e;
+      --steel: #8eacc2;
+      --warm: #e8b48a;
+      --paper: #eef3f7;
+      --mute: rgba(238, 243, 247, 0.7);
+      --line: rgba(142, 172, 194, 0.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--paper); font-family: "Syne", system-ui, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+
+    .demo-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+      display: flex; flex-direction: column; align-items: stretch; gap: 0.45rem;
+      padding: 0.55rem 0.85rem;
+      padding-top: calc(0.55rem + env(safe-area-inset-top, 0px));
+      background: rgba(7, 9, 14, 0.94);
+      border-bottom: 1px solid color-mix(in srgb, var(--demo-accent) 45%, transparent);
+      backdrop-filter: blur(10px);
+      font-size: 0.75rem;
+      font-family: system-ui, sans-serif;
+    }
+    .demo-bar-label { line-height: 1.3; color: rgba(242,239,232,0.85); }
+    .demo-bar-label strong { color: var(--demo-accent); font-weight: 600; }
+    .demo-bar-links { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .demo-bar-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 2rem; min-height: 2rem; padding: 0.3rem 0.65rem;
+      border: 1px solid rgba(238,243,247,0.28); border-radius: 999px; line-height: 1; white-space: nowrap;
+    }
+    .demo-bar-links a:hover,
+    .demo-bar-links a[aria-current="page"] { border-color: var(--demo-accent); color: var(--demo-accent); }
+    @media (min-width: 720px) {
+      .demo-bar {
+        flex-direction: row; align-items: center; justify-content: space-between;
+        gap: 0.75rem; padding: 0.55rem 1rem;
+      }
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      padding-top: calc(3.4rem + env(safe-area-inset-top, 0px));
+      overflow: hidden;
+      display: grid;
+      align-content: end;
+    }
+    .media {
+      position: absolute; inset: 0;
+      background: #07090e;
+      overflow: hidden;
+    }
+    .media video {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: min(52vw, 560px);
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      filter: contrast(1.08) saturate(0.9) brightness(0.82);
+    }
+    .media.is-still {
+      background: #07090e center/cover no-repeat;
+    }
+    .media.is-still video { opacity: 0; pointer-events: none; }
+    .media[data-shot="team"] { background-image: url("../assets/hero-team.jpg"); background-position: center 30%; }
+    .media[data-shot="pads"] video { object-position: center 35%; filter: contrast(1.05) saturate(0.85) brightness(0.78); }
+    .media[data-shot="brooklyn"] video { object-position: center 30%; filter: contrast(1.06) saturate(0.95) brightness(0.85); }
+    /* Soft dissolve into page black — same seamless treatment as Demo A NYC.
+       Desktop: veil tracks the right-side video panel (not the full hero). */
+    .reel-veil {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: min(52vw, 560px);
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      background:
+        radial-gradient(ellipse 78% 72% at 50% 42%, transparent 42%, rgba(7, 9, 14, 0.55) 78%, var(--bg) 100%),
+        linear-gradient(90deg, var(--bg) 0%, transparent 18%, transparent 88%, rgba(7, 9, 14, 0.35) 100%),
+        linear-gradient(180deg, rgba(7, 9, 14, 0.55) 0%, transparent 18%, transparent 72%, var(--bg) 100%);
+    }
+    .media[data-shot="kick"] .reel-veil,
+    .media[data-shot="brooklyn"] .reel-veil,
+    .media[data-shot="pads"] .reel-veil {
+      opacity: 1;
+    }
+    .wash {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 50% at 78% 35%, rgba(232, 180, 138, 0.2), transparent 55%),
+        linear-gradient(90deg, rgba(7,9,14,0.97) 0%, rgba(7,9,14,0.78) 38%, rgba(7,9,14,0.28) 68%, rgba(7,9,14,0.45) 100%),
+        linear-gradient(180deg, rgba(7,9,14,0.2) 0%, transparent 35%, rgba(7,9,14,0.92) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .photo-pick {
+      position: relative; z-index: 5;
+      width: min(1100px, calc(100% - 2rem));
+      margin: 0 auto 0.85rem;
+      display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;
+      font-family: system-ui, sans-serif; font-size: 0.72rem; color: var(--mute);
+    }
+    .photo-pick span { margin-right: 0.2rem; }
+    .photo-pick button {
+      appearance: none;
+      border: 1px solid rgba(238,243,247,0.28);
+      background: rgba(7,9,14,0.55);
+      color: var(--paper);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font: inherit;
+      cursor: pointer;
+    }
+    .photo-pick button[aria-pressed="true"] { border-color: var(--steel); color: var(--steel); }
+
+    .frame {
+      position: relative; z-index: 4;
+      width: min(1100px, calc(100% - 2rem));
+      margin: 0 auto 8vh;
+      animation: rise 0.9s ease both;
+      pointer-events: none;
+    }
+    .frame a, .frame .btn, .topnav { pointer-events: auto; }
+    #hero-media { z-index: 3; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+    .topnav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10vh;
+      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute);
+    }
+    .topnav b { color: var(--paper); font-weight: 700; white-space: nowrap; }
+    .topnav div { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: flex-end; }
+
+    h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic; font-weight: 600;
+      font-size: clamp(3rem, 9vw, 5.8rem);
+      line-height: 0.95; color: var(--paper);
+    }
+    .tag {
+      margin: 0.75rem 0 0.85rem;
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      font-weight: 700; letter-spacing: 0.06em; color: var(--steel);
+    }
+    .quote {
+      margin: 0 0 0.85rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic; font-size: 1.35rem; color: var(--warm);
+    }
+    .lede {
+      margin: 0 0 1.35rem; max-width: 30rem;
+      color: var(--mute); line-height: 1.55; font-weight: 500;
+    }
+    .ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .btn {
+      padding: 0.85rem 1.25rem; border-radius: 2px;
+      font-weight: 700; font-size: 0.9rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-main { background: var(--warm); color: #1a120e; }
+    .btn-ghost { border: 1px solid rgba(238,243,247,0.4); }
+    .city {
+      margin-top: 1.5rem; font-size: 0.75rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(238,243,247,0.45);
+    }
+    .credit {
+      margin-top: 0.55rem; font-size: 0.68rem; color: rgba(238,243,247,0.35);
+    }
+    .credit a { color: var(--steel); }
+
+    .section {
+      width: min(1100px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 3.25rem 0 0.5rem;
+    }
+    .section h2 {
+      margin: 0 0 0.45rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic; font-size: clamp(2rem, 5vw, 2.7rem);
+      font-weight: 600;
+    }
+    .section .sub {
+      margin: 0 0 1.6rem; color: var(--mute); max-width: 36rem; line-height: 1.5;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.15rem 0 0.5rem;
+    }
+    .fact {
+      border-top: 1px solid var(--line);
+      padding: 1rem 0.15rem 0.35rem;
+    }
+    .fact strong {
+      display: block;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.25rem;
+    }
+    .fact span { color: var(--mute); font-size: 0.86rem; line-height: 1.35; }
+
+    .weg-intro {
+      margin: 0 0 1.5rem;
+      max-width: 40rem;
+      color: var(--mute);
+      line-height: 1.55;
+      font-size: 0.98rem;
+    }
+    .epochs { display: grid; gap: 0.85rem; }
+    .epoch {
+      border: 1px solid var(--line);
+      background: rgba(238, 243, 247, 0.02);
+    }
+    .epoch summary {
+      list-style: none;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 7.5rem 1fr auto;
+      gap: 0.85rem;
+      align-items: baseline;
+      padding: 1rem 1.1rem;
+      font-family: system-ui, sans-serif;
+    }
+    .epoch summary::-webkit-details-marker { display: none; }
+    .epoch-range {
+      color: var(--warm);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .epoch-title {
+      font-size: 1.02rem;
+      letter-spacing: 0.02em;
+    }
+    .epoch-hint {
+      color: var(--mute);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+    .epoch[open] .epoch-hint { opacity: 0; }
+    .epoch-body {
+      padding: 0 1.1rem 1.15rem 1.1rem;
+      margin: 0;
+      border-top: 1px solid rgba(142, 172, 194, 0.15);
+    }
+    .epoch-body ul {
+      margin: 0.9rem 0 0;
+      padding: 0 0 0 1.1rem;
+      color: var(--mute);
+      line-height: 1.5;
+      font-size: 0.92rem;
+    }
+    .epoch-body li { margin: 0.35rem 0; }
+    .epoch-body strong { color: var(--paper); font-weight: 600; }
+    .weg-note {
+      margin: 1.25rem 0 0;
+      color: var(--mute);
+      font-size: 0.86rem;
+    }
+    .weg-note a { color: var(--steel); }
+
+    .offers {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .offer {
+      padding: 1.25rem 1.1rem 1.35rem;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(142,172,194,0.06), transparent 70%);
+    }
+    .offer h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--warm);
+    }
+    .offer p { margin: 0; color: var(--mute); font-size: 0.92rem; line-height: 1.45; }
+    .city a { color: inherit; border-bottom: 1px solid rgba(238,243,247,0.28); }
+    .offer-where {
+      margin: 0 0 0.55rem;
+      color: var(--paper);
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+    }
+    .offer-route {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      margin-top: 0.55rem;
+      color: var(--steel);
+      font-size: 0.9rem;
+    }
+    .place-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.15rem;
+      margin: 0.85rem 0 0;
+      font-size: 0.9rem;
+    }
+    .place-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      color: var(--steel);
+    }
+
+    .quote-carousel {
+      position: relative;
+      max-width: 42rem;
+    }
+    .quote-viewport {
+      overflow: hidden;
+      touch-action: pan-y;
+      transition: height 0.4s ease;
+    }
+    .quote-track {
+      display: flex;
+      align-items: flex-start;
+      transition: transform 0.45s ease;
+    }
+    .quote-card {
+      flex: 0 0 100%;
+      margin: 0;
+      padding: 1.5rem 1.35rem 1.4rem;
+      border-left: 2px solid var(--warm);
+      background: rgba(238, 243, 247, 0.03);
+      box-sizing: border-box;
+    }
+    .quote-card p {
+      margin: 0 0 0.65rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+      line-height: 1.45;
+      color: var(--paper);
+    }
+    /* Long quotes start collapsed so short ones don’t inherit empty space */
+    .quote-card[data-long] p {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 5;
+      overflow: hidden;
+    }
+    .quote-card[data-long].is-open p {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
+    .quote-more {
+      appearance: none;
+      border: 0;
+      background: none;
+      padding: 0;
+      margin: 0 0 0.85rem;
+      font: inherit;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--warm);
+      cursor: pointer;
+    }
+    .quote-more:hover { color: var(--steel); }
+    .quote-card:not([data-long]) .quote-more { display: none; }
+    .quote-card cite {
+      display: block;
+      font-style: normal;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--steel);
+      line-height: 1.45;
+    }
+    .quote-card cite span {
+      display: block;
+      margin-top: 0.2rem;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      font-size: 0.82rem;
+      color: var(--mute);
+    }
+    .quote-card.is-egg {
+      border-left-color: color-mix(in srgb, var(--warm) 55%, #7ec8ff);
+      background:
+        linear-gradient(135deg, rgba(126, 200, 255, 0.06), transparent 55%),
+        rgba(238, 243, 247, 0.03);
+    }
+    .quote-egg-art {
+      display: block;
+      width: min(9.5rem, 42%);
+      height: auto;
+      margin: 0 0 0.85rem;
+      border-radius: 0.35rem;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .quote-dots button.is-egg-dot {
+      background: color-mix(in srgb, var(--warm) 40%, #7ec8ff);
+      opacity: 0.55;
+    }
+    .quote-dots button.is-egg-dot[aria-current="true"] {
+      opacity: 1;
+      width: 1.1rem;
+      background: #7ec8ff;
+    }
+    .quote-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+    }
+    .quote-nav button {
+      appearance: none;
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(7, 9, 14, 0.55);
+      color: var(--paper);
+      font: inherit;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .quote-nav button:hover { border-color: var(--steel); color: var(--steel); }
+    .quote-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .quote-dots button {
+      width: 0.5rem;
+      height: 0.5rem;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(238, 243, 247, 0.28);
+      cursor: pointer;
+    }
+    .quote-dots button[aria-current="true"] { background: var(--warm); width: 1.1rem; }
+
+    .close {
+      margin: 3rem auto 0;
+      padding: 2.5rem 0 3.5rem;
+      width: min(1100px, calc(100% - 2rem));
+      border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 1.25rem;
+      justify-content: space-between; align-items: end;
+    }
+    .close p { margin: 0 0 0.4rem; color: var(--mute); max-width: 28rem; line-height: 1.45; }
+    .close .links { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    footer {
+      padding: 0 0 2.5rem;
+      text-align: center;
+      color: rgba(238,243,247,0.4);
+      font-size: 0.75rem;
+    }
+    footer a { color: var(--steel); }
+
+    @media (max-width: 900px) {
+      .facts, .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quote-carousel { max-width: none; }
+      .epoch summary { grid-template-columns: 1fr; gap: 0.25rem; }
+      .epoch-hint { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hero {
+        min-height: auto;
+        padding-top: calc(5.6rem + env(safe-area-inset-top, 0px));
+        display: flex;
+        flex-direction: column;
+      }
+      .media {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: min(58svh, 460px);
+        order: 2;
+        background-position: center top;
+      }
+      .media video {
+        width: 100%;
+        left: 0; right: 0;
+        object-fit: cover;
+        object-position: center 28%;
+        filter: contrast(1.08) saturate(0.92) brightness(0.9);
+      }
+      .media[data-shot="kick"] video { object-position: center 32%; }
+      .media[data-shot="pads"] video { object-position: center 40%; }
+      .media[data-shot="brooklyn"] video { object-position: center 30%; }
+      .reel-veil {
+        left: 0;
+        right: 0;
+        width: 100%;
+        background:
+          radial-gradient(ellipse 88% 78% at 50% 40%, transparent 38%, rgba(7, 9, 14, 0.5) 74%, var(--bg) 100%),
+          linear-gradient(90deg, var(--bg) 0%, transparent 18%, transparent 82%, var(--bg) 100%),
+          linear-gradient(180deg, rgba(7, 9, 14, 0.65) 0%, transparent 16%, transparent 70%, var(--bg) 100%);
+      }
+      .wash {
+        background: linear-gradient(180deg, transparent 55%, rgba(7,9,14,0.45) 82%, var(--bg) 100%);
+      }
+      .photo-pick { order: 1; margin-bottom: 0.5rem; }
+      .frame {
+        order: 3;
+        margin: 0 auto;
+        padding: 1.25rem 0 2.5rem;
+        background: var(--bg);
+      }
+      .topnav {
+        margin-bottom: 1.25rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+      }
+      .topnav div { gap: 0.65rem; }
+      .topnav a[href="#stimmen"] { display: none; }
+      .facts, .offers { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .frame { animation: none; }
+      .media video { display: none; }
+      .quote-viewport,
+      .quote-track { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="demo-bar-label"><strong>Vorschlag D · Ort</strong> — Halle steht an jedem Angebot, Karte als Link</div>
+    <nav class="demo-bar-links" aria-label="Vorschlag wechseln">
+      <a href="../b/">B · Hybrid</a>
+      <a href="../b2/">B2 · Bio-Seite</a>
+      <a href="../c/">C · Karte</a>
+      <a href="./" aria-current="page">D · Ort</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="media" id="hero-media" data-shot="kick">
+      <video
+        id="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="../assets/hero-kick-poster.jpg"
+      >
+        <source
+          src="../assets/hero-kick-loop.mp4"
+          type="video/mp4"
+          data-src-kick="../assets/hero-kick-loop.mp4"
+          data-src-pads="../assets/hero-pads-loop.mp4"
+          data-src-brooklyn="../assets/hero-brooklyn-loop.mp4"
+        />
+      </video>
+      <div class="reel-veil" aria-hidden="true"></div>
+      <div class="wash" aria-hidden="true"></div>
+    </div>
+
+    <div class="photo-pick" aria-label="Hintergrund wählen">
+      <span>Hintergrund:</span>
+      <button type="button" data-shot="kick" aria-pressed="true">Reel · NYC Kick</button>
+      <button type="button" data-shot="brooklyn" aria-pressed="false">Reel · Brooklyn</button>
+      <button type="button" data-shot="pads" aria-pressed="false">Reel · Pads</button>
+      <button type="button" data-shot="team" aria-pressed="false">Team</button>
+    </div>
+
+    <div class="frame">
+      <nav class="topnav" aria-label="Hauptnavigation">
+        <b>Levente B.</b>
+        <div>
+          <a href="#facts">Erfolge</a>
+          <a href="#weg">Weg</a>
+          <a href="#angebot">Ort</a>
+          <a href="#stimmen">Stimmen</a>
+          <a href="../news/?demo=d">News</a>
+        </div>
+      </nav>
+      <h1>Levente Bertalan</h1>
+      <p class="tag">5. DAN Kickboxen · WMAC Nationaltrainer · Wien</p>
+      <p class="quote">„Aua macht schlauer“</p>
+      <p class="lede">
+        Personal Training auf höchstem Niveau — personalisiert, individuell, zielgerichtet.
+        Mit dem Trainer des österreichischen Nationalteams.
+      </p>
+      <div class="ctas">
+        <a class="btn btn-main" href="mailto:trainwith@b-levente.at?subject=Personal%20Training%20Anfrage">Anfragen</a>
+        <a class="btn btn-ghost" href="https://wa.me/436763282477" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <p class="city"><a href="#angebot">Münzgasse 3 · 1030 Wien</a></p>
+    </div>
+  </header>
+
+  <section class="section" id="facts" aria-labelledby="facts-title">
+    <h2 id="facts-title">Titel, die für sich sprechen</h2>
+    <div class="facts">
+      <article class="fact"><strong>300+ Gold</strong><span>Medaillen weltweit</span></article>
+      <article class="fact"><strong>5. DAN</strong><span>Kickboxen · staatlich geprüfter Instruktor</span></article>
+      <article class="fact"><strong>1200+</strong><span>Kämpfe in 7 Disziplinen</span></article>
+      <article class="fact"><strong>WMAC</strong><span>Nationalteam-Trainer Österreich</span></article>
+      <article class="fact"><strong>Ehrenzeichen</strong><span>Republik Österreich · Stadt Wien</span></article>
+      <article class="fact"><strong>USI Wien</strong><span>Unterricht · Team TAE-KIBO</span></article>
+    </div>
+  </section>
+
+  <section class="section" id="weg" aria-labelledby="weg-title">
+    <h2 id="weg-title">Der Weg</h2>
+    <p class="sub">In Epochen statt Jahresliste — Details aufklappen.</p>
+    <p class="weg-intro">
+      Geboren in Transsilvanien, mit sieben Jahren nach Österreich (OÖ).
+      Vom Shotokan-Start 1995 über Nationalteam und Team TAE-KIBO bis zu WMAC-Weltmeisterschaften und Ultra-Projekten —
+      und Personal Training in Wien.
+    </p>
+    <div class="epochs">
+      <details class="epoch" open>
+        <summary>
+          <span class="epoch-range">–1999</span>
+          <span class="epoch-title">Herkunft &amp; Einstieg</span>
+          <span class="epoch-hint">öffnen</span>
+        </summary>
+        <div class="epoch-body">
+          <ul>
+            <li>Geboren in Transsilvanien; mit 7 Jahren nach Österreich (Oberösterreich)</li>
+            <li><strong>1995</strong> — Trainingsstart Kampfsport (Shotokan Karate)</li>
+            <li><strong>1999</strong> — Landesmeister Pointfighting</li>
+          </ul>
+        </div>
+      </details>
+      <details class="epoch">
+        <summary>
+          <span class="epoch-range">2000–2007</span>
+          <span class="epoch-title">Nationalteam &amp; Titeljahre</span>
+          <span class="epoch-hint">öffnen</span>
+        </summary>
+        <div class="epoch-body">
+          <ul>
+            <li><strong>2000</strong> — Staatsmeister Pointfighting &amp; Leichtkontakt; Einberufung Nationalteam</li>
+            <li><strong>2001–2004</strong> — 1. &amp; 2. DAN Kickboxen; weitere Staatsmeistertitel</li>
+            <li><strong>2005–2007</strong> — Europameister Pointfighting/Leichtkontakt; WAKO-PRO Europa- &amp; Weltmeister; mehrfache World-Cup-Siege</li>
+          </ul>
+        </div>
+      </details>
+      <details class="epoch">
+        <summary>
+          <span class="epoch-range">2008–2015</span>
+          <span class="epoch-title">Team TAE-KIBO &amp; Ehrenzeichen</span>
+          <span class="epoch-hint">öffnen</span>
+        </summary>
+        <div class="epoch-body">
+          <ul>
+            <li><strong>2008</strong> — Mitgründer <a href="https://tae-kibo.at/" target="_blank" rel="noopener">Team TAE-KIBO</a></li>
+            <li><strong>2010</strong> — 4. DAN; goldenes Ehrenzeichen der Republik Österreich; Team-Staatsmeister</li>
+            <li><strong>2012–2015</strong> — ISKA-Weltmeister (Orlando); Präsident Wiener Landesfachverband; BSO-Auszeichnung; Film „The DOJO“</li>
+          </ul>
+        </div>
+      </details>
+      <details class="epoch">
+        <summary>
+          <span class="epoch-range">2016–2020</span>
+          <span class="epoch-title">Trainer, USI &amp; Stadt Wien</span>
+          <span class="epoch-hint">öffnen</span>
+        </summary>
+        <div class="epoch-body">
+          <ul>
+            <li><strong>2016</strong> — Kickbox-Unterricht am USI Universität Wien; North American Champion; Charity IndoorCYCLE300</li>
+            <li><strong>2017</strong> — Sportehrenzeichen der Stadt Wien; 5× Gold Staatsmeisterschaft</li>
+            <li><strong>2018–2020</strong> — Offene Wiener Landesmeisterschaften; 1. DAN Taekwon-Do ITF</li>
+          </ul>
+        </div>
+      </details>
+      <details class="epoch">
+        <summary>
+          <span class="epoch-range">2022–2027</span>
+          <span class="epoch-title">Ultra &amp; WMAC</span>
+          <span class="epoch-hint">öffnen</span>
+        </summary>
+        <div class="epoch-body">
+          <ul>
+            <li><strong>2022–2023</strong> — Charity Run / 100-km-Projekte; <strong>5. DAN</strong> Kickboxen; 4× WMAC-Weltmeister</li>
+            <li><strong>2024–2025</strong> — weitere WMAC-Titel; Nationalteam-Trainer WMAC; RUN24H (160 km)</li>
+            <li><strong>2026</strong> — RUN48H (230 km); 3× WMAC-Weltmeister Bregenz</li>
+            <li><strong>2027</strong> — in Vorbereitung: Projekt RUN500 (500 km)</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <p class="weg-note">
+      Vollständige Jahresliste:
+      <a href="../bio/?demo=d">Bio-Detailseite</a>
+    </p>
+  </section>
+
+  <section class="section" id="angebot" aria-labelledby="offer-title">
+    <h2 id="offer-title">Drei Wege zum Training</h2>
+    <p class="sub">Vor Ort in der Halle von Team TAE-KIBO. Training Plus geht auch online.</p>
+    <div class="offers">
+      <article class="offer">
+        <h3>Personal Training</h3>
+        <p class="offer-where">Halle · Münzgasse 3, 1030 Wien</p>
+        <p>Maßgeschneidert zu flexiblen Zeiten. Fitness, Kampfsport, Rehabilitation &amp; Prävention — an dich angepasst.</p>
+        <a class="offer-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=M%C3%BCnzgasse%203%2C%201030%20Wien" target="_blank" rel="noopener">Route zur Halle</a>
+      </article>
+      <article class="offer">
+        <h3>Training Plus</h3>
+        <p class="offer-where">Halle oder online</p>
+        <p>Planung, gezielte Einheiten und Begleitung bis Wettkampf. Auch online, wenn du nicht vor Ort bist.</p>
+      </article>
+      <article class="offer">
+        <h3>Workshops</h3>
+        <p class="offer-where">Halle · Münzgasse 3, 1030 Wien</p>
+        <p>Theorie und Praxis in kurzen Blöcken — ideal zum Einstieg oder für gezielte Themen.</p>
+        <a class="offer-route" href="https://www.openstreetmap.org/?mlat=48.203458&amp;mlon=16.385074#map=17/48.203458/16.385074" target="_blank" rel="noopener">Auf der Karte</a>
+      </article>
+    </div>
+    <p class="place-links">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Team+TAE-KIBO+M%C3%BCnzgasse+3+1030+Wien" target="_blank" rel="noopener">In Google Maps öffnen</a>
+      <a href="https://www.openstreetmap.org/?mlat=48.203458&amp;mlon=16.385074#map=17/48.203458/16.385074" target="_blank" rel="noopener">OpenStreetMap</a>
+      <a href="https://tae-kibo.at/" target="_blank" rel="noopener">Team TAE-KIBO · Kurse</a>
+    </p>
+  </section>
+
+  <section class="section" id="stimmen" aria-labelledby="quotes-title">
+    <h2 id="quotes-title">Stimmen aus dem Training</h2>
+    <p class="sub">Originalstimmen von Klienten — durchblättern.</p>
+    <div class="quote-carousel" data-carousel>
+      <div class="quote-viewport">
+        <div class="quote-track" data-track>
+          <blockquote class="quote-card" data-long>
+            <p>„Mit fast 38 Jahren und ohne Kampfsporterfahrung habe ich bei Levente mit Kickboxen angefangen. Er war der einzige Mensch, der damals in mir eine Möglichkeit erkannt hat — etwas, was ich selbst in mir nie gesehen habe. Er forderte und förderte mich, inspirierte und begleitete mich bis zu den ersten Wettkämpfen. Ein absolut außergewöhnlicher Trainer und Coach, der dir zeigt, was du werden kannst, und dich bis zum Ziel begleitet.“</p>
+            <button type="button" class="quote-more" data-more aria-expanded="false">Mehr lesen</button>
+            <cite>Andriy Karamazov<span>Solution Architect, SAP</span></cite>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>„Ich trainiere seit einem Jahr bei Levente. Er hat mich aus meiner Komfortzone geholt und mir beigebracht, Dinge durchzuziehen, auch an Tagen, an denen ich eigentlich keine Lust hab.“</p>
+            <cite>Mag. Roman Motloch<span>Jurist im Bereich Datenschutz</span></cite>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>„Levente ist ein Spitzensportler, der Herausforderungen sucht, und ein intelligenter Coach, der sich sofort an jede Situation anpasst.“</p>
+            <cite>Herbert Pietzsch<span>Head of Trading, RAG Austria AG</span></cite>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>„Levente hat eine eigene Philosophie des Trainings: dein persönliches Limit ist noch lange nicht die Grenze deines Könnens. Und er lebt es vor.“</p>
+            <cite>Mag. Bertram Eisner<span>Rechtsanwalt</span></cite>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>„Sein Wissen um den Körper und die dazu nötigen Übungen garantieren eine bessere Gesundheit — Anima sana in corpore sano.“</p>
+            <cite>Prof. Mag. Paul Halwax<span>Wiener Philharmoniker</span></cite>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>„Vorbild, Sportler, Rekordhalter, Inspiration — und vor allem ein Freund. Jedes Training ist individuell und eine Herausforderung.“</p>
+            <cite>Mag. Markus Krula<span>Strabag</span></cite>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>„Ich suchte Fitness, Kampfsport und mentales Training in einem. Das war die beste Entscheidung, die ich je getroffen habe.“</p>
+            <cite>Claudia Rusek</cite>
+          </blockquote>
+          <blockquote class="quote-card is-egg" data-egg>
+            <img class="quote-egg-art" src="../assets/pferdinand.jpg" alt="Pferdinand auf dem Skateboard" width="200" height="200" loading="lazy" />
+            <p>„Er hat die spirituelle Reise zu meiner Erkenntnis, dass ich ein Pferd bin, begleitet. Das Jahr des Pferdes hat sein Übriges getan. Ich bin zwar noch nicht gut, aber ich weiß, dass ich vier Hufe habe.“</p>
+            <cite>Pferdinand<span>Spiritueller Galopp</span></cite>
+          </blockquote>
+        </div>
+      </div>
+      <div class="quote-nav" aria-label="Testimonials steuern">
+        <button type="button" data-prev aria-label="Vorheriges Testimonial">‹</button>
+        <div class="quote-dots" data-dots></div>
+        <button type="button" data-next aria-label="Nächstes Testimonial">›</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="close">
+    <div>
+      <p>Erste Stunde: kennenlernen, Ziel klären, schon praktisch arbeiten.</p>
+      <p>trainwith@b-levente.at · +43 676 3282477</p>
+    </div>
+    <div class="links">
+      <a class="btn btn-main" href="mailto:trainwith@b-levente.at?subject=Personal%20Training%20Anfrage">Anfragen</a>
+      <a class="btn btn-ghost" href="../news/?demo=d">Instagram News</a>
+    </div>
+  </div>
+
+  <footer>
+    Training in der Halle
+    <a href="https://tae-kibo.at/" target="_blank" rel="noopener">Team TAE-KIBO</a>
+    · Münzgasse 3, 1030 Wien
+  </footer>
+  <script>
+    const media = document.getElementById("hero-media");
+    const video = document.getElementById("hero-video");
+    const source = video.querySelector("source");
+    const buttons = [...document.querySelectorAll(".photo-pick button")];
+
+    const videoSrc = {
+      kick: () => source.dataset.srcKick,
+      pads: () => source.dataset.srcPads,
+      brooklyn: () => source.dataset.srcBrooklyn,
+    };
+
+    function setShot(shot) {
+      media.dataset.shot = shot;
+      const isVideo = Boolean(videoSrc[shot]);
+      media.classList.toggle("is-still", !isVideo);
+      if (isVideo) {
+        const next = videoSrc[shot]();
+        if (source.getAttribute("src") !== next) {
+          source.setAttribute("src", next);
+          video.load();
+        }
+        video.muted = true;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.shot === shot)));
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => setShot(btn.dataset.shot));
+    });
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShot("team");
+    } else {
+      video.play().catch(() => setShot("team"));
+    }
+
+    (function initQuoteCarousel() {
+      const root = document.querySelector("[data-carousel]");
+      if (!root) return;
+      const viewport = root.querySelector(".quote-viewport");
+      const track = root.querySelector("[data-track]");
+      const slides = [...track.querySelectorAll(".quote-card")];
+      const dotsWrap = root.querySelector("[data-dots]");
+      const prev = root.querySelector("[data-prev]");
+      const next = root.querySelector("[data-next]");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let index = 0;
+      let timer = null;
+      let paused = false;
+
+      slides.forEach((slide, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        const egg = slide.hasAttribute("data-egg");
+        dot.setAttribute("aria-label", egg ? "Easter Egg" : `Testimonial ${i + 1}`);
+        if (egg) dot.classList.add("is-egg-dot");
+        dot.addEventListener("click", () => go(i, true));
+        dotsWrap.appendChild(dot);
+      });
+      const dots = [...dotsWrap.querySelectorAll("button")];
+
+      function syncHeight() {
+        const slide = slides[index];
+        if (!slide) return;
+        viewport.style.height = `${slide.offsetHeight}px`;
+      }
+
+      function go(i, user) {
+        index = (i + slides.length) % slides.length;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((d, di) => d.setAttribute("aria-current", String(di === index)));
+        // Collapse other long quotes when leaving them
+        slides.forEach((s, si) => {
+          if (si === index) return;
+          if (!s.hasAttribute("data-long")) return;
+          s.classList.remove("is-open");
+          const btn = s.querySelector("[data-more]");
+          if (btn) {
+            btn.setAttribute("aria-expanded", "false");
+            btn.textContent = "Mehr lesen";
+          }
+        });
+        requestAnimationFrame(syncHeight);
+        if (user) restart();
+      }
+
+      function restart() {
+        if (reduce || paused) return;
+        clearInterval(timer);
+        timer = setInterval(() => go(index + 1, false), 8000);
+      }
+
+      root.querySelectorAll("[data-more]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".quote-card");
+          const open = !card.classList.contains("is-open");
+          card.classList.toggle("is-open", open);
+          btn.setAttribute("aria-expanded", String(open));
+          btn.textContent = open ? "Weniger" : "Mehr lesen";
+          paused = open;
+          if (open) clearInterval(timer);
+          else restart();
+          requestAnimationFrame(syncHeight);
+        });
+      });
+
+      prev.addEventListener("click", () => go(index - 1, true));
+      next.addEventListener("click", () => go(index + 1, true));
+
+      let startX = null;
+      viewport.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("[data-more]")) return;
+        startX = e.clientX;
+      });
+      viewport.addEventListener("pointerup", (e) => {
+        if (startX == null) return;
+        const dx = e.clientX - startX;
+        startX = null;
+        if (Math.abs(dx) < 40) return;
+        go(index + (dx < 0 ? 1 : -1), true);
+      });
+
+      window.addEventListener("resize", syncHeight);
+      go(0, false);
+      restart();
+    })();
+  </script>
+</body>
+</html>
