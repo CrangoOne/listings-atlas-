@@ -76,7 +76,10 @@
       background: #07090e center/cover no-repeat;
     }
     .media.is-still video { opacity: 0; pointer-events: none; }
-    .media[data-shot="team"] { background-image: url("../assets/hero-team.jpg"); background-position: center 30%; }
+    .media[data-shot="kick"].is-still {
+      background-image: url("../assets/hero-kick-poster.jpg");
+      background-position: center 18%;
+    }
     .media[data-shot="pads"] video { object-position: center 35%; filter: contrast(1.05) saturate(0.85) brightness(0.78); }
     .media[data-shot="brooklyn"] video { object-position: center 30%; filter: contrast(1.06) saturate(0.95) brightness(0.85); }
     /* Soft dissolve into page black — same seamless treatment as Demo A NYC.
@@ -599,7 +602,6 @@
       <button type="button" data-shot="kick" aria-pressed="true">Reel · NYC Kick</button>
       <button type="button" data-shot="brooklyn" aria-pressed="false">Reel · Brooklyn</button>
       <button type="button" data-shot="pads" aria-pressed="false">Reel · Pads</button>
-      <button type="button" data-shot="team" aria-pressed="false">Team</button>
     </div>
 
     <div class="frame">
@@ -782,10 +784,17 @@
       btn.addEventListener("click", () => setShot(btn.dataset.shot));
     });
 
+    function showKickStill() {
+      media.dataset.shot = "kick";
+      media.classList.add("is-still");
+      video.pause();
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.shot === "kick")));
+    }
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShot("team");
+      showKickStill();
     } else {
-      video.play().catch(() => setShot("team"));
+      video.play().catch(() => showKickStill());
     }
 
     (function initQuoteCarousel() {
