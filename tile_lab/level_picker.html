@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Tile Lab level picker</title>
-    <script src="./assets/scene_persist.js?v=facing4"></script>
-    <script type="module" crossorigin src="./assets/index-place-floor.js?v=facing4"></script>
+    <script src="./assets/scene_persist.js?v=lazyAtlas2"></script>
+    <script type="module" crossorigin src="./assets/index-place-floor.js?v=phoneDock3"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-qKOAs9om.css">
     <style>
       /* overflow-x:auto makes overflow-y compute to auto too, which clips the
@@ -335,6 +335,137 @@
           grid-column: 1 / -1;
         }
       }
+
+      /* Phone dock: mode stays under the thumb. Pieces are a swipe rail,
+         not a page of assets between Erase and Place. */
+      .action-dock {
+        background: var(--panel, #2a211c);
+        border-bottom: 1px solid var(--line, #4a3a30);
+        z-index: 6;
+      }
+      .asset-sheet {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-height: 210px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 8px 10px 6px;
+        border-bottom: 1px solid var(--line, #4a3a30);
+      }
+      body:not(.placing) #assetSheet { display: none !important; }
+      #facingHelp { display: none; }
+      #castPlay > p.legend { display: none; }
+      #castPlay { padding-top: 8px; padding-bottom: 8px; }
+      html { scroll-padding-bottom: var(--dock-h, 76px); }
+      .sheet-head { display: flex; gap: 6px; align-items: center; }
+      .sheet-head #pieceFolderRow { flex: 1 1 auto; min-width: 0; }
+      #assetSheet #pieceNote { display: none; }
+      #pieceFindBtn { flex: 0 0 auto; }
+      #pieceNote {
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .palette-filters { margin: 0; }
+      .palette-filters .row,
+      #pieceFolderRow,
+      #pieceSetRow,
+      #pieceSubRow {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .palette-filters .row button { flex: 0 0 auto; }
+      #pieceSearch {
+        width: 100%;
+        min-height: 40px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--line, #4a3a30);
+        background: #3a2d25;
+        color: var(--text, #f0e2cf);
+        font: 16px/1.3 system-ui, sans-serif;
+      }
+      #palette {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 6px;
+        margin: 0;
+        padding: 0 0 4px;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+      }
+      #palette button {
+        flex: 0 0 76px;
+        width: 76px;
+        min-height: 84px;
+        scroll-snap-align: start;
+      }
+      #palette .palette-section {
+        flex: 0 0 auto;
+        align-self: center;
+        margin: 0;
+        padding: 0 6px;
+        border: 0;
+        border-left: 1px solid var(--line, #4a3a30);
+        background: transparent;
+        grid-column: auto;
+        white-space: nowrap;
+      }
+      #facingPanel { margin: 0; }
+      #facingPanel > label { display: none !important; }
+      #facingMenu {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 6px;
+        margin: 0;
+        grid-template-columns: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      #facingMenu button {
+        flex: 0 0 76px;
+        width: 76px;
+        min-height: 84px;
+      }
+      .dock-context { padding: 0 10px; }
+      .dock-context:has(#multiBanner:not([hidden])),
+      .dock-context:has(#moveBanner:not([hidden])),
+      .dock-context:has(#msg:not(:empty)) { padding-top: 6px; }
+      .dock-modes {
+        display: flex;
+        gap: 6px;
+        align-items: stretch;
+        padding: 8px 10px;
+      }
+      .dock-modes button {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 6px 8px;
+      }
+      #dockPieceBtn {
+        flex: 1.35 1 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      @media (max-width: 959px) {
+        .action-dock {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          border-bottom: 0;
+          border-top: 1px solid var(--line, #4a3a30);
+          padding-bottom: env(safe-area-inset-bottom);
+          box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+        }
+        body { padding-bottom: calc(var(--dock-h, 76px) + 8px); }
+      }
     </style>
   </head>
   <body>
@@ -369,7 +500,7 @@
       <h2>Layers</h2>
       <p class="legend">The picture stays the whole room. The grid and the selected cell show the Show-layer filter. On Rugs, a tap on the rug picture selects that rug. The bar is an Object — removing it leaves the floor. On top is for a glass on the bar. Stack order: Floor, Rugs, Objects, On top.</p>
       <h2>Pieces</h2>
-      <p class="legend">Folders follow stack layers. Wood / Stone / Proposal A keep matching floor and wall tiles together. Objects split into Bar, Counter, and Furniture.</p>
+      <p class="legend">Place opens the piece bar above Select / Place / Erase. Swipe a folder, or type a name. The picture and the diamond stay put.</p>
       <h2>Edits</h2>
       <p class="legend">Edits stick on this phone. The first change also pins a private base so a later catalog publish does not wipe your layout. Keep this scene folds the picture into that base; Reset to catalog drops the pin. Copy edits for chat (<code>put</code>/<code>erase</code>/<code>lock</code>/<code>unlock</code>); Copy level JSON when you want the agent to land the scene in git.</p>
       <h2>Cells map</h2>
@@ -386,32 +517,25 @@
       </section>
 
       <div class="tools">
-        <div class="tools-scroll">
-          <section class="workspace-controls">
-            <div class="control-block">
-              <h2>Mode</h2>
-              <div class="row segmented" role="group" aria-label="Mode">
-                <button id="mSelect" class="on" type="button">Select</button>
-                <button id="mPlace" type="button">Tap to place</button>
-                <button id="mErase" type="button">Tap to erase</button>
-              </div>
+        <div id="actionDock" class="action-dock">
+          <div id="assetSheet" class="asset-sheet">
+            <div class="sheet-head">
+              <button id="pieceFindBtn" type="button" aria-expanded="false" aria-controls="pieceSearch">Find</button>
+              <div id="pieceFolderRow" class="row" role="group" aria-label="Piece folder"></div>
             </div>
-            <div class="control-block">
-              <h2>Show layer</h2>
-              <div id="viewLayerRow" class="row segmented" role="group" aria-label="Show layer"></div>
+            <div id="pieceSetRow" class="row" role="group" aria-label="Material set" hidden></div>
+            <div id="pieceSubRow" class="row" role="group" aria-label="Object group" hidden></div>
+            <input id="pieceSearch" type="search" placeholder="Find a piece" aria-label="Find a piece" enterkeyhint="search" autocomplete="off" hidden>
+            <div id="palette"></div>
+            <div id="facingPanel" hidden>
+              <h3 id="facingTitle">Facing</h3>
+              <p id="facingHelp" class="legend"></p>
+              <label class="legend">Facing <select id="facingSel" aria-label="Facing"></select></label>
+              <div id="facingMenu" role="group" aria-label="Facing choices"></div>
             </div>
-            <div id="msg" role="status"></div>
-          </section>
-
-          <section id="layerPanel" hidden>
-            <h2 id="layerPanelTitle">Change layer</h2>
-            <p id="layerPanelHelp" class="legend help-copy">Tap a chair, carpet, or other piece in the room. Its layer buttons show up here.</p>
-            <div id="layerPanelRows"></div>
-          </section>
-
-          <section id="selectionPanel" hidden>
-            <h2 id="cellTitle">Selection</h2>
-            <div id="cellObjs" class="row"></div>
+            <p id="pieceNote" class="legend"></p>
+          </div>
+          <div id="dockContext" class="dock-context">
             <div id="multiBanner" class="row" hidden>
               <span id="multiText"></span>
               <button id="multiPlaceBtn" type="button" class="primary">Place on cells</button>
@@ -423,35 +547,47 @@
               <span id="moveText"></span>
               <button id="moveCancel" type="button">Cancel move</button>
             </div>
-          </section>
-
-          <section>
-            <h2>Pieces</h2>
-            <div class="palette-filters">
-              <div id="pieceFolderRow" class="row" role="group" aria-label="Piece folder"></div>
-              <div id="pieceSetRow" class="row" role="group" aria-label="Material set" hidden></div>
-              <div id="pieceSubRow" class="row" role="group" aria-label="Object group" hidden></div>
+            <div id="msg" role="status"></div>
+          </div>
+          <div class="dock-modes" role="group" aria-label="Mode">
+            <button id="mSelect" class="on" type="button">Select</button>
+            <button id="mPlace" type="button">Place</button>
+            <button id="mErase" type="button">Erase</button>
+            <button id="dockPieceBtn" type="button">Pick piece</button>
+          </div>
+        </div>
+        <div class="tools-scroll">
+          <section class="workspace-controls">
+            <div class="control-block">
+              <h2>Show layer</h2>
+              <div id="viewLayerRow" class="row segmented" role="group" aria-label="Show layer"></div>
             </div>
-            <div class="row">
-              <label>Layer for a new piece <select id="layerSel" aria-label="Layer for a new piece"></select></label>
-              <button id="placeBtn" class="primary" type="button">Place at selected cell</button>
-            </div>
-            <p class="legend help-copy">Folders follow stack layers. Wood / Stone / Proposal A keep matching floor and wall tiles together. Objects split into Bar, Counter, and Furniture. Tap a wall or chair type, then pick its facing in the submenu. The stack on one cell is Floor, Rugs, Objects, then On top.</p>
-            <p id="pieceNote" class="legend"></p>
-            <div id="palette"></div>
-            <div id="facingPanel" hidden>
-              <h3 id="facingTitle">Facing</h3>
-              <p id="facingHelp" class="legend"></p>
-              <label class="legend" style="display:block;margin:4px 0">Facing <select id="facingSel" aria-label="Facing"></select></label>
-              <div id="facingMenu" role="group" aria-label="Facing choices"></div>
-            </div>
-            <div id="lockRow" class="row"></div>
           </section>
 
           <section>
             <h2 id="cellsHeading">Cells <span class="legend">isometric, tap to select</span></h2>
             <div id="cellsWrap"><div id="cells"></div></div>
             <p class="legend help-copy">Same diamond as the picture: +x front-right, +y front-left. Blue is the wall ring, brown is floor.</p>
+          </section>
+
+          <section id="selectionPanel" hidden>
+            <h2 id="cellTitle">Selection</h2>
+            <div id="cellObjs" class="row"></div>
+          </section>
+
+          <section id="layerPanel" hidden>
+            <h2 id="layerPanelTitle">Change layer</h2>
+            <p id="layerPanelHelp" class="legend help-copy">Tap a chair, carpet, or other piece in the room. Its layer buttons show up here.</p>
+            <div id="layerPanelRows"></div>
+          </section>
+
+          <section>
+            <h2>Locks</h2>
+            <div class="row">
+              <label>Layer for a new piece <select id="layerSel" aria-label="Layer for a new piece"></select></label>
+              <button id="placeBtn" class="primary" type="button" hidden>Place at cell</button>
+            </div>
+            <div id="lockRow" class="row"></div>
           </section>
         </div>
 
@@ -484,13 +620,23 @@
       (function () {
         const helpBtn = document.getElementById("helpBtn");
         const helpPanel = document.getElementById("helpPanel");
-        if (!helpBtn || !helpPanel) return;
-        helpBtn.addEventListener("click", () => {
-          const open = helpPanel.classList.toggle("open");
-          helpPanel.hidden = !open;
-          helpBtn.setAttribute("aria-expanded", open ? "true" : "false");
-        });
+        if (helpBtn && helpPanel) {
+          helpBtn.addEventListener("click", () => {
+            const open = helpPanel.classList.toggle("open");
+            helpPanel.hidden = !open;
+            helpBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+        }
+        const dock = document.getElementById("actionDock");
+        if (dock && window.ResizeObserver) {
+          const apply = () => {
+            document.documentElement.style.setProperty("--dock-h", dock.offsetHeight + "px");
+          };
+          new ResizeObserver(apply).observe(dock);
+          apply();
+        }
       })();
     </script>
+    <script src="./assets/cast_play.js?v=fast10"></script>
   </body>
 </html>
