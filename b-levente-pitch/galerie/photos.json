@@ -1,0 +1,722 @@
+[
+  {
+    "id": "2005-donauinselfest",
+    "year": 2005,
+    "caption": "Donauinselfest",
+    "thumb": "../assets/galerie/thumbs/2005-donauinselfest.jpg",
+    "full": "../assets/galerie/full/2005-donauinselfest.jpg",
+    "w": 1600,
+    "h": 1200
+  },
+  {
+    "id": "2005-europameister",
+    "year": 2005,
+    "caption": "Europameister",
+    "thumb": "../assets/galerie/thumbs/2005-europameister.jpg",
+    "full": "../assets/galerie/full/2005-europameister.jpg",
+    "w": 1600,
+    "h": 1200
+  },
+  {
+    "id": "2005-pro-europameister-1",
+    "year": 2005,
+    "caption": "PRO-Europameister 1",
+    "thumb": "../assets/galerie/thumbs/2005-pro-europameister-1.jpg",
+    "full": "../assets/galerie/full/2005-pro-europameister-1.jpg",
+    "w": 876,
+    "h": 1200
+  },
+  {
+    "id": "2005-pro-europameister-2",
+    "year": 2005,
+    "caption": "PRO-Europameister 2",
+    "thumb": "../assets/galerie/thumbs/2005-pro-europameister-2.jpg",
+    "full": "../assets/galerie/full/2005-pro-europameister-2.jpg",
+    "w": 1063,
+    "h": 1600
+  },
+  {
+    "id": "2006-slowenien-open",
+    "year": 2006,
+    "caption": "Slowenien Open",
+    "thumb": "../assets/galerie/thumbs/2006-slowenien-open.jpg",
+    "full": "../assets/galerie/full/2006-slowenien-open.jpg",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "id": "2007-galafight",
+    "year": 2007,
+    "caption": "Galafight",
+    "thumb": "../assets/galerie/thumbs/2007-galafight.jpg",
+    "full": "../assets/galerie/full/2007-galafight.jpg",
+    "w": 640,
+    "h": 564
+  },
+  {
+    "id": "2007-irish-open",
+    "year": 2007,
+    "caption": "Irish Open",
+    "thumb": "../assets/galerie/thumbs/2007-irish-open.jpg",
+    "full": "../assets/galerie/full/2007-irish-open.jpg",
+    "w": 1600,
+    "h": 1200
+  },
+  {
+    "id": "2007-pro-weltmeister-1",
+    "year": 2007,
+    "caption": "PRO-Weltmeister 1",
+    "thumb": "../assets/galerie/thumbs/2007-pro-weltmeister-1.jpg",
+    "full": "../assets/galerie/full/2007-pro-weltmeister-1.jpg",
+    "w": 669,
+    "h": 768
+  },
+  {
+    "id": "2007-pro-weltmeister-2",
+    "year": 2007,
+    "caption": "PRO-Weltmeister 2",
+    "thumb": "../assets/galerie/thumbs/2007-pro-weltmeister-2.jpg",
+    "full": "../assets/galerie/full/2007-pro-weltmeister-2.jpg",
+    "w": 1024,
+    "h": 682
+  },
+  {
+    "id": "2008-staatsmeister",
+    "year": 2008,
+    "caption": "Staatsmeister",
+    "thumb": "../assets/galerie/thumbs/2008-staatsmeister.jpg",
+    "full": "../assets/galerie/full/2008-staatsmeister.jpg",
+    "w": 1600,
+    "h": 1200
+  },
+  {
+    "id": "2009-staatsmeister",
+    "year": 2009,
+    "caption": "Staatsmeister",
+    "thumb": "../assets/galerie/thumbs/2009-staatsmeister.jpg",
+    "full": "../assets/galerie/full/2009-staatsmeister.jpg",
+    "w": 1600,
+    "h": 1063
+  },
+  {
+    "id": "2012-shooting",
+    "year": 2012,
+    "caption": "Shooting",
+    "thumb": "../assets/galerie/thumbs/2012-shooting.jpg",
+    "full": "../assets/galerie/full/2012-shooting.jpg",
+    "w": 900,
+    "h": 1350
+  },
+  {
+    "id": "2012-shooting-2",
+    "year": 2012,
+    "caption": "Shooting 2",
+    "thumb": "../assets/galerie/thumbs/2012-shooting-2.jpg",
+    "full": "../assets/galerie/full/2012-shooting-2.jpg",
+    "w": 900,
+    "h": 1350
+  },
+  {
+    "id": "2012-videodreh",
+    "year": 2012,
+    "caption": "Videodreh",
+    "thumb": "../assets/galerie/thumbs/2012-videodreh.jpg",
+    "full": "../assets/galerie/full/2012-videodreh.jpg",
+    "w": 1200,
+    "h": 800
+  },
+  {
+    "id": "2012-videodreh-2",
+    "year": 2012,
+    "caption": "Videodreh 2",
+    "thumb": "../assets/galerie/thumbs/2012-videodreh-2.jpg",
+    "full": "../assets/galerie/full/2012-videodreh-2.jpg",
+    "w": 1200,
+    "h": 800
+  },
+  {
+    "id": "2013-amsterdam",
+    "year": 2013,
+    "caption": "Amsterdam",
+    "thumb": "../assets/galerie/thumbs/2013-amsterdam.jpg",
+    "full": "../assets/galerie/full/2013-amsterdam.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2013-freunde-aus-usa",
+    "year": 2013,
+    "caption": "Freunde aus USA",
+    "thumb": "../assets/galerie/thumbs/2013-freunde-aus-usa.jpg",
+    "full": "../assets/galerie/full/2013-freunde-aus-usa.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2013-pro-intercontinental",
+    "year": 2013,
+    "caption": "PRO-Intercontinental",
+    "thumb": "../assets/galerie/thumbs/2013-pro-intercontinental.jpg",
+    "full": "../assets/galerie/full/2013-pro-intercontinental.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2013-russland",
+    "year": 2013,
+    "caption": "Russland",
+    "thumb": "../assets/galerie/thumbs/2013-russland.jpg",
+    "full": "../assets/galerie/full/2013-russland.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2013-trainer-1",
+    "year": 2013,
+    "caption": "Trainer 1",
+    "thumb": "../assets/galerie/thumbs/2013-trainer-1.jpg",
+    "full": "../assets/galerie/full/2013-trainer-1.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2013-trainer-2",
+    "year": 2013,
+    "caption": "Trainer 2",
+    "thumb": "../assets/galerie/thumbs/2013-trainer-2.jpg",
+    "full": "../assets/galerie/full/2013-trainer-2.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2013-trainer-3",
+    "year": 2013,
+    "caption": "Trainer 3",
+    "thumb": "../assets/galerie/thumbs/2013-trainer-3.jpg",
+    "full": "../assets/galerie/full/2013-trainer-3.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2013-trainer-4",
+    "year": 2013,
+    "caption": "Trainer 4",
+    "thumb": "../assets/galerie/thumbs/2013-trainer-4.jpg",
+    "full": "../assets/galerie/full/2013-trainer-4.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2013-world-cup",
+    "year": 2013,
+    "caption": "World Cup",
+    "thumb": "../assets/galerie/thumbs/2013-world-cup.jpg",
+    "full": "../assets/galerie/full/2013-world-cup.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2014-mailand",
+    "year": 2014,
+    "caption": "Mailand",
+    "thumb": "../assets/galerie/thumbs/2014-mailand.jpg",
+    "full": "../assets/galerie/full/2014-mailand.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2014-ny1",
+    "year": 2014,
+    "caption": "NY1",
+    "thumb": "../assets/galerie/thumbs/2014-ny1.jpg",
+    "full": "../assets/galerie/full/2014-ny1.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2014-philadelphia",
+    "year": 2014,
+    "caption": "Philadelphia",
+    "thumb": "../assets/galerie/thumbs/2014-philadelphia.jpg",
+    "full": "../assets/galerie/full/2014-philadelphia.jpg",
+    "w": 1059,
+    "h": 1600
+  },
+  {
+    "id": "2014-seminar-polen",
+    "year": 2014,
+    "caption": "Seminar Polen",
+    "thumb": "../assets/galerie/thumbs/2014-seminar-polen.jpg",
+    "full": "../assets/galerie/full/2014-seminar-polen.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2014-seminar-polen2",
+    "year": 2014,
+    "caption": "Seminar Polen2",
+    "thumb": "../assets/galerie/thumbs/2014-seminar-polen2.jpg",
+    "full": "../assets/galerie/full/2014-seminar-polen2.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2014-the-dojo1",
+    "year": 2014,
+    "caption": "The Dojo1",
+    "thumb": "../assets/galerie/thumbs/2014-the-dojo1.jpg",
+    "full": "../assets/galerie/full/2014-the-dojo1.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2014-the-dojo2",
+    "year": 2014,
+    "caption": "The Dojo2",
+    "thumb": "../assets/galerie/thumbs/2014-the-dojo2.jpg",
+    "full": "../assets/galerie/full/2014-the-dojo2.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2014-the-dojo3",
+    "year": 2014,
+    "caption": "The Dojo3",
+    "thumb": "../assets/galerie/thumbs/2014-the-dojo3.jpg",
+    "full": "../assets/galerie/full/2014-the-dojo3.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2014-the-dojo4",
+    "year": 2014,
+    "caption": "The Dojo4",
+    "thumb": "../assets/galerie/thumbs/2014-the-dojo4.jpg",
+    "full": "../assets/galerie/full/2014-the-dojo4.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2014-usa-1",
+    "year": 2014,
+    "caption": "USA 1",
+    "thumb": "../assets/galerie/thumbs/2014-usa-1.jpg",
+    "full": "../assets/galerie/full/2014-usa-1.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2014-usa-2",
+    "year": 2014,
+    "caption": "USA 2",
+    "thumb": "../assets/galerie/thumbs/2014-usa-2.jpg",
+    "full": "../assets/galerie/full/2014-usa-2.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2014-usa-3",
+    "year": 2014,
+    "caption": "USA 3",
+    "thumb": "../assets/galerie/thumbs/2014-usa-3.jpg",
+    "full": "../assets/galerie/full/2014-usa-3.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2014-usa-4",
+    "year": 2014,
+    "caption": "USA 4",
+    "thumb": "../assets/galerie/thumbs/2014-usa-4.jpg",
+    "full": "../assets/galerie/full/2014-usa-4.jpg",
+    "w": 1600,
+    "h": 1059
+  },
+  {
+    "id": "2015-florida1",
+    "year": 2015,
+    "caption": "Florida1",
+    "thumb": "../assets/galerie/thumbs/2015-florida1.jpg",
+    "full": "../assets/galerie/full/2015-florida1.jpg",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "id": "2015-gala1",
+    "year": 2015,
+    "caption": "Gala1",
+    "thumb": "../assets/galerie/thumbs/2015-gala1.jpg",
+    "full": "../assets/galerie/full/2015-gala1.jpg",
+    "w": 1600,
+    "h": 1064
+  },
+  {
+    "id": "2015-iska-weltmeister1",
+    "year": 2015,
+    "caption": "ISKA Weltmeister1",
+    "thumb": "../assets/galerie/thumbs/2015-iska-weltmeister1.jpg",
+    "full": "../assets/galerie/full/2015-iska-weltmeister1.jpg",
+    "w": 1600,
+    "h": 900
+  },
+  {
+    "id": "2015-schweiz",
+    "year": 2015,
+    "caption": "Schweiz",
+    "thumb": "../assets/galerie/thumbs/2015-schweiz.jpg",
+    "full": "../assets/galerie/full/2015-schweiz.jpg",
+    "w": 1600,
+    "h": 900
+  },
+  {
+    "id": "2015-trainingslager",
+    "year": 2015,
+    "caption": "Trainingslager",
+    "thumb": "../assets/galerie/thumbs/2015-trainingslager.jpg",
+    "full": "../assets/galerie/full/2015-trainingslager.jpg",
+    "w": 1080,
+    "h": 720
+  },
+  {
+    "id": "2015-trainingslager2",
+    "year": 2015,
+    "caption": "Trainingslager",
+    "thumb": "../assets/galerie/thumbs/2015-trainingslager2.jpg",
+    "full": "../assets/galerie/full/2015-trainingslager2.jpg",
+    "w": 1280,
+    "h": 960
+  },
+  {
+    "id": "2015-traininglager-oo",
+    "year": 2015,
+    "caption": "Trainingslager Oberösterreich",
+    "thumb": "../assets/galerie/thumbs/2015-traininglager-oo.jpg",
+    "full": "../assets/galerie/full/2015-traininglager-oo.jpg",
+    "w": 1600,
+    "h": 900
+  },
+  {
+    "id": "2017-500km-radfahren",
+    "year": 2017,
+    "caption": "500km Radfahren",
+    "thumb": "../assets/galerie/thumbs/2017-500km-radfahren.jpg",
+    "full": "../assets/galerie/full/2017-500km-radfahren.jpg",
+    "w": 1600,
+    "h": 1066
+  },
+  {
+    "id": "2017-500km-radfahren2",
+    "year": 2017,
+    "caption": "500km Radfahren2",
+    "thumb": "../assets/galerie/thumbs/2017-500km-radfahren2.jpg",
+    "full": "../assets/galerie/full/2017-500km-radfahren2.jpg",
+    "w": 1600,
+    "h": 1067
+  },
+  {
+    "id": "2017-gala1",
+    "year": 2017,
+    "caption": "Gala1",
+    "thumb": "../assets/galerie/thumbs/2017-gala1.jpg",
+    "full": "../assets/galerie/full/2017-gala1.jpg",
+    "w": 1600,
+    "h": 1066
+  },
+  {
+    "id": "2017-gala2",
+    "year": 2017,
+    "caption": "Gala2",
+    "thumb": "../assets/galerie/thumbs/2017-gala2.jpg",
+    "full": "../assets/galerie/full/2017-gala2.jpg",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "2017-gala3",
+    "year": 2017,
+    "caption": "Gala3",
+    "thumb": "../assets/galerie/thumbs/2017-gala3.jpg",
+    "full": "../assets/galerie/full/2017-gala3.jpg",
+    "w": 1600,
+    "h": 1066
+  },
+  {
+    "id": "fb-img-1511772113203",
+    "year": 2017,
+    "caption": "Schnappschuss",
+    "thumb": "../assets/galerie/thumbs/fb-img-1511772113203.jpg",
+    "full": "../assets/galerie/full/fb-img-1511772113203.jpg",
+    "w": 1280,
+    "h": 854
+  },
+  {
+    "id": "2018-athen",
+    "year": 2018,
+    "caption": "Athen",
+    "thumb": "../assets/galerie/thumbs/2018-athen.jpg",
+    "full": "../assets/galerie/full/2018-athen.jpg",
+    "w": 1600,
+    "h": 1200
+  },
+  {
+    "id": "2018-los-angeles",
+    "year": 2018,
+    "caption": "Los Angeles",
+    "thumb": "../assets/galerie/thumbs/2018-los-angeles.jpg",
+    "full": "../assets/galerie/full/2018-los-angeles.jpg",
+    "w": 1600,
+    "h": 1200
+  },
+  {
+    "id": "2018-san-francisco",
+    "year": 2018,
+    "caption": "San Francisco",
+    "thumb": "../assets/galerie/thumbs/2018-san-francisco.jpg",
+    "full": "../assets/galerie/full/2018-san-francisco.jpg",
+    "w": 1600,
+    "h": 1200
+  },
+  {
+    "id": "l-shooting-10",
+    "year": 2019,
+    "caption": "Shooting Wien",
+    "thumb": "../assets/galerie/thumbs/l-shooting-10.jpg",
+    "full": "../assets/galerie/full/l-shooting-10.jpg",
+    "w": 1600,
+    "h": 1600
+  },
+  {
+    "id": "l-shooting-12",
+    "year": 2019,
+    "caption": "Shooting Wien",
+    "thumb": "../assets/galerie/thumbs/l-shooting-12.jpg",
+    "full": "../assets/galerie/full/l-shooting-12.jpg",
+    "w": 1600,
+    "h": 1066
+  },
+  {
+    "id": "l-shooting-17",
+    "year": 2019,
+    "caption": "Shooting Wien",
+    "thumb": "../assets/galerie/thumbs/l-shooting-17.jpg",
+    "full": "../assets/galerie/full/l-shooting-17.jpg",
+    "w": 1600,
+    "h": 1066
+  },
+  {
+    "id": "l-shooting-24",
+    "year": 2019,
+    "caption": "Shooting Wien",
+    "thumb": "../assets/galerie/thumbs/l-shooting-24.jpg",
+    "full": "../assets/galerie/full/l-shooting-24.jpg",
+    "w": 1066,
+    "h": 1599
+  },
+  {
+    "id": "l-shooting-26",
+    "year": 2019,
+    "caption": "Shooting Wien",
+    "thumb": "../assets/galerie/thumbs/l-shooting-26.jpg",
+    "full": "../assets/galerie/full/l-shooting-26.jpg",
+    "w": 1066,
+    "h": 1600
+  },
+  {
+    "id": "l-shooting-28",
+    "year": 2019,
+    "caption": "Shooting Wien",
+    "thumb": "../assets/galerie/thumbs/l-shooting-28.jpg",
+    "full": "../assets/galerie/full/l-shooting-28.jpg",
+    "w": 1600,
+    "h": 1066
+  },
+  {
+    "id": "l-shooting-3",
+    "year": 2019,
+    "caption": "Shooting Wien",
+    "thumb": "../assets/galerie/thumbs/l-shooting-3.jpg",
+    "full": "../assets/galerie/full/l-shooting-3.jpg",
+    "w": 1066,
+    "h": 1600
+  },
+  {
+    "id": "l-shooting-35",
+    "year": 2019,
+    "caption": "Shooting Wien",
+    "thumb": "../assets/galerie/thumbs/l-shooting-35.jpg",
+    "full": "../assets/galerie/full/l-shooting-35.jpg",
+    "w": 1600,
+    "h": 1066
+  },
+  {
+    "id": "l-shooting-6",
+    "year": 2019,
+    "caption": "Shooting Wien",
+    "thumb": "../assets/galerie/thumbs/l-shooting-6.jpg",
+    "full": "../assets/galerie/full/l-shooting-6.jpg",
+    "w": 1066,
+    "h": 1600
+  },
+  {
+    "id": "l-shooting-7",
+    "year": 2019,
+    "caption": "Shooting Wien",
+    "thumb": "../assets/galerie/thumbs/l-shooting-7.jpg",
+    "full": "../assets/galerie/full/l-shooting-7.jpg",
+    "w": 1600,
+    "h": 1066
+  },
+  {
+    "id": "levente-19",
+    "year": 2019,
+    "caption": "Studio 2019",
+    "thumb": "../assets/galerie/thumbs/levente-19.jpg",
+    "full": "../assets/galerie/full/levente-19.jpg",
+    "w": 1066,
+    "h": 1600
+  },
+  {
+    "id": "levente-19-49",
+    "year": 2019,
+    "caption": "Studio 2019",
+    "thumb": "../assets/galerie/thumbs/levente-19-49.jpg",
+    "full": "../assets/galerie/full/levente-19-49.jpg",
+    "w": 1066,
+    "h": 1600
+  },
+  {
+    "id": "levente-19-7",
+    "year": 2019,
+    "caption": "Studio 2019",
+    "thumb": "../assets/galerie/thumbs/levente-19-7.jpg",
+    "full": "../assets/galerie/full/levente-19-7.jpg",
+    "w": 1066,
+    "h": 1600
+  },
+  {
+    "id": "levente-19-farb-17",
+    "year": 2019,
+    "caption": "Studio 2019",
+    "thumb": "../assets/galerie/thumbs/levente-19-farb-17.jpg",
+    "full": "../assets/galerie/full/levente-19-farb-17.jpg",
+    "w": 1600,
+    "h": 802
+  },
+  {
+    "id": "levente-19-farb-20",
+    "year": 2019,
+    "caption": "Studio 2019",
+    "thumb": "../assets/galerie/thumbs/levente-19-farb-20.jpg",
+    "full": "../assets/galerie/full/levente-19-farb-20.jpg",
+    "w": 1600,
+    "h": 1066
+  },
+  {
+    "id": "levente-19-farb-22",
+    "year": 2019,
+    "caption": "Studio 2019",
+    "thumb": "../assets/galerie/thumbs/levente-19-farb-22.jpg",
+    "full": "../assets/galerie/full/levente-19-farb-22.jpg",
+    "w": 1600,
+    "h": 1066
+  },
+  {
+    "id": "levente-19-farb-31",
+    "year": 2019,
+    "caption": "Studio 2019",
+    "thumb": "../assets/galerie/thumbs/levente-19-farb-31.jpg",
+    "full": "../assets/galerie/full/levente-19-farb-31.jpg",
+    "w": 1066,
+    "h": 1600
+  },
+  {
+    "id": "levente-19-farb-33",
+    "year": 2019,
+    "caption": "Studio 2019",
+    "thumb": "../assets/galerie/thumbs/levente-19-farb-33.jpg",
+    "full": "../assets/galerie/full/levente-19-farb-33.jpg",
+    "w": 1066,
+    "h": 1600
+  },
+  {
+    "id": "levente-19-farb-4",
+    "year": 2019,
+    "caption": "Studio 2019",
+    "thumb": "../assets/galerie/thumbs/levente-19-farb-4.jpg",
+    "full": "../assets/galerie/full/levente-19-farb-4.jpg",
+    "w": 1600,
+    "h": 1066
+  },
+  {
+    "id": "levente-19-farb-48",
+    "year": 2019,
+    "caption": "Studio 2019",
+    "thumb": "../assets/galerie/thumbs/levente-19-farb-48.jpg",
+    "full": "../assets/galerie/full/levente-19-farb-48.jpg",
+    "w": 1066,
+    "h": 1600
+  },
+  {
+    "id": "levente-19-farb-56",
+    "year": 2019,
+    "caption": "Studio 2019",
+    "thumb": "../assets/galerie/thumbs/levente-19-farb-56.jpg",
+    "full": "../assets/galerie/full/levente-19-farb-56.jpg",
+    "w": 1600,
+    "h": 1066
+  },
+  {
+    "id": "levente-19-farb-57",
+    "year": 2019,
+    "caption": "Studio 2019",
+    "thumb": "../assets/galerie/thumbs/levente-19-farb-57.jpg",
+    "full": "../assets/galerie/full/levente-19-farb-57.jpg",
+    "w": 1066,
+    "h": 1600
+  },
+  {
+    "id": "levente-19-farb-9",
+    "year": 2019,
+    "caption": "Studio 2019",
+    "thumb": "../assets/galerie/thumbs/levente-19-farb-9.jpg",
+    "full": "../assets/galerie/full/levente-19-farb-9.jpg",
+    "w": 1066,
+    "h": 1600
+  },
+  {
+    "id": "fb-img-1677932579079",
+    "year": 2023,
+    "caption": "Schnappschuss",
+    "thumb": "../assets/galerie/thumbs/fb-img-1677932579079.jpg",
+    "full": "../assets/galerie/full/fb-img-1677932579079.jpg",
+    "w": 1600,
+    "h": 1305
+  },
+  {
+    "id": "fb-img-1693769760312",
+    "year": 2023,
+    "caption": "Schnappschuss",
+    "thumb": "../assets/galerie/thumbs/fb-img-1693769760312.jpg",
+    "full": "../assets/galerie/full/fb-img-1693769760312.jpg",
+    "w": 1079,
+    "h": 640
+  },
+  {
+    "id": "img-20231127-wa0003",
+    "year": 2023,
+    "caption": "Training",
+    "thumb": "../assets/galerie/thumbs/img-20231127-wa0003.jpg",
+    "full": "../assets/galerie/full/img-20231127-wa0003.jpg",
+    "w": 761,
+    "h": 1269
+  },
+  {
+    "id": "img-20231128-wa0007",
+    "year": 2023,
+    "caption": "Training",
+    "thumb": "../assets/galerie/thumbs/img-20231128-wa0007.jpg",
+    "full": "../assets/galerie/full/img-20231128-wa0007.jpg",
+    "w": 900,
+    "h": 1200
+  }
+]

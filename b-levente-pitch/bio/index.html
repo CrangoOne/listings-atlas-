@@ -63,6 +63,15 @@
       letter-spacing: 0.04em;
     }
     .back:hover { color: var(--warm); }
+    .page-nav {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin: -0.6rem 0 1.5rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+    .page-nav a:hover { color: var(--paper); }
     h1 {
       margin: 0 0 0.45rem;
       font-size: clamp(2.2rem, 7vw, 3.4rem);
@@ -153,6 +162,10 @@
 
   <main class="page">
     <a class="back" id="back-home" href="../b2/">← Zurück zur Homepage</a>
+    <nav class="page-nav" aria-label="Seitennavigation">
+      <a id="galerie-link" href="../galerie/?demo=b2">Galerie</a>
+      <a id="news-link" href="../news/?demo=b2">News</a>
+    </nav>
     <h1>Levente Bertalan</h1>
     <p class="tag">Kickboxen · Personal Training · Wien</p>
     <p class="lede">
@@ -348,6 +361,9 @@
     const [href, text] = homes[demo] || homes.b2;
     back.href = href;
     back.textContent = text;
+    const key = homes[demo] ? demo : "b2";
+    document.getElementById("galerie-link").href = `../galerie/?demo=${key}`;
+    document.getElementById("news-link").href = `../news/?demo=${key}`;
   </script>
 </body>
 </html>

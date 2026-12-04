@@ -316,6 +316,7 @@
       <nav class="site-nav" aria-label="Seitennavigation">
         <a id="home-link" href="../b2/">Home</a>
         <a id="bio-link" href="../bio/?demo=b2">Bio</a>
+        <a id="galerie-link" href="../galerie/?demo=b2">Galerie</a>
         <a class="is-active" href="./">News</a>
         <a href="mailto:trainwith@b-levente.at">Kontakt</a>
       </nav>
@@ -408,6 +409,8 @@
     home.href = `../${key}/`;
     const bio = document.getElementById("bio-link");
     bio.href = `../bio/?demo=${key}`;
+    const galerie = document.getElementById("galerie-link");
+    galerie.href = `../galerie/?demo=${key}`;
 
     document.querySelectorAll(".demo-bar-links a").forEach((a) => {
       const href = a.getAttribute("href") || "";
