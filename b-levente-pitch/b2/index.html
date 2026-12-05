@@ -96,24 +96,25 @@
       background: #07090e;
       z-index: 1;
       pointer-events: none;
+      filter: grayscale(1) contrast(1.08) brightness(0.92);
     }
     .media.is-preview[data-shot="pads"] .pads-poster { display: block; }
     .vid-play {
       display: none;
       position: absolute;
       z-index: 6;
-      width: 3.35rem;
-      height: 3.35rem;
-      border: 0;
+      width: 2.55rem;
+      height: 2.55rem;
+      border: 1px solid rgba(238, 243, 247, 0.38);
       border-radius: 999px;
       cursor: pointer;
       align-items: center;
       justify-content: center;
-      background: rgba(10, 10, 12, 0.72);
-      color: #fff;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      transition: transform 0.18s ease, background 0.18s ease;
+      background: rgba(7, 9, 14, 0.28);
+      color: rgba(238, 243, 247, 0.82);
+      backdrop-filter: blur(4px);
+      box-shadow: none;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
       -webkit-tap-highlight-color: transparent;
       /* Center on the right-side reel panel */
       right: calc(min(52vw, 560px) / 2);
@@ -121,9 +122,14 @@
       transform: translate(50%, -50%);
     }
     .media.is-preview[data-shot="pads"] .vid-play { display: inline-flex; }
-    .vid-play:hover { transform: translate(50%, -50%) scale(1.06); background: rgba(10, 10, 12, 0.88); }
+    .vid-play:hover {
+      transform: translate(50%, -50%) scale(1.04);
+      background: rgba(7, 9, 14, 0.45);
+      border-color: rgba(238, 243, 247, 0.62);
+      color: #fff;
+    }
     .vid-play:focus-visible { outline: 2px solid var(--steel); outline-offset: 3px; }
-    .vid-play svg { width: 1.2rem; height: 1.2rem; display: block; fill: currentColor; margin-left: 0.12rem; }
+    .vid-play svg { width: 0.95rem; height: 0.95rem; display: block; fill: currentColor; margin-left: 0.1rem; opacity: 0.9; }
     /* Soft dissolve into page black — same seamless treatment as Demo A NYC.
        Desktop: veil tracks the right-side video panel (not the full hero). */
     .reel-veil {
