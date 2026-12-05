@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aufnahmen — Levente B.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #8eacc2;
+      --bg: #07090e;
+      --paper: #eef3f7;
+      --mute: rgba(238, 243, 247, 0.7);
+      --line: rgba(142, 172, 194, 0.28);
+      --accent-text: #111;
+    }
+    html[data-demo="b2"] { --accent: #8eacc2; }
+    html[data-demo="c"] { --accent: #7eb8a2; }
+    html[data-demo="d"] { --accent: #d4a574; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding-top: 5.5rem;
+      color: var(--paper);
+      font-family: "Syne", system-ui, sans-serif;
+      background:
+        radial-gradient(900px 420px at 10% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%),
+        var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .demo-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+      display: flex; flex-direction: column; align-items: stretch; gap: 0.45rem;
+      padding: 0.55rem 0.85rem;
+      padding-top: calc(0.55rem + env(safe-area-inset-top, 0px));
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      backdrop-filter: blur(10px);
+      font-size: 0.75rem;
+      font-family: system-ui, sans-serif;
+    }
+    .demo-bar-label { line-height: 1.3; color: rgba(242,239,232,0.85); }
+    .demo-bar-label strong { color: var(--accent); font-weight: 600; }
+    .demo-bar-links { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .demo-bar-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 2rem; min-height: 2rem; padding: 0.3rem 0.65rem;
+      border: 1px solid rgba(238,243,247,0.28); border-radius: 999px; line-height: 1; white-space: nowrap;
+    }
+    .demo-bar-links a:hover,
+    .demo-bar-links a[aria-current="page"] { border-color: var(--accent); color: var(--accent); }
+    @media (min-width: 720px) {
+      .demo-bar {
+        flex-direction: row; align-items: center; justify-content: space-between;
+        gap: 0.75rem; padding: 0.55rem 1rem;
+      }
+      body { padding-top: 3.25rem; }
+    }
+
+    .wrap { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
+
+    header.page { padding: 2rem 0 1.1rem; animation: rise 0.7s ease both; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+    .eyebrow {
+      margin: 0 0 0.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0 0 0.55rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.4rem, 8vw, 4.2rem);
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+      font-weight: 600;
+    }
+    .lede { margin: 0; max-width: 38rem; color: var(--mute); line-height: 1.5; }
+
+    .site-nav {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-top: 1.25rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+    .site-nav a:hover { color: var(--paper); }
+    .site-nav a.is-active { color: var(--accent); }
+
+    .years {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      padding: 0.25rem 0 1.25rem;
+    }
+    .years button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--paper);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      font: inherit;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+    .years button[aria-pressed="true"],
+    .years button:hover { border-color: var(--accent); color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      padding-bottom: 3rem;
+    }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; } }
+    @media (min-width: 1040px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    .card {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #111;
+      cursor: zoom-in;
+      aspect-ratio: 4 / 5;
+    }
+    .card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      filter: contrast(1.04) saturate(0.92);
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    .card:hover img { transform: scale(1.03); filter: contrast(1.08) saturate(1); }
+    .card .cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 1.4rem 0.65rem 0.55rem;
+      background: linear-gradient(transparent, rgba(7,9,14,0.88));
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+    .card .cap b { display: block; font-weight: 700; }
+    .card .cap span { color: var(--mute); }
+
+    .empty { color: var(--mute); padding: 2rem 0; }
+
+    footer {
+      padding: 0 0 2.5rem;
+      color: var(--mute);
+      font-size: 0.75rem;
+    }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 60;
+      display: none;
+      background: rgba(7, 9, 14, 0.94);
+      color: var(--paper);
+    }
+    .lightbox.is-open { display: grid; grid-template-rows: auto 1fr auto; }
+    .lb-top, .lb-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+    }
+    .lb-top { padding-top: calc(0.75rem + env(safe-area-inset-top, 0px)); }
+    .lightbox img {
+      max-width: min(100%, 1400px);
+      max-height: calc(100vh - 8.5rem);
+      margin: 0 auto;
+      object-fit: contain;
+      justify-self: center;
+      align-self: center;
+    }
+    .lightbox button {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: inherit;
+      border-radius: 999px;
+      min-width: 2.4rem;
+      min-height: 2.4rem;
+      padding: 0.35rem 0.8rem;
+      font: inherit;
+      cursor: pointer;
+    }
+    .lightbox button:hover { border-color: var(--accent); color: var(--accent); }
+    .lb-nav { display: flex; gap: 0.45rem; }
+    .lb-caption { color: var(--mute); }
+
+    @media (prefers-reduced-motion: reduce) {
+      header.page, .card img { animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="demo-bar-label"><strong>Aufnahmen</strong> — Fotos aus Ring, Training und Shooting</div>
+    <nav class="demo-bar-links" aria-label="Vorschlag wechseln">
+      <a href="../b2/">B2 · Bio-Seite</a>
+      <a href="../c/">C · Karte</a>
+      <a href="../d/">D · Ort</a>
+    </nav>
+  </div>
+
+  <main class="wrap">
+    <header class="page">
+      <p class="eyebrow">Aufnahmen</p>
+      <h1>Ring. Straße. Halle.</h1>
+      <p class="lede">Titelkämpfe, Camps und Shootings — chronologisch, vom Donauinselfest bis zu den Wiener Portraits.</p>
+      <nav class="site-nav" aria-label="Seitennavigation">
+        <a id="home-link" href="../b2/">Home</a>
+        <a id="bio-link" href="../bio/?demo=b2">Bio</a>
+        <a class="is-active" href="./">Aufnahmen</a>
+        <a id="news-link" href="../news/?demo=b2">News</a>
+        <a href="mailto:trainwith@b-levente.at">Kontakt</a>
+      </nav>
+    </header>
+
+    <div class="years" id="years" role="toolbar" aria-label="Jahr filtern"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Keine Fotos in diesem Jahr.</p>
+  </main>
+
+  <footer class="wrap" id="count"></footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto">
+    <div class="lb-top">
+      <span id="lb-index"></span>
+      <button type="button" id="lb-close" aria-label="Schließen">Schließen</button>
+    </div>
+    <img id="lb-img" alt="" />
+    <div class="lb-bottom">
+      <p class="lb-caption" id="lb-caption"></p>
+      <div class="lb-nav">
+        <button type="button" id="lb-prev" aria-label="Vorheriges">←</button>
+        <button type="button" id="lb-next" aria-label="Nächstes">→</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const demo = (params.get("demo") || "b2").toLowerCase();
+    const allowed = ["b2", "c", "d"];
+    const key = demo === "b" || !allowed.includes(demo) ? "b2" : demo;
+    document.documentElement.dataset.demo = key;
+
+    document.getElementById("home-link").href = `../${key}/`;
+    document.getElementById("bio-link").href = `../bio/?demo=${key}`;
+    document.getElementById("news-link").href = `../news/?demo=${key}`;
+    document.querySelectorAll(".demo-bar-links a").forEach((a) => {
+      if ((a.getAttribute("href") || "") === `../${key}/`) a.setAttribute("aria-current", "page");
+    });
+
+    const grid = document.getElementById("grid");
+    const yearsEl = document.getElementById("years");
+    const empty = document.getElementById("empty");
+    const countEl = document.getElementById("count");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCaption = document.getElementById("lb-caption");
+    const lbIndex = document.getElementById("lb-index");
+
+    let photos = [];
+    let visible = [];
+    let year = "all";
+    let index = 0;
+
+    function renderYears() {
+      const years = [...new Set(photos.map((p) => p.year))].sort((a, b) => a - b);
+      yearsEl.innerHTML = "";
+      const make = (label, value) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = label;
+        b.setAttribute("aria-pressed", String(year === value));
+        b.addEventListener("click", () => {
+          year = value;
+          renderYears();
+          renderGrid();
+        });
+        yearsEl.appendChild(b);
+      };
+      make("Alle", "all");
+      years.forEach((y) => make(String(y), y));
+    }
+
+    function renderGrid() {
+      visible = year === "all" ? photos : photos.filter((p) => p.year === year);
+      grid.innerHTML = "";
+      empty.hidden = visible.length > 0;
+      visible.forEach((p, i) => {
+        const a = document.createElement("a");
+        a.className = "card";
+        a.href = p.full;
+        a.dataset.i = String(i);
+        a.innerHTML = `<img src="${p.thumb}" alt="${p.caption}" width="${p.w}" height="${p.h}" loading="${i < 16 ? "eager" : "lazy"}" decoding="async" /><span class="cap"><b>${p.caption}</b><span>${p.year}</span></span>`;
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          openAt(i);
+        });
+        grid.appendChild(a);
+      });
+      countEl.textContent = year === "all"
+        ? `${photos.length} Fotos · 2005–2023`
+        : `${visible.length} Fotos · ${year}`;
+    }
+
+    function openAt(i) {
+      index = i;
+      const p = visible[index];
+      if (!p) return;
+      lbImg.src = p.full;
+      lbImg.alt = p.caption;
+      lbCaption.textContent = `${p.caption} · ${p.year}`;
+      lbIndex.textContent = `${index + 1} / ${visible.length}`;
+      lightbox.classList.add("is-open");
+    }
+    function closeLb() {
+      lightbox.classList.remove("is-open");
+      lbImg.removeAttribute("src");
+    }
+    function step(delta) {
+      if (!visible.length) return;
+      openAt((index + delta + visible.length) % visible.length);
+    }
+
+    document.getElementById("lb-close").addEventListener("click", closeLb);
+    document.getElementById("lb-prev").addEventListener("click", () => step(-1));
+    document.getElementById("lb-next").addEventListener("click", () => step(1));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLb();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLb();
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    });
+
+    let startX = null;
+    lightbox.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+    lightbox.addEventListener("pointerup", (e) => {
+      if (startX == null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) < 40) return;
+      step(dx < 0 ? 1 : -1);
+    });
+
+    fetch("./photos.json")
+      .then((r) => r.json())
+      .then((data) => {
+        photos = data;
+        renderYears();
+        renderGrid();
+      });
+  </script>
+</body>
+</html>
