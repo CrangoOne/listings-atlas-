@@ -143,22 +143,22 @@
     }
     .vid-play-label { display: none; }
 
-    /* Default / torso — over chest & guard, above the kick stride */
+    /* Torso — over chest & guard, clearly above the kick stride */
     .media[data-play-pos="torso"] .vid-play {
-      top: 32%;
-      right: calc(min(52vw, 560px) * 0.56);
+      top: 28%;
+      right: calc(min(52vw, 560px) * 0.62);
       transform: translate(50%, -50%);
     }
-    /* Void — open black under the high kick, right of the body */
+    /* Void — black space under the high kick / right of the figure */
     .media[data-play-pos="void"] .vid-play {
-      top: 36%;
-      right: calc(min(52vw, 560px) * 0.22);
+      top: 30%;
+      right: calc(min(52vw, 560px) * 0.14);
       transform: translate(50%, -50%);
     }
-    /* Low — near the planted foot, offset into open ground */
+    /* Low — beside planted foot in open ground, not mid-stride */
     .media[data-play-pos="low"] .vid-play {
-      top: 78%;
-      right: calc(min(52vw, 560px) * 0.6);
+      top: 82%;
+      right: calc(min(52vw, 560px) * 0.7);
       transform: translate(50%, -50%);
     }
     /* Corner — classic bottom-right of the reel panel */
@@ -635,16 +635,16 @@
         object-position: center;
       }
       .media[data-play-pos="torso"] .vid-play {
-        top: 30%;
-        right: 54%;
+        top: 26%;
+        right: 58%;
       }
       .media[data-play-pos="void"] .vid-play {
-        top: 34%;
-        right: 18%;
+        top: 28%;
+        right: 12%;
       }
       .media[data-play-pos="low"] .vid-play {
-        top: 76%;
-        right: 58%;
+        top: 80%;
+        right: 66%;
       }
       .media[data-play-pos="corner"] .vid-play {
         top: auto;
