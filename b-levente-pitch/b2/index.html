@@ -117,7 +117,8 @@
     }
     .hero-still.is-times {
       object-fit: cover;
-      object-position: center 18%;
+      /* Pre-cropped near H&M; keep the kick centered in the panel */
+      object-position: center center;
       filter: contrast(1.04) saturate(0.92) brightness(0.92);
     }
     .hero-slide.is-video video {
@@ -903,7 +904,7 @@
         className: "hero-still is-studio",
       },
       times: {
-        src: "../assets/hero-kick-poster.jpg",
+        src: "../assets/hero-times-square.jpg",
         alt: "Levente Bertalan — Kick in Times Square",
         className: "hero-still is-times",
       },
