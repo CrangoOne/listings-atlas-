@@ -360,6 +360,9 @@
     #angebot {
       padding-top: 1.25rem;
     }
+    #ort {
+      padding-top: 1.5rem;
+    }
     .section h2 {
       margin: 0 0 0.45rem;
       font-family: "Cormorant Garamond", Georgia, serif;
@@ -389,18 +392,40 @@
     .fact span { color: var(--mute); font-size: 0.86rem; line-height: 1.35; }
 
     .place {
-      margin-top: 1.35rem;
+      margin-top: 0;
       display: grid;
-      gap: 0.85rem;
-      border: 1px solid var(--line);
-      background: rgba(238, 243, 247, 0.02);
-      overflow: hidden;
+      gap: 0.75rem;
+    }
+    .place-intro {
+      display: grid;
+      gap: 0.3rem;
+    }
+    .place-intro .place-gym {
+      color: inherit;
+      text-decoration: none;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      width: fit-content;
+    }
+    .place-intro .place-gym:hover {
+      color: var(--steel);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .place-intro p {
+      margin: 0;
+      color: var(--mute);
+      font-size: 0.9rem;
+      line-height: 1.45;
     }
     .place-map {
       position: relative;
       aspect-ratio: 16 / 9;
       min-height: 220px;
       background: #0a1016;
+      border: 1px solid var(--line);
+      overflow: hidden;
     }
     .place-map iframe {
       position: absolute;
@@ -410,38 +435,14 @@
       border: 0;
       filter: grayscale(0.35) contrast(1.05) brightness(0.92);
     }
-    .place-card {
-      padding: 0.95rem 1.05rem 1.1rem;
-      display: grid;
-      gap: 0.35rem;
-    }
-    .place-card .place-gym {
-      color: inherit;
-      text-decoration: none;
-      font-size: 1.02rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      width: fit-content;
-    }
-    .place-card .place-gym:hover {
-      color: var(--steel);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .place-card p {
-      margin: 0;
-      color: var(--mute);
-      font-size: 0.9rem;
-      line-height: 1.45;
-    }
-    .place-card a.place-maps {
+    .place-maps {
       color: var(--steel);
       text-decoration: none;
       font-size: 0.86rem;
       letter-spacing: 0.04em;
       width: fit-content;
     }
-    .place-card a.place-maps:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .place-maps:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     .weg-intro {
       margin: 0 0 1.5rem;
@@ -874,7 +875,11 @@
   </section>
 
   <section class="section" id="ort" aria-label="Trainingsort">
-    <div class="place" style="margin-top:0">
+    <div class="place">
+      <div class="place-intro">
+        <a class="place-gym" href="https://tae-kibo.at/" target="_blank" rel="noopener">Team TAE-KIBO · Gym →</a>
+        <p>Münzgasse 3, 1030 Wien</p>
+      </div>
       <div class="place-map">
         <iframe
           title="Google Maps: Münzgasse 3, 1030 Wien"
@@ -884,11 +889,7 @@
           allowfullscreen
         ></iframe>
       </div>
-      <div class="place-card">
-        <a class="place-gym" href="https://tae-kibo.at/" target="_blank" rel="noopener">Team TAE-KIBO · Gym →</a>
-        <p>Münzgasse 3, 1030 Wien</p>
-        <a class="place-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Team+TAE-KIBO+M%C3%BCnzgasse+3+1030+Wien" target="_blank" rel="noopener">In Google Maps öffnen →</a>
-      </div>
+      <a class="place-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Team+TAE-KIBO+M%C3%BCnzgasse+3+1030+Wien" target="_blank" rel="noopener">In Google Maps öffnen →</a>
     </div>
   </section>
 
