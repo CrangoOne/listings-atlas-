@@ -381,6 +381,52 @@
     }
     .fact span { color: var(--mute); font-size: 0.86rem; line-height: 1.35; }
 
+    .place {
+      margin-top: 1.35rem;
+      display: grid;
+      gap: 0.85rem;
+      border: 1px solid var(--line);
+      background: rgba(238, 243, 247, 0.02);
+      overflow: hidden;
+    }
+    .place-map {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      min-height: 220px;
+      background: #0a1016;
+    }
+    .place-map iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(0.35) contrast(1.05) brightness(0.92);
+    }
+    .place-card {
+      padding: 0.95rem 1.05rem 1.1rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .place-card strong {
+      font-size: 1.02rem;
+      letter-spacing: 0.02em;
+    }
+    .place-card p {
+      margin: 0;
+      color: var(--mute);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    .place-card a {
+      color: var(--steel);
+      text-decoration: none;
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+      width: fit-content;
+    }
+    .place-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
     .weg-intro {
       margin: 0 0 1.5rem;
       max-width: 40rem;
@@ -791,6 +837,22 @@
       · Gym:
       <a href="https://tae-kibo.at/" target="_blank" rel="noopener">tae-kibo.at</a>
     </p>
+    <div class="place">
+      <div class="place-map">
+        <iframe
+          title="Google Maps: Münzgasse 3, 1030 Wien"
+          src="https://www.google.com/maps?q=M%C3%BCnzgasse+3,+1030+Wien&amp;z=16&amp;output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="place-card">
+        <strong>Training · Wien 3</strong>
+        <p>Münzgasse 3, 1030 Wien · Team TAE-KIBO</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Team+TAE-KIBO+M%C3%BCnzgasse+3+1030+Wien" target="_blank" rel="noopener">In Google Maps öffnen →</a>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="angebot" aria-labelledby="offer-title">
