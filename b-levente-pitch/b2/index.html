@@ -896,7 +896,8 @@
         setPlayPos(btn.dataset.pos);
       });
     });
-    setPlayPos(media.dataset.playPos || "void");
+    const playPosParam = new URLSearchParams(location.search).get("playPos");
+    setPlayPos(playPosParam || media.dataset.playPos || "void");
 
     const videoSrc = {
       kick: () => source.dataset.srcKick,
