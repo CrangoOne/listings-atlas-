@@ -101,26 +101,31 @@
     }
     .media.is-preview[data-shot="pads"] .pads-poster { display: block; }
 
-    /* Centered play affordance — three pitch alternatives via data-play-style */
+    /* Halo play control — position alternatives via data-play-pos (avoid mid-stride) */
     .vid-play {
       display: none;
       position: absolute;
       z-index: 6;
+      width: 3.6rem;
+      height: 3.6rem;
+      margin: 0;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid rgba(238, 243, 247, 0.42);
       cursor: pointer;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      margin: 0;
-      padding: 0;
       font: inherit;
       color: rgba(238, 243, 247, 0.9);
+      background: rgba(238, 243, 247, 0.08);
+      backdrop-filter: blur(8px);
+      box-shadow:
+        0 0 0 10px rgba(238, 243, 247, 0.04),
+        0 12px 36px rgba(0, 0, 0, 0.28);
       -webkit-tap-highlight-color: transparent;
-      transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      /* Truly centered on the reel panel / figure */
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       left: auto;
-      right: calc(min(52vw, 560px) / 2);
-      top: 46%;
-      transform: translate(50%, -50%);
+      bottom: auto;
     }
     .media.is-preview[data-shot="pads"] .vid-play { display: inline-flex; }
     .vid-play:focus-visible { outline: 2px solid var(--steel); outline-offset: 3px; }
@@ -128,37 +133,45 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex: 0 0 auto;
     }
     .vid-play-icon svg {
-      width: 1rem;
-      height: 1rem;
+      width: 1.05rem;
+      height: 1.05rem;
       display: block;
       fill: currentColor;
       margin-left: 0.1rem;
     }
-    .vid-play-label {
-      display: none;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: inherit;
+    .vid-play-label { display: none; }
+
+    /* Default / torso — over chest & guard, above the kick stride */
+    .media[data-play-pos="torso"] .vid-play {
+      top: 32%;
+      right: calc(min(52vw, 560px) * 0.56);
+      transform: translate(50%, -50%);
+    }
+    /* Void — open black under the high kick, right of the body */
+    .media[data-play-pos="void"] .vid-play {
+      top: 36%;
+      right: calc(min(52vw, 560px) * 0.22);
+      transform: translate(50%, -50%);
+    }
+    /* Low — near the planted foot, offset into open ground */
+    .media[data-play-pos="low"] .vid-play {
+      top: 78%;
+      right: calc(min(52vw, 560px) * 0.6);
+      transform: translate(50%, -50%);
+    }
+    /* Corner — classic bottom-right of the reel panel */
+    .media[data-play-pos="corner"] .vid-play {
+      top: auto;
+      bottom: 1.35rem;
+      right: 1.35rem;
+      transform: none;
     }
 
-    /* A · Halo — soft glass disc, premium default */
-    .media[data-play-style="halo"] .vid-play {
-      width: 3.6rem;
-      height: 3.6rem;
-      border-radius: 999px;
-      border: 1px solid rgba(238, 243, 247, 0.42);
-      background: rgba(238, 243, 247, 0.08);
-      backdrop-filter: blur(8px);
-      box-shadow:
-        0 0 0 10px rgba(238, 243, 247, 0.04),
-        0 12px 36px rgba(0, 0, 0, 0.28);
-    }
-    .media[data-play-style="halo"] .vid-play:hover {
+    .media[data-play-pos="torso"] .vid-play:hover,
+    .media[data-play-pos="void"] .vid-play:hover,
+    .media[data-play-pos="low"] .vid-play:hover {
       transform: translate(50%, -50%) scale(1.05);
       background: rgba(238, 243, 247, 0.14);
       border-color: rgba(238, 243, 247, 0.7);
@@ -166,53 +179,13 @@
         0 0 0 14px rgba(238, 243, 247, 0.06),
         0 14px 40px rgba(0, 0, 0, 0.32);
     }
-    .media[data-play-style="halo"] .vid-play-icon svg { width: 1.05rem; height: 1.05rem; }
-
-    /* B · Glyph — triangle only, almost no chrome on the photo */
-    .media[data-play-style="glyph"] .vid-play {
-      width: auto;
-      height: auto;
-      border: 0;
-      background: transparent;
-      box-shadow: none;
-      backdrop-filter: none;
-      color: rgba(238, 243, 247, 0.88);
-      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
-    }
-    .media[data-play-style="glyph"] .vid-play-icon svg {
-      width: 2.1rem;
-      height: 2.1rem;
-      opacity: 0.92;
-    }
-    .media[data-play-style="glyph"] .vid-play:hover {
-      transform: translate(50%, -50%) scale(1.06);
-      color: #fff;
-    }
-
-    /* C · Label — editorial: thin play + “Reel” caption */
-    .media[data-play-style="caption"] .vid-play {
-      flex-direction: column;
-      width: auto;
-      min-width: 4.5rem;
-      height: auto;
-      padding: 0.85rem 0.95rem 0.7rem;
-      border-radius: 0.85rem;
-      border: 1px solid rgba(238, 243, 247, 0.28);
-      background: rgba(7, 9, 14, 0.22);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
-      gap: 0.35rem;
-    }
-    .media[data-play-style="caption"] .vid-play-label { display: block; }
-    .media[data-play-style="caption"] .vid-play-icon svg {
-      width: 0.95rem;
-      height: 0.95rem;
-      margin-left: 0.08rem;
-    }
-    .media[data-play-style="caption"] .vid-play:hover {
-      transform: translate(50%, -50%) scale(1.03);
-      background: rgba(7, 9, 14, 0.38);
-      border-color: rgba(238, 243, 247, 0.5);
+    .media[data-play-pos="corner"] .vid-play:hover {
+      transform: scale(1.05);
+      background: rgba(238, 243, 247, 0.14);
+      border-color: rgba(238, 243, 247, 0.7);
+      box-shadow:
+        0 0 0 14px rgba(238, 243, 247, 0.06),
+        0 14px 40px rgba(0, 0, 0, 0.32);
     }
 
     .play-pick {
@@ -661,10 +634,23 @@
         object-fit: contain;
         object-position: center;
       }
-      .vid-play {
-        right: 50%;
-        top: 46%;
-        transform: translate(50%, -50%);
+      .media[data-play-pos="torso"] .vid-play {
+        top: 30%;
+        right: 54%;
+      }
+      .media[data-play-pos="void"] .vid-play {
+        top: 34%;
+        right: 18%;
+      }
+      .media[data-play-pos="low"] .vid-play {
+        top: 76%;
+        right: 58%;
+      }
+      .media[data-play-pos="corner"] .vid-play {
+        top: auto;
+        bottom: 1.1rem;
+        right: 1.1rem;
+        transform: none;
       }
       .play-pick { order: 1; margin-top: 0; margin-bottom: 0.45rem; }
       .reel-veil {
@@ -715,7 +701,7 @@
   </div>
 
   <header class="hero">
-    <div class="media is-preview" id="hero-media" data-shot="pads" data-play-style="halo">
+    <div class="media is-preview" id="hero-media" data-shot="pads" data-play-style="halo" data-play-pos="void">
       <video
         id="hero-video"
         muted
@@ -744,7 +730,6 @@
         <span class="vid-play-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
         </span>
-        <span class="vid-play-label">Reel</span>
       </button>
       <div class="reel-veil" aria-hidden="true"></div>
       <div class="wash" aria-hidden="true"></div>
@@ -756,11 +741,12 @@
       <button type="button" data-shot="brooklyn" aria-pressed="false">Reel · Brooklyn</button>
       <button type="button" data-shot="pads" aria-pressed="true">Reel · Pads</button>
     </div>
-    <div class="play-pick" id="play-pick" aria-label="Play-Stil wählen">
-      <span>Play-Stil:</span>
-      <button type="button" data-play="halo" aria-pressed="true">Halo</button>
-      <button type="button" data-play="glyph" aria-pressed="false">Glyph</button>
-      <button type="button" data-play="caption" aria-pressed="false">Label</button>
+    <div class="play-pick" id="play-pick" aria-label="Play-Position wählen">
+      <span>Play-Position:</span>
+      <button type="button" data-pos="torso" aria-pressed="false">Torso</button>
+      <button type="button" data-pos="void" aria-pressed="true">Leerraum</button>
+      <button type="button" data-pos="low" aria-pressed="false">Unten</button>
+      <button type="button" data-pos="corner" aria-pressed="false">Ecke</button>
     </div>
 
     <div class="frame">
@@ -894,22 +880,23 @@
     const source = video.querySelector("source");
     const playBtn = document.getElementById("pads-play");
     const buttons = [...document.querySelectorAll(".photo-pick button")];
-    const playStyleButtons = [...document.querySelectorAll(".play-pick button")];
+    const playPosButtons = [...document.querySelectorAll(".play-pick button")];
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function setPlayStyle(style) {
-      const next = ["halo", "glyph", "caption"].includes(style) ? style : "halo";
-      media.dataset.playStyle = next;
-      playStyleButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.play === next)));
+    function setPlayPos(pos) {
+      const next = ["torso", "void", "low", "corner"].includes(pos) ? pos : "void";
+      media.dataset.playStyle = "halo";
+      media.dataset.playPos = next;
+      playPosButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pos === next)));
     }
-    playStyleButtons.forEach((btn) => {
+    playPosButtons.forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
-        setPlayStyle(btn.dataset.play);
+        setPlayPos(btn.dataset.pos);
       });
     });
-    setPlayStyle(media.dataset.playStyle || "halo");
+    setPlayPos(media.dataset.playPos || "void");
 
     const videoSrc = {
       kick: () => source.dataset.srcKick,
