@@ -106,8 +106,8 @@
       display: none;
       position: absolute;
       z-index: 6;
-      width: 3.6rem;
-      height: 3.6rem;
+      width: 1.8rem;
+      height: 1.8rem;
       margin: 0;
       padding: 0;
       border-radius: 999px;
@@ -120,8 +120,8 @@
       background: rgba(238, 243, 247, 0.08);
       backdrop-filter: blur(8px);
       box-shadow:
-        0 0 0 10px rgba(238, 243, 247, 0.04),
-        0 12px 36px rgba(0, 0, 0, 0.28);
+        0 0 0 5px rgba(238, 243, 247, 0.04),
+        0 6px 18px rgba(0, 0, 0, 0.28);
       -webkit-tap-highlight-color: transparent;
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       left: auto;
@@ -135,11 +135,11 @@
       justify-content: center;
     }
     .vid-play-icon svg {
-      width: 1.05rem;
-      height: 1.05rem;
+      width: 0.52rem;
+      height: 0.52rem;
       display: block;
       fill: currentColor;
-      margin-left: 0.1rem;
+      margin-left: 0.05rem;
     }
     .vid-play-label { display: none; }
 
@@ -176,16 +176,16 @@
       background: rgba(238, 243, 247, 0.14);
       border-color: rgba(238, 243, 247, 0.7);
       box-shadow:
-        0 0 0 14px rgba(238, 243, 247, 0.06),
-        0 14px 40px rgba(0, 0, 0, 0.32);
+        0 0 0 7px rgba(238, 243, 247, 0.06),
+        0 7px 20px rgba(0, 0, 0, 0.32);
     }
     .media[data-play-pos="corner"] .vid-play:hover {
       transform: scale(1.05);
       background: rgba(238, 243, 247, 0.14);
       border-color: rgba(238, 243, 247, 0.7);
       box-shadow:
-        0 0 0 14px rgba(238, 243, 247, 0.06),
-        0 14px 40px rgba(0, 0, 0, 0.32);
+        0 0 0 7px rgba(238, 243, 247, 0.06),
+        0 7px 20px rgba(0, 0, 0, 0.32);
     }
 
     .play-pick {
@@ -701,7 +701,7 @@
   </div>
 
   <header class="hero">
-    <div class="media is-preview" id="hero-media" data-shot="pads" data-play-style="halo" data-play-pos="void">
+    <div class="media is-preview" id="hero-media" data-shot="pads" data-play-style="halo" data-play-pos="torso">
       <video
         id="hero-video"
         muted
@@ -743,8 +743,8 @@
     </div>
     <div class="play-pick" id="play-pick" aria-label="Play-Position wählen">
       <span>Play-Position:</span>
-      <button type="button" data-pos="torso" aria-pressed="false">Torso</button>
-      <button type="button" data-pos="void" aria-pressed="true">Leerraum</button>
+      <button type="button" data-pos="torso" aria-pressed="true">Torso</button>
+      <button type="button" data-pos="void" aria-pressed="false">Leerraum</button>
       <button type="button" data-pos="low" aria-pressed="false">Unten</button>
       <button type="button" data-pos="corner" aria-pressed="false">Ecke</button>
     </div>
@@ -884,7 +884,7 @@
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function setPlayPos(pos) {
-      const next = ["torso", "void", "low", "corner"].includes(pos) ? pos : "void";
+      const next = ["torso", "void", "low", "corner"].includes(pos) ? pos : "torso";
       media.dataset.playStyle = "halo";
       media.dataset.playPos = next;
       playPosButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pos === next)));
@@ -897,7 +897,7 @@
       });
     });
     const playPosParam = new URLSearchParams(location.search).get("playPos");
-    setPlayPos(playPosParam || media.dataset.playPos || "void");
+    setPlayPos(playPosParam || media.dataset.playPos || "torso");
 
     const videoSrc = {
       kick: () => source.dataset.srcKick,
