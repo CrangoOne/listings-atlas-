@@ -72,36 +72,79 @@
       object-position: center 18%;
       filter: contrast(1.08) saturate(0.9) brightness(0.82);
     }
-    .media.is-still {
-      background: #07090e center/cover no-repeat;
-    }
-    .media.is-still video,
-    .media.is-preview video { opacity: 0; pointer-events: none; }
-    .media[data-shot="kick"].is-still {
-      background-image: url("../assets/hero-kick-poster.jpg");
-      background-position: center 18%;
-    }
     .media[data-shot="pads"] video { object-position: center 35%; filter: contrast(1.05) saturate(0.85) brightness(0.78); }
-    .media[data-shot="brooklyn"] video { object-position: center 30%; filter: contrast(1.06) saturate(0.95) brightness(0.85); }
 
-    /* Pads preview: studio kick still (black bg) until the user starts the reel */
-    .pads-poster {
-      display: none;
+    /* Quiet photo → video carousel on the reel panel */
+    .hero-rail {
       position: absolute;
       top: 0; right: 0; bottom: 0;
       width: min(52vw, 560px);
+      z-index: 3;
+      touch-action: pan-y;
+    }
+    .hero-viewport {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      cursor: grab;
+    }
+    .hero-viewport.is-dragging { cursor: grabbing; }
+    .hero-track {
+      display: flex;
+      height: 100%;
+      width: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .hero-slide {
+      position: relative;
+      flex: 0 0 100%;
+      height: 100%;
+      background: #07090e;
+    }
+    .hero-still {
+      display: block;
+      width: 100%;
       height: 100%;
       object-fit: contain;
       object-position: center;
-      background: #07090e;
-      z-index: 1;
       pointer-events: none;
-      /* Brighter B&W still — was reading too dark */
-      filter: grayscale(1) contrast(1.02) brightness(1.22);
+      user-select: none;
+      -webkit-user-drag: none;
     }
-    .media.is-preview[data-shot="pads"] .pads-poster { display: block; }
+    .hero-still.is-studio {
+      filter: grayscale(1) contrast(1.02) brightness(1.4);
+    }
+    .hero-still.is-times {
+      object-fit: cover;
+      object-position: center 18%;
+      filter: contrast(1.04) saturate(0.92) brightness(0.92);
+    }
+    .hero-slide.is-video video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      filter: contrast(1.05) saturate(0.85) brightness(0.78);
+    }
+    .hero-slide.is-video.is-waiting video {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hero-video-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      filter: contrast(1.05) saturate(0.85) brightness(0.78);
+      pointer-events: none;
+    }
+    .hero-slide.is-video:not(.is-waiting) .hero-video-poster { display: none; }
 
-    /* Halo play control — position alternatives via data-play-pos (avoid mid-stride) */
     .vid-play {
       display: none;
       position: absolute;
@@ -124,10 +167,16 @@
         0 6px 18px rgba(0, 0, 0, 0.28);
       -webkit-tap-highlight-color: transparent;
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      left: auto;
-      bottom: auto;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
     }
-    .media.is-preview[data-shot="pads"] .vid-play { display: inline-flex; }
+    .hero-slide.is-video.is-waiting .vid-play { display: inline-flex; }
+    .vid-play:hover {
+      transform: translate(-50%, -50%) scale(1.05);
+      background: rgba(238, 243, 247, 0.14);
+      border-color: rgba(238, 243, 247, 0.7);
+    }
     .vid-play:focus-visible { outline: 2px solid var(--steel); outline-offset: 3px; }
     .vid-play-icon {
       display: inline-flex;
@@ -141,79 +190,56 @@
       fill: currentColor;
       margin-left: 0.05rem;
     }
-    .vid-play-label { display: none; }
 
-    /* Torso — over chest & guard, clearly above the kick stride */
-    .media[data-play-pos="torso"] .vid-play {
-      top: 28%;
-      right: calc(min(52vw, 560px) * 0.62);
-      transform: translate(50%, -50%);
+    .hero-dots {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: 1rem;
+      z-index: 6;
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      pointer-events: none;
     }
-    /* Void — black space under the high kick / right of the figure */
-    .media[data-play-pos="void"] .vid-play {
-      top: 30%;
-      right: calc(min(52vw, 560px) * 0.14);
-      transform: translate(50%, -50%);
-    }
-    /* Low — beside planted foot in open ground, not mid-stride */
-    .media[data-play-pos="low"] .vid-play {
-      top: 82%;
-      right: calc(min(52vw, 560px) * 0.7);
-      transform: translate(50%, -50%);
-    }
-    /* Corner — classic bottom-right of the reel panel */
-    .media[data-play-pos="corner"] .vid-play {
-      top: auto;
-      bottom: 1.35rem;
-      right: 1.35rem;
-      transform: none;
-    }
-
-    .media[data-play-pos="torso"] .vid-play:hover,
-    .media[data-play-pos="void"] .vid-play:hover,
-    .media[data-play-pos="low"] .vid-play:hover {
-      transform: translate(50%, -50%) scale(1.05);
-      background: rgba(238, 243, 247, 0.14);
-      border-color: rgba(238, 243, 247, 0.7);
-      box-shadow:
-        0 0 0 7px rgba(238, 243, 247, 0.06),
-        0 7px 20px rgba(0, 0, 0, 0.32);
-    }
-    .media[data-play-pos="corner"] .vid-play:hover {
-      transform: scale(1.05);
-      background: rgba(238, 243, 247, 0.14);
-      border-color: rgba(238, 243, 247, 0.7);
-      box-shadow:
-        0 0 0 7px rgba(238, 243, 247, 0.06),
-        0 7px 20px rgba(0, 0, 0, 0.32);
-    }
-
-    .play-pick {
-      display: none;
-      position: relative;
-      z-index: 5;
-      width: min(1100px, calc(100% - 2rem));
-      margin: -0.35rem auto 0.85rem;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      align-items: center;
-      font-family: system-ui, sans-serif;
-      font-size: 0.72rem;
-      color: var(--mute);
-    }
-    .media.is-preview[data-shot="pads"] ~ .play-pick { display: flex; }
-    .play-pick span { margin-right: 0.15rem; }
-    .play-pick button {
+    .hero-dots button {
+      pointer-events: auto;
       appearance: none;
-      border: 1px solid rgba(238,243,247,0.28);
-      background: rgba(7,9,14,0.55);
-      color: var(--paper);
+      width: 0.34rem;
+      height: 0.34rem;
+      padding: 0;
+      border: 0;
       border-radius: 999px;
-      padding: 0.35rem 0.75rem;
-      font: inherit;
+      background: rgba(238, 243, 247, 0.22);
       cursor: pointer;
+      transition: background 0.2s ease, width 0.2s ease, opacity 0.2s ease;
+      opacity: 0.85;
     }
-    .play-pick button[aria-pressed="true"] { border-color: var(--steel); color: var(--steel); }
+    .hero-dots button[aria-current="true"] {
+      width: 0.95rem;
+      background: rgba(238, 243, 247, 0.8);
+      opacity: 1;
+    }
+    .hero-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 2.15rem;
+      transform: translateX(-50%);
+      z-index: 6;
+      margin: 0;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-family: system-ui, sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(238, 243, 247, 0.55);
+      background: rgba(7, 9, 14, 0.28);
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.35s ease;
+    }
+    .media[data-hero-index="1"] .hero-hint { opacity: 0; }
     /* Soft dissolve into page black — same seamless treatment as Demo A NYC.
        Desktop: veil tracks the right-side video panel (not the full hero). */
     .reel-veil {
@@ -222,17 +248,12 @@
       width: min(52vw, 560px);
       z-index: 2;
       pointer-events: none;
-      opacity: 0;
+      opacity: 1;
       transition: opacity 0.45s ease;
       background:
         radial-gradient(ellipse 78% 72% at 50% 42%, transparent 42%, rgba(7, 9, 14, 0.55) 78%, var(--bg) 100%),
         linear-gradient(90deg, var(--bg) 0%, transparent 18%, transparent 88%, rgba(7, 9, 14, 0.35) 100%),
         linear-gradient(180deg, rgba(7, 9, 14, 0.55) 0%, transparent 18%, transparent 72%, var(--bg) 100%);
-    }
-    .media[data-shot="kick"] .reel-veil,
-    .media[data-shot="brooklyn"] .reel-veil,
-    .media[data-shot="pads"] .reel-veil {
-      opacity: 1;
     }
     .wash {
       position: absolute; inset: 0;
@@ -241,10 +262,10 @@
         linear-gradient(90deg, rgba(7,9,14,0.97) 0%, rgba(7,9,14,0.78) 38%, rgba(7,9,14,0.28) 68%, rgba(7,9,14,0.45) 100%),
         linear-gradient(180deg, rgba(7,9,14,0.2) 0%, transparent 35%, rgba(7,9,14,0.92) 100%);
       pointer-events: none;
-      z-index: 1;
+      z-index: 2;
     }
-    /* Neutral wash while Pads still is grayscale — no warm tint on the B&W kick */
-    .media.is-preview[data-shot="pads"] .wash {
+    /* Neutral wash on B&W studio still */
+    .media[data-start="studio"][data-hero-index="0"] .wash {
       background:
         linear-gradient(90deg, rgba(7,9,14,0.97) 0%, rgba(7,9,14,0.78) 38%, rgba(7,9,14,0.22) 68%, rgba(7,9,14,0.4) 100%),
         linear-gradient(180deg, rgba(7,9,14,0.18) 0%, transparent 35%, rgba(7,9,14,0.9) 100%);
@@ -618,41 +639,19 @@
         order: 2;
         background-position: center top;
       }
-      .media video {
-        width: 100%;
-        left: 0; right: 0;
-        object-fit: cover;
-        object-position: center 28%;
-        filter: contrast(1.08) saturate(0.92) brightness(0.9);
-      }
-      .media[data-shot="kick"] video { object-position: center 32%; }
-      .media[data-shot="pads"] video { object-position: center 40%; }
-      .media[data-shot="brooklyn"] video { object-position: center 30%; }
-      .pads-poster {
+      .hero-rail {
         left: 0; right: 0;
         width: 100%;
-        object-fit: contain;
-        object-position: center;
       }
-      .media[data-play-pos="torso"] .vid-play {
-        top: 26%;
-        right: 58%;
+      .hero-slide.is-video video,
+      .hero-video-poster {
+        object-position: center 40%;
       }
-      .media[data-play-pos="void"] .vid-play {
-        top: 28%;
-        right: 12%;
+      .vid-play {
+        top: 44%;
+        left: 50%;
+        transform: translate(-50%, -50%);
       }
-      .media[data-play-pos="low"] .vid-play {
-        top: 80%;
-        right: 66%;
-      }
-      .media[data-play-pos="corner"] .vid-play {
-        top: auto;
-        bottom: 1.1rem;
-        right: 1.1rem;
-        transform: none;
-      }
-      .play-pick { order: 1; margin-top: 0; margin-bottom: 0.45rem; }
       .reel-veil {
         left: 0;
         right: 0;
@@ -701,52 +700,59 @@
   </div>
 
   <header class="hero">
-    <div class="media is-preview" id="hero-media" data-shot="pads" data-play-style="halo" data-play-pos="torso">
-      <video
-        id="hero-video"
-        muted
-        loop
-        playsinline
-        preload="none"
-        poster="../assets/hero-kick.png"
-      >
-        <source
-          src="../assets/hero-pads-loop.mp4"
-          type="video/mp4"
-          data-src-kick="../assets/hero-kick-loop.mp4"
-          data-src-pads="../assets/hero-pads-loop.mp4"
-          data-src-brooklyn="../assets/hero-brooklyn-loop.mp4"
-        />
-      </video>
-      <img
-        class="pads-poster"
-        src="../assets/hero-kick.png"
-        alt="Levente Bertalan — Kick vor schwarzem Hintergrund"
-        width="1080"
-        height="1920"
-        decoding="async"
-      />
-      <button type="button" class="vid-play" id="pads-play" aria-label="Pads-Reel abspielen">
-        <span class="vid-play-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
-        </span>
-      </button>
+    <div class="media" id="hero-media" data-shot="pads" data-start="studio" data-hero-index="0">
+      <div class="hero-rail" data-hero-carousel>
+        <div class="hero-viewport" id="hero-viewport">
+          <div class="hero-track" id="hero-track">
+            <div class="hero-slide is-photo" data-slide="photo">
+              <img
+                class="hero-still is-studio"
+                id="hero-still"
+                src="../assets/hero-kick.png"
+                alt="Levente Bertalan — Kick vor schwarzem Hintergrund"
+                width="1080"
+                height="1920"
+                decoding="async"
+                draggable="false"
+              />
+            </div>
+            <div class="hero-slide is-video is-waiting" data-slide="video">
+              <img
+                class="hero-video-poster"
+                src="../assets/hero-pads-poster.jpg"
+                alt=""
+                decoding="async"
+                draggable="false"
+              />
+              <video
+                id="hero-video"
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="../assets/hero-pads-poster.jpg"
+              >
+                <source src="../assets/hero-pads-loop.mp4" type="video/mp4" />
+              </video>
+              <button type="button" class="vid-play" id="pads-play" aria-label="Pads-Reel abspielen">
+                <span class="vid-play-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="hero-hint">Wischen</p>
+        <div class="hero-dots" id="hero-dots" aria-label="Hero-Karussell"></div>
+      </div>
       <div class="reel-veil" aria-hidden="true"></div>
       <div class="wash" aria-hidden="true"></div>
     </div>
 
-    <div class="photo-pick" aria-label="Hintergrund wählen">
-      <span>Hintergrund:</span>
-      <button type="button" data-shot="kick" aria-pressed="false">Reel · NYC Kick</button>
-      <button type="button" data-shot="brooklyn" aria-pressed="false">Reel · Brooklyn</button>
-      <button type="button" data-shot="pads" aria-pressed="true">Reel · Pads</button>
-    </div>
-    <div class="play-pick" id="play-pick" aria-label="Play-Position wählen">
-      <span>Play-Position:</span>
-      <button type="button" data-pos="torso" aria-pressed="true">Torso</button>
-      <button type="button" data-pos="void" aria-pressed="false">Leerraum</button>
-      <button type="button" data-pos="low" aria-pressed="false">Unten</button>
-      <button type="button" data-pos="corner" aria-pressed="false">Ecke</button>
+    <div class="photo-pick" aria-label="Startbild wählen">
+      <span>Startbild:</span>
+      <button type="button" data-start="studio" aria-pressed="true">Studio Kick</button>
+      <button type="button" data-start="times" aria-pressed="false">Times Square</button>
     </div>
 
     <div class="frame">
@@ -877,94 +883,100 @@
   <script>
     const media = document.getElementById("hero-media");
     const video = document.getElementById("hero-video");
-    const source = video.querySelector("source");
+    const videoSlide = media.querySelector(".hero-slide.is-video");
+    const still = document.getElementById("hero-still");
     const playBtn = document.getElementById("pads-play");
-    const buttons = [...document.querySelectorAll(".photo-pick button")];
-    const playPosButtons = [...document.querySelectorAll(".play-pick button")];
+    const track = document.getElementById("hero-track");
+    const viewport = document.getElementById("hero-viewport");
+    const dotsWrap = document.getElementById("hero-dots");
+    const startButtons = [...document.querySelectorAll(".photo-pick button[data-start]")];
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const slideCount = 2;
+    let heroIndex = 0;
+    let dragX = null;
+    let dragDx = 0;
 
-    function setPlayPos(pos) {
-      const next = ["torso", "void", "low", "corner"].includes(pos) ? pos : "torso";
-      media.dataset.playStyle = "halo";
-      media.dataset.playPos = next;
-      playPosButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pos === next)));
-    }
-    playPosButtons.forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setPlayPos(btn.dataset.pos);
-      });
-    });
-    const playPosParam = new URLSearchParams(location.search).get("playPos");
-    setPlayPos(playPosParam || media.dataset.playPos || "torso");
-
-    const videoSrc = {
-      kick: () => source.dataset.srcKick,
-      pads: () => source.dataset.srcPads,
-      brooklyn: () => source.dataset.srcBrooklyn,
+    const stillAssets = {
+      studio: {
+        src: "../assets/hero-kick.png",
+        alt: "Levente Bertalan — Kick vor schwarzem Hintergrund",
+        className: "hero-still is-studio",
+      },
+      times: {
+        src: "../assets/hero-kick-poster.jpg",
+        alt: "Levente Bertalan — Kick in Times Square",
+        className: "hero-still is-times",
+      },
     };
 
-    function syncButtons(shot) {
-      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.shot === shot)));
+    function syncStartButtons(start) {
+      startButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.start === start)));
     }
 
-    function loadShot(shot) {
-      const next = videoSrc[shot]();
-      if (!next) return;
-      if (source.getAttribute("src") !== next) {
-        source.setAttribute("src", next);
-        video.load();
+    function setStart(start, { keepIndex = false } = {}) {
+      const next = start === "times" ? "times" : "studio";
+      const asset = stillAssets[next];
+      media.dataset.start = next;
+      still.src = asset.src;
+      still.alt = asset.alt;
+      still.className = asset.className;
+      syncStartButtons(next);
+      goHero(keepIndex ? heroIndex : 0, true);
+    }
+
+    function renderDots() {
+      dotsWrap.innerHTML = "";
+      for (let i = 0; i < slideCount; i += 1) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", i === 0 ? "Foto" : "Video");
+        b.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          goHero(i);
+        });
+        dotsWrap.appendChild(b);
       }
     }
 
-    function showPadsPreview() {
-      media.dataset.shot = "pads";
-      media.classList.add("is-preview");
-      media.classList.remove("is-still");
+    function resetVideoWaiting() {
       video.pause();
-      video.removeAttribute("autoplay");
-      loadShot("pads");
-      syncButtons("pads");
+      try { video.currentTime = 0; } catch (_) {}
+      videoSlide.classList.add("is-waiting");
     }
 
     function startPadsReel() {
       if (reduceMotion) return;
-      media.dataset.shot = "pads";
-      media.classList.remove("is-preview", "is-still");
-      loadShot("pads");
-      video.muted = true;
-      video.play().catch(() => showPadsPreview());
-      syncButtons("pads");
-    }
-
-    function setShot(shot) {
-      if (shot === "pads") {
-        showPadsPreview();
-        return;
-      }
-      media.dataset.shot = shot;
-      media.classList.remove("is-preview", "is-still");
-      if (reduceMotion) {
-        media.classList.add("is-still");
-        if (shot === "kick") {
-          media.style.backgroundImage = 'url("../assets/hero-kick-poster.jpg")';
-        }
-        video.pause();
-        syncButtons(shot);
-        return;
-      }
-      loadShot(shot);
+      videoSlide.classList.remove("is-waiting");
       video.muted = true;
       video.play().catch(() => {
-        media.classList.add("is-still");
-        video.pause();
+        videoSlide.classList.add("is-waiting");
       });
-      syncButtons(shot);
     }
 
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => setShot(btn.dataset.shot));
+    function goHero(index, instant) {
+      heroIndex = Math.max(0, Math.min(slideCount - 1, index));
+      media.dataset.heroIndex = String(heroIndex);
+      if (instant || reduceMotion) {
+        track.style.transition = "none";
+      } else {
+        track.style.transition = "";
+      }
+      track.style.transform = `translateX(${-heroIndex * 100}%)`;
+      [...dotsWrap.querySelectorAll("button")].forEach((b, i) => {
+        if (i === heroIndex) b.setAttribute("aria-current", "true");
+        else b.removeAttribute("aria-current");
+      });
+      if (heroIndex !== 1) resetVideoWaiting();
+      if (instant) {
+        requestAnimationFrame(() => {
+          track.style.transition = "";
+        });
+      }
+    }
+
+    startButtons.forEach((btn) => {
+      btn.addEventListener("click", () => setStart(btn.dataset.start));
     });
 
     playBtn.addEventListener("click", (e) => {
@@ -973,19 +985,42 @@
       startPadsReel();
     });
 
-    // Clicking the still itself also starts the pads reel
-    media.addEventListener("click", (e) => {
-      if (!media.classList.contains("is-preview")) return;
-      if (e.target.closest(".photo-pick, .frame, a, button")) return;
-      startPadsReel();
-    });
-
-    if (reduceMotion) {
-      showPadsPreview();
-      media.classList.add("is-still");
-    } else {
-      showPadsPreview();
+    function onPointerDown(e) {
+      if (e.target.closest("button, a")) return;
+      dragX = e.clientX;
+      dragDx = 0;
+      viewport.classList.add("is-dragging");
+      track.style.transition = "none";
+      viewport.setPointerCapture?.(e.pointerId);
     }
+    function onPointerMove(e) {
+      if (dragX == null) return;
+      dragDx = e.clientX - dragX;
+      const width = viewport.clientWidth || 1;
+      const offset = (-heroIndex * 100) + (dragDx / width) * 100;
+      track.style.transform = `translateX(${offset}%)`;
+    }
+    function onPointerUp() {
+      if (dragX == null) return;
+      viewport.classList.remove("is-dragging");
+      const width = viewport.clientWidth || 1;
+      const threshold = Math.min(72, width * 0.18);
+      let next = heroIndex;
+      if (dragDx <= -threshold) next += 1;
+      if (dragDx >= threshold) next -= 1;
+      dragX = null;
+      dragDx = 0;
+      goHero(next);
+    }
+
+    viewport.addEventListener("pointerdown", onPointerDown);
+    viewport.addEventListener("pointermove", onPointerMove);
+    viewport.addEventListener("pointerup", onPointerUp);
+    viewport.addEventListener("pointercancel", onPointerUp);
+
+    renderDots();
+    const startParam = new URLSearchParams(location.search).get("start");
+    setStart(startParam === "times" ? "times" : "studio");
 
     (function initQuoteCarousel() {
       const root = document.querySelector("[data-carousel]");
