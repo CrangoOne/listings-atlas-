@@ -683,6 +683,33 @@
       .epoch summary { grid-template-columns: 1fr; gap: 0.25rem; }
       .epoch-hint { display: none; }
     }
+    /* Desktop harmony: lower the image panel + keep nav with the text column.
+       Mobile (≤640px) keeps the stacked layout unchanged. */
+    @media (min-width: 641px) {
+      .hero-rail {
+        top: 12vh;
+        bottom: 0;
+      }
+      .reel-veil {
+        top: 12vh;
+      }
+      .hero-still {
+        object-position: center 62%;
+      }
+      .hero-still.is-times {
+        object-position: center 58%;
+      }
+      .topnav {
+        margin-bottom: 2.25rem;
+        width: min(34rem, calc(100% - min(52vw, 560px) + 3rem));
+        max-width: 100%;
+      }
+      .topnav div {
+        justify-content: flex-start;
+        gap: 1rem;
+        flex: 1;
+      }
+    }
     @media (max-width: 640px) {
       .hero {
         min-height: auto;
