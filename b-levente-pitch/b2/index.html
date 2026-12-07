@@ -227,20 +227,50 @@
       transform: translateX(-50%);
       z-index: 6;
       margin: 0;
-      padding: 0.2rem 0.55rem;
+      padding: 0.35rem 0.7rem 0.35rem 0.55rem;
+      border: 1px solid rgba(238, 243, 247, 0.22);
       border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
       font-family: system-ui, sans-serif;
       font-size: 0.62rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(238, 243, 247, 0.55);
-      background: rgba(7, 9, 14, 0.28);
+      color: rgba(238, 243, 247, 0.78);
+      background: rgba(7, 9, 14, 0.42);
       backdrop-filter: blur(6px);
-      pointer-events: none;
+      cursor: pointer;
+      appearance: none;
       opacity: 1;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.35s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .media[data-hero-index="1"] .hero-hint { opacity: 0; }
+    .hero-hint:hover {
+      background: rgba(7, 9, 14, 0.62);
+      border-color: rgba(238, 243, 247, 0.4);
+    }
+    .hero-hint-icon {
+      width: 0.7rem;
+      height: 0.7rem;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: rgba(232, 180, 138, 0.92);
+      color: #1a120e;
+      flex: 0 0 auto;
+    }
+    .hero-hint-icon svg {
+      width: 0.42rem;
+      height: 0.42rem;
+      display: block;
+      fill: currentColor;
+      margin-left: 0.04rem;
+    }
+    .hero-hint.is-back .hero-hint-icon {
+      background: rgba(238, 243, 247, 0.22);
+      color: rgba(238, 243, 247, 0.85);
+    }
+    .hero-hint.is-back .hero-hint-icon svg { margin-left: 0; }
     /* Soft dissolve into page black — same seamless treatment as Demo A NYC.
        Desktop: veil tracks the right-side video panel (not the full hero). */
     .reel-veil {
@@ -830,7 +860,12 @@
             </div>
           </div>
         </div>
-        <p class="hero-hint">Wischen</p>
+        <button type="button" class="hero-hint" id="hero-hint" aria-label="Zum Pads-Reel">
+          <span class="hero-hint-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </span>
+          <span class="hero-hint-label">Pads-Reel</span>
+        </button>
         <div class="hero-dots" id="hero-dots" aria-label="Hero-Karussell"></div>
       </div>
       <div class="reel-veil" aria-hidden="true"></div>
@@ -993,12 +1028,17 @@
     const track = document.getElementById("hero-track");
     const viewport = document.getElementById("hero-viewport");
     const dotsWrap = document.getElementById("hero-dots");
+    const heroHint = document.getElementById("hero-hint");
+    const heroHintLabel = heroHint.querySelector(".hero-hint-label");
+    const heroHintIcon = heroHint.querySelector(".hero-hint-icon svg path");
     const startButtons = [...document.querySelectorAll(".photo-pick button[data-start]")];
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const slideCount = 2;
     let heroIndex = 0;
     let dragX = null;
     let dragDx = 0;
+    const PLAY_PATH = "M8 5.5v13l11-6.5z";
+    const BACK_PATH = "M15.5 5.5v13L4.5 12z";
 
     const stillAssets = {
       studio: {
@@ -1033,7 +1073,7 @@
       for (let i = 0; i < slideCount; i += 1) {
         const b = document.createElement("button");
         b.type = "button";
-        b.setAttribute("aria-label", i === 0 ? "Foto" : "Video");
+        b.setAttribute("aria-label", i === 0 ? "Foto anzeigen" : "Pads-Reel anzeigen");
         b.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -1041,6 +1081,14 @@
         });
         dotsWrap.appendChild(b);
       }
+    }
+
+    function syncHeroHint() {
+      const onReel = heroIndex === 1;
+      heroHint.classList.toggle("is-back", onReel);
+      heroHintLabel.textContent = onReel ? "Foto" : "Pads-Reel";
+      heroHint.setAttribute("aria-label", onReel ? "Zum Foto" : "Zum Pads-Reel");
+      if (heroHintIcon) heroHintIcon.setAttribute("d", onReel ? BACK_PATH : PLAY_PATH);
     }
 
     function resetVideoWaiting() {
@@ -1071,6 +1119,7 @@
         if (i === heroIndex) b.setAttribute("aria-current", "true");
         else b.removeAttribute("aria-current");
       });
+      syncHeroHint();
       if (heroIndex !== 1) resetVideoWaiting();
       if (instant) {
         requestAnimationFrame(() => {
@@ -1087,6 +1136,12 @@
       e.preventDefault();
       e.stopPropagation();
       startPadsReel();
+    });
+
+    heroHint.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      goHero(heroIndex === 0 ? 1 : 0);
     });
 
     function onPointerDown(e) {
@@ -1109,9 +1164,14 @@
       viewport.classList.remove("is-dragging");
       const width = viewport.clientWidth || 1;
       const threshold = Math.min(72, width * 0.18);
+      const clicked = Math.abs(dragDx) < 8;
       let next = heroIndex;
-      if (dragDx <= -threshold) next += 1;
-      if (dragDx >= threshold) next -= 1;
+      if (clicked) {
+        next = heroIndex === 0 ? 1 : 0;
+      } else {
+        if (dragDx <= -threshold) next += 1;
+        if (dragDx >= threshold) next -= 1;
+      }
       dragX = null;
       dragDx = 0;
       goHero(next);
@@ -1121,6 +1181,7 @@
     viewport.addEventListener("pointermove", onPointerMove);
     viewport.addEventListener("pointerup", onPointerUp);
     viewport.addEventListener("pointercancel", onPointerUp);
+    viewport.style.cursor = "pointer";
 
     renderDots();
     const startParam = new URLSearchParams(location.search).get("start");
