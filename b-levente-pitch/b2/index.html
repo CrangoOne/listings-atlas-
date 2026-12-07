@@ -271,6 +271,18 @@
       color: rgba(238, 243, 247, 0.85);
     }
     .hero-hint.is-back .hero-hint-icon svg { margin-left: 0; }
+    /* After first interaction: hide cue unless hovering the rail (desktop). */
+    .media.is-cue-quiet .hero-hint {
+      opacity: 0;
+      pointer-events: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .media.is-cue-quiet .hero-rail:hover .hero-hint,
+      .media.is-cue-quiet .hero-hint:focus-visible {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
     /* Soft dissolve into page black — same seamless treatment as Demo A NYC.
        Desktop: veil tracks the right-side video panel (not the full hero). */
     .reel-veil {
@@ -1037,8 +1049,15 @@
     let heroIndex = 0;
     let dragX = null;
     let dragDx = 0;
+    let cueUsed = false;
     const PLAY_PATH = "M8 5.5v13l11-6.5z";
     const BACK_PATH = "M15.5 5.5v13L4.5 12z";
+
+    function quietHeroCue() {
+      if (cueUsed) return;
+      cueUsed = true;
+      media.classList.add("is-cue-quiet");
+    }
 
     const stillAssets = {
       studio: {
@@ -1078,6 +1097,7 @@
           e.preventDefault();
           e.stopPropagation();
           goHero(i);
+          quietHeroCue();
         });
         dotsWrap.appendChild(b);
       }
@@ -1142,6 +1162,7 @@
       e.preventDefault();
       e.stopPropagation();
       goHero(heroIndex === 0 ? 1 : 0);
+      quietHeroCue();
     });
 
     function onPointerDown(e) {
@@ -1172,9 +1193,11 @@
         if (dragDx <= -threshold) next += 1;
         if (dragDx >= threshold) next -= 1;
       }
+      const changed = next !== heroIndex;
       dragX = null;
       dragDx = 0;
       goHero(next);
+      if (changed || clicked) quietHeroCue();
     }
 
     viewport.addEventListener("pointerdown", onPointerDown);
