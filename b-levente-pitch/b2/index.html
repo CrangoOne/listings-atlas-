@@ -1140,7 +1140,11 @@
         else b.removeAttribute("aria-current");
       });
       syncHeroHint();
-      if (heroIndex !== 1) resetVideoWaiting();
+      if (heroIndex !== 1) {
+        resetVideoWaiting();
+      } else {
+        startPadsReel();
+      }
       if (instant) {
         requestAnimationFrame(() => {
           track.style.transition = "";
