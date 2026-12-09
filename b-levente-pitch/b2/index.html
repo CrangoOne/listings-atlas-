@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Levente B. — Separate Bio (Vorschlag B2)</title>
+  <title>Levente Bertalan — Personal Training · Wien</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -18,42 +18,14 @@
       --line: rgba(142, 172, 194, 0.28);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--paper); font-family: "Syne", system-ui, sans-serif; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { margin: 0; background: var(--bg); color: var(--paper); font-family: "Syne", system-ui, sans-serif; overflow-x: clip; }
     a { color: inherit; text-decoration: none; }
-
-    .demo-bar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
-      display: flex; flex-direction: column; align-items: stretch; gap: 0.45rem;
-      padding: 0.55rem 0.85rem;
-      padding-top: calc(0.55rem + env(safe-area-inset-top, 0px));
-      background: rgba(7, 9, 14, 0.94);
-      border-bottom: 1px solid color-mix(in srgb, var(--demo-accent) 45%, transparent);
-      backdrop-filter: blur(10px);
-      font-size: 0.75rem;
-      font-family: system-ui, sans-serif;
-    }
-    .demo-bar-label { line-height: 1.3; color: rgba(242,239,232,0.85); }
-    .demo-bar-label strong { color: var(--demo-accent); font-weight: 600; }
-    .demo-bar-links { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
-    .demo-bar-links a {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 2rem; min-height: 2rem; padding: 0.3rem 0.65rem;
-      border: 1px solid rgba(238,243,247,0.28); border-radius: 999px; line-height: 1; white-space: nowrap;
-    }
-    .demo-bar-links a:hover,
-    .demo-bar-links a[aria-current="page"] { border-color: var(--demo-accent); color: var(--demo-accent); }
-    @media (min-width: 720px) {
-      .demo-bar {
-        flex-direction: row; align-items: center; justify-content: space-between;
-        gap: 0.75rem; padding: 0.55rem 1rem;
-      }
-    }
 
     .hero {
       position: relative;
       min-height: 100svh;
-      padding-top: calc(3.4rem + env(safe-area-inset-top, 0px));
+      padding-top: env(safe-area-inset-top, 0px);
       overflow: hidden;
       display: grid;
       align-content: end;
@@ -314,26 +286,6 @@
         linear-gradient(180deg, rgba(7,9,14,0.18) 0%, transparent 35%, rgba(7,9,14,0.9) 100%);
     }
 
-    .photo-pick {
-      position: relative; z-index: 5;
-      width: min(1100px, calc(100% - 2rem));
-      margin: 0 auto 0.85rem;
-      display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;
-      font-family: system-ui, sans-serif; font-size: 0.72rem; color: var(--mute);
-    }
-    .photo-pick span { margin-right: 0.2rem; }
-    .photo-pick button {
-      appearance: none;
-      border: 1px solid rgba(238,243,247,0.28);
-      background: rgba(7,9,14,0.55);
-      color: var(--paper);
-      border-radius: 999px;
-      padding: 0.35rem 0.75rem;
-      font: inherit;
-      cursor: pointer;
-    }
-    .photo-pick button[aria-pressed="true"] { border-color: var(--steel); color: var(--steel); }
-
     .frame {
       position: relative; z-index: 4;
       width: min(1100px, calc(100% - 2rem));
@@ -392,6 +344,7 @@
 
     .section {
       width: min(1100px, calc(100% - 2rem));
+      max-width: 100%;
       margin: 0 auto;
       padding: 3.25rem 0 0.5rem;
     }
@@ -453,6 +406,8 @@
     }
     .place-map {
       position: relative;
+      width: 100%;
+      max-width: 100%;
       aspect-ratio: 16 / 9;
       min-height: 220px;
       background: #0a1016;
@@ -708,6 +663,8 @@
       justify-content: space-between; align-items: end;
     }
     .close p { margin: 0 0 0.4rem; color: var(--mute); max-width: 34rem; line-height: 1.45; }
+    .close p a { color: var(--steel); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(142, 172, 194, 0.45); }
+    .close p a:hover { text-decoration-color: var(--steel); }
     .close .links { display: flex; flex-wrap: wrap; gap: 0.7rem; }
     footer {
       padding: 0 0 2.5rem;
@@ -753,7 +710,7 @@
     @media (max-width: 640px) {
       .hero {
         min-height: auto;
-        padding-top: calc(5.6rem + env(safe-area-inset-top, 0px));
+        padding-top: env(safe-area-inset-top, 0px);
         display: flex;
         flex-direction: column;
       }
@@ -762,7 +719,7 @@
         inset: auto;
         width: 100%;
         height: min(58svh, 460px);
-        order: 2;
+        order: 1;
         background-position: center top;
       }
       .hero-rail {
@@ -790,7 +747,6 @@
       .wash {
         background: linear-gradient(180deg, transparent 55%, rgba(7,9,14,0.45) 82%, var(--bg) 100%);
       }
-      .photo-pick { order: 1; margin-bottom: 0.5rem; }
       .frame {
         order: 3;
         margin: 0 auto;
@@ -801,11 +757,16 @@
       #angebot { padding-top: 1rem; }
       .topnav {
         margin-bottom: 1.25rem;
-        font-size: 0.68rem;
+        font-size: 0.72rem;
         letter-spacing: 0.08em;
       }
-      .topnav div { gap: 0.65rem; }
-      .topnav a[href="#stimmen"] { display: none; }
+      .topnav div { gap: 0.75rem; }
+      .topnav a {
+        padding: 0.35rem 0;
+        min-height: 2rem;
+        display: inline-flex;
+        align-items: center;
+      }
       .facts, .offers { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -818,15 +779,6 @@
   </style>
 </head>
 <body>
-  <div class="demo-bar">
-    <div class="demo-bar-label"><strong>Vorschlag B2 · Bio-Seite</strong> — Homepage schlank, Lebensweg separat</div>
-    <nav class="demo-bar-links" aria-label="Vorschlag wechseln">
-      <a href="./" aria-current="page">B2 · Bio-Seite</a>
-      <a href="../c/">C · Karte</a>
-      <a href="../d/">D · Ort</a>
-    </nav>
-  </div>
-
   <header class="hero">
     <div class="media" id="hero-media" data-shot="pads" data-start="studio" data-hero-index="0">
       <div class="hero-rail" data-hero-carousel>
@@ -882,21 +834,15 @@
       <div class="wash" aria-hidden="true"></div>
     </div>
 
-    <div class="photo-pick" aria-label="Startbild wählen">
-      <span>Startbild:</span>
-      <button type="button" data-start="studio" aria-pressed="true">Studio Kick</button>
-      <button type="button" data-start="times" aria-pressed="false">Times Square</button>
-    </div>
-
     <div class="frame">
       <nav class="topnav" aria-label="Hauptnavigation">
         <b>Levente B.</b>
         <div>
-          <a href="#facts">Erfolge</a>
-          <a href="../bio/?demo=b2">Bio</a>
-          <a href="../aufnahmen/?demo=b2">Aufnahmen</a>
+          <a href="#facts">Qualifikationen</a>
+          <a href="../bio/">Bio</a>
+          <a href="../aufnahmen/">Aufnahmen</a>
           <a href="#stimmen">Stimmen</a>
-          <a href="../news/?demo=b2">News</a>
+          <a href="../news/">News</a>
         </div>
       </nav>
       <h1>Levente Bertalan</h1>
@@ -924,7 +870,7 @@
       <article class="fact"><strong>USI Wien</strong><span>Unterricht · Team TAE-KIBO</span></article>
     </div>
     <p class="weg-note" style="margin-top:0.85rem;margin-bottom:0">
-      <a href="../bio/?demo=b2">Vollständige Bio &amp; Timeline →</a>
+      <a href="../bio/">Vollständige Bio &amp; Timeline →</a>
     </p>
   </section>
 
@@ -1019,16 +965,20 @@
   <div class="close">
     <div>
       <p>Erste Stunde: kennenlernen, Ziel klären, schon praktisch&nbsp;arbeiten.</p>
-      <p>trainwith@b-levente.at · +43 676 3282477</p>
+      <p>
+        <a href="mailto:trainwith@b-levente.at">trainwith@b-levente.at</a>
+        ·
+        <a href="tel:+436763282477">+43 676 3282477</a>
+      </p>
     </div>
     <div class="links">
       <a class="btn btn-main" href="mailto:trainwith@b-levente.at?subject=Personal%20Training%20Anfrage">Anfragen</a>
-      <a class="btn btn-ghost" href="../news/?demo=b2">Instagram News</a>
+      <a class="btn btn-ghost" href="../news/">Instagram News</a>
     </div>
   </div>
 
   <footer>
-    Personal Brand Demo · Gym nur als Link:
+    Levente Bertalan · Wien ·
     <a href="https://tae-kibo.at/" target="_blank" rel="noopener">tae-kibo.at</a>
   </footer>
   <script>
