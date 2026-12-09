@@ -756,14 +756,24 @@
       #facts { padding-top: 0.45rem; padding-bottom: 0; }
       #angebot { padding-top: 1rem; }
       .topnav {
-        margin-bottom: 1.25rem;
-        font-size: 0.72rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.7rem;
+        margin-bottom: 1.35rem;
+        font-size: 0.74rem;
         letter-spacing: 0.08em;
+        width: 100%;
+        max-width: none;
       }
-      .topnav div { gap: 0.75rem; }
+      .topnav div {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0.55rem 1rem;
+        flex: none;
+      }
       .topnav a {
-        padding: 0.35rem 0;
-        min-height: 2rem;
+        padding: 0.4rem 0;
+        min-height: 2.1rem;
         display: inline-flex;
         align-items: center;
       }
