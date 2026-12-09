@@ -758,10 +758,10 @@
       .topnav {
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.65rem;
+        gap: 0.55rem;
         margin-bottom: 1.35rem;
-        font-size: 0.74rem;
-        letter-spacing: 0.07em;
+        font-size: 0.68rem;
+        letter-spacing: 0.05em;
         width: 100%;
         max-width: none;
       }
@@ -769,22 +769,20 @@
         width: 100%;
         flex: none;
         flex-wrap: nowrap;
-        justify-content: flex-start;
-        gap: 1rem;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 1.25rem), transparent 100%);
-        padding-bottom: 0.15rem;
+        justify-content: space-between;
+        gap: 0;
+        overflow: visible;
       }
-      .topnav div::-webkit-scrollbar { display: none; }
       .topnav a {
-        padding: 0.4rem 0;
-        min-height: 2.1rem;
+        padding: 0.35rem 0;
+        min-height: 2rem;
         display: inline-flex;
         align-items: center;
         flex: 0 0 auto;
         white-space: nowrap;
+      }
+      @media (max-width: 340px) {
+        .topnav { font-size: 0.62rem; letter-spacing: 0.04em; }
       }
       .facts, .offers { grid-template-columns: 1fr; }
     }
