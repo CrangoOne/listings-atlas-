@@ -31,7 +31,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding-top: 5.5rem;
+      padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
       color: var(--paper);
       font-family: var(--font-body);
       background:
@@ -39,57 +39,6 @@
         var(--bg);
     }
     a { color: inherit; text-decoration: none; }
-
-    .demo-bar {
-          position: fixed; top: 0; left: 0; right: 0; z-index: 40;
-          display: flex;
-          flex-direction: column;
-          align-items: stretch;
-          gap: 0.45rem;
-          padding: 0.55rem 0.85rem calc(0.55rem + env(safe-area-inset-top, 0px));
-          padding-top: calc(0.55rem + env(safe-area-inset-top, 0px));
-          background: color-mix(in srgb, var(--bg) 92%, transparent);
-          border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-          backdrop-filter: blur(10px);
-          font-size: 0.75rem;
-          font-family: system-ui, sans-serif;
-        }
-        .demo-bar-label { line-height: 1.3; color: rgba(242,239,232,0.85); }
-        .demo-bar-label strong { color: var(--accent); font-weight: 600; }
-        .demo-bar-links {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.4rem;
-          align-items: center;
-        }
-        .demo-bar-links a {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          min-width: 2rem;
-          min-height: 2rem;
-          padding: 0.3rem 0.65rem;
-          border: 1px solid rgba(244, 240, 230, 0.28);
-          border-radius: 999px;
-          line-height: 1;
-          white-space: nowrap;
-          -webkit-tap-highlight-color: transparent;
-        }
-        .demo-bar-links a:hover,
-        .demo-bar-links a[aria-current="page"] {
-          border-color: var(--accent);
-          color: var(--accent);
-        }
-        @media (min-width: 720px) {
-          .demo-bar {
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            padding: 0.55rem 1rem;
-          }
-          body { padding-top: 3.25rem; }
-        }
 
     .wrap { width: min(920px, calc(100% - 2rem)); margin-inline: auto; }
 
@@ -247,27 +196,31 @@
     }
 
     .embed-shell {
+      position: relative;
       border: 1px solid var(--line);
       border-radius: 8px;
       overflow: hidden;
-      background: #fff;
-      min-height: 480px;
+      background: color-mix(in srgb, var(--bg) 92%, #1a1d24);
+      min-height: 280px;
     }
     .embed-shell iframe {
       display: block;
       width: 100%;
       height: min(720px, 85vh);
       border: 0;
-      background: #fff;
+      background: transparent;
     }
-
     .fallback {
-      display: none;
-      padding: 2rem 1.25rem;
+      display: grid;
+      place-items: center;
+      gap: 0.35rem;
+      padding: 2.25rem 1.25rem;
       text-align: center;
-      color: #222;
+      color: var(--mute);
       font-family: system-ui, sans-serif;
+      background: color-mix(in srgb, var(--bg) 92%, #1a1d24);
     }
+    .fallback p { margin: 0; max-width: 28rem; line-height: 1.45; }
     .fallback a {
       display: inline-block;
       margin-top: 0.85rem;
@@ -277,8 +230,11 @@
       color: var(--accent-text);
       font-weight: 600;
     }
-    body.embed-failed .fallback { display: block; }
-    body.embed-failed iframe { display: none; }
+    body:not(.embed-ready):not(.embed-failed) .fallback { display: grid; }
+    body.embed-ready .fallback { display: none; }
+    body.embed-failed .fallback { display: grid; }
+    body.embed-failed iframe,
+    body:not(.embed-ready):not(.embed-failed) iframe { opacity: 0; height: 0; min-height: 0; }
 
     .note {
       margin: 0.85rem 0 0;
@@ -299,15 +255,6 @@
   </style>
 </head>
 <body>
-    <div class="demo-bar">
-    <div class="demo-bar-label"><strong>News</strong> · Instagram @levente.bertalan</div>
-    <nav class="demo-bar-links" aria-label="Vorschlag wechseln">
-      <a href="../b2/">B2 · Bio-Seite</a>
-      <a href="../c/">C · Karte</a>
-      <a href="../d/">D · Ort</a>
-    </nav>
-  </div>
-
   <main class="wrap">
     <header class="page">
       <p class="eyebrow">News</p>
@@ -315,8 +262,8 @@
       <p class="lede">Live aus dem Instagram-Profil von Levente Bertalan — Stories öffnen auf Instagram, Posts laufen im Feed darunter.</p>
       <nav class="site-nav" aria-label="Seitennavigation">
         <a id="home-link" href="../b2/">Home</a>
-        <a id="bio-link" href="../bio/?demo=b2">Bio</a>
-        <a id="aufnahmen-link" href="../aufnahmen/?demo=b2">Aufnahmen</a>
+        <a id="bio-link" href="../bio/">Bio</a>
+        <a id="aufnahmen-link" href="../aufnahmen/">Aufnahmen</a>
         <a class="is-active" href="./">News</a>
         <a href="mailto:trainwith@b-levente.at">Kontakt</a>
       </nav>
@@ -377,21 +324,13 @@
         <h2 id="posts-title">Posts auf Instagram</h2>
         <a href="https://www.instagram.com/levente.bertalan/" target="_blank" rel="noopener">@levente.bertalan ↗</a>
       </div>
-      <div class="embed-shell">
-        <iframe
-          id="ig-embed"
-          title="Instagram Feed — levente.bertalan"
-          src="https://www.instagram.com/levente.bertalan/embed"
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="encrypted-media; clipboard-write"
-        ></iframe>
-        <div class="fallback">
-          <p>Instagram-Embed konnte hier nicht geladen werden.</p>
-          <a href="https://www.instagram.com/levente.bertalan/" target="_blank" rel="noopener">Profil auf Instagram öffnen</a>
+      <div class="embed-shell" role="note">
+        <div class="fallback" style="display:grid">
+          <p>Aktuelle Posts und Stories öffnen direkt auf Instagram — so bleibt die Seite schnell und ohne leere Embed-Fläche.</p>
+          <a href="https://www.instagram.com/levente.bertalan/" target="_blank" rel="noopener">@levente.bertalan auf Instagram öffnen</a>
         </div>
       </div>
-      <p class="note">IG-Play-Badges im Embed starten keine In-Page-Wiedergabe — sie öffnen den Post auf Instagram.</p>
+      <p class="note">Action-Reels oben sind lokale Vorschauen; der volle Feed liegt auf Instagram.</p>
     </section>
   </main>
 
@@ -399,30 +338,13 @@
     Shared News · Quelle: instagram.com/levente.bertalan
   </footer>
   <script>
-    const params = new URLSearchParams(location.search);
-    const demo = (params.get("demo") || "b2").toLowerCase();
-    const allowed = ["b2", "c", "d"];
-    const key = demo === "b" || !allowed.includes(demo) ? "b2" : demo;
-    document.documentElement.dataset.demo = key;
-
-    const home = document.getElementById("home-link");
-    home.href = `../${key}/`;
-    const bio = document.getElementById("bio-link");
-    bio.href = `../bio/?demo=${key}`;
+    document.documentElement.dataset.demo = "b2";
+    document.getElementById("home-link").href = "../b2/";
+    document.getElementById("bio-link").href = "../bio/";
     const aufnahmen = document.getElementById("aufnahmen-link");
-    if (aufnahmen) aufnahmen.href = `../aufnahmen/?demo=${key}`;
+    if (aufnahmen) aufnahmen.href = "../aufnahmen/";
 
-    document.querySelectorAll(".demo-bar-links a").forEach((a) => {
-      const href = a.getAttribute("href") || "";
-      if (href === `../${key}/`) a.setAttribute("aria-current", "page");
-    });
-
-    // Soft fail if iframe stays blank (blocked) — after load still show iframe; only toggle if error event
-    const frame = document.getElementById("ig-embed");
-    frame.addEventListener("error", () => document.body.classList.add("embed-failed"));
-
-    // Load demo-specific display fonts when needed
-    if (key === "b2" || key === "c" || key === "d") {
+    {
       const l = document.createElement("link");
       l.rel = "stylesheet";
       l.href = "https://fonts.googleapis.com/css2?family=Syne:wght@700&display=swap";
