@@ -25,7 +25,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding-top: 5.5rem;
+      padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
       color: var(--paper);
       font-family: "Syne", system-ui, sans-serif;
       background:
@@ -33,35 +33,6 @@
         var(--bg);
     }
     a { color: inherit; text-decoration: none; }
-
-    .demo-bar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
-      display: flex; flex-direction: column; align-items: stretch; gap: 0.45rem;
-      padding: 0.55rem 0.85rem;
-      padding-top: calc(0.55rem + env(safe-area-inset-top, 0px));
-      background: color-mix(in srgb, var(--bg) 92%, transparent);
-      border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-      backdrop-filter: blur(10px);
-      font-size: 0.75rem;
-      font-family: system-ui, sans-serif;
-    }
-    .demo-bar-label { line-height: 1.3; color: rgba(242,239,232,0.85); }
-    .demo-bar-label strong { color: var(--accent); font-weight: 600; }
-    .demo-bar-links { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
-    .demo-bar-links a {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 2rem; min-height: 2rem; padding: 0.3rem 0.65rem;
-      border: 1px solid rgba(238,243,247,0.28); border-radius: 999px; line-height: 1; white-space: nowrap;
-    }
-    .demo-bar-links a:hover,
-    .demo-bar-links a[aria-current="page"] { border-color: var(--accent); color: var(--accent); }
-    @media (min-width: 720px) {
-      .demo-bar {
-        flex-direction: row; align-items: center; justify-content: space-between;
-        gap: 0.75rem; padding: 0.55rem 1rem;
-      }
-      body { padding-top: 3.25rem; }
-    }
 
     .wrap { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
 
@@ -208,15 +179,6 @@
   </style>
 </head>
 <body>
-  <div class="demo-bar">
-    <div class="demo-bar-label"><strong>Aufnahmen</strong> — Fotos aus Ring, Training und Shooting</div>
-    <nav class="demo-bar-links" aria-label="Vorschlag wechseln">
-      <a href="../b2/">B2 · Bio-Seite</a>
-      <a href="../c/">C · Karte</a>
-      <a href="../d/">D · Ort</a>
-    </nav>
-  </div>
-
   <main class="wrap">
     <header class="page">
       <p class="eyebrow">Aufnahmen</p>
@@ -224,9 +186,9 @@
       <p class="lede">Titelkämpfe, Camps und Shootings — chronologisch, vom Donauinselfest bis zu den Wiener Portraits.</p>
       <nav class="site-nav" aria-label="Seitennavigation">
         <a id="home-link" href="../b2/">Home</a>
-        <a id="bio-link" href="../bio/?demo=b2">Bio</a>
+        <a id="bio-link" href="../bio/">Bio</a>
         <a class="is-active" href="./">Aufnahmen</a>
-        <a id="news-link" href="../news/?demo=b2">News</a>
+        <a id="news-link" href="../news/">News</a>
         <a href="mailto:trainwith@b-levente.at">Kontakt</a>
       </nav>
     </header>
@@ -254,18 +216,10 @@
   </div>
 
   <script>
-    const params = new URLSearchParams(location.search);
-    const demo = (params.get("demo") || "b2").toLowerCase();
-    const allowed = ["b2", "c", "d"];
-    const key = demo === "b" || !allowed.includes(demo) ? "b2" : demo;
-    document.documentElement.dataset.demo = key;
-
-    document.getElementById("home-link").href = `../${key}/`;
-    document.getElementById("bio-link").href = `../bio/?demo=${key}`;
-    document.getElementById("news-link").href = `../news/?demo=${key}`;
-    document.querySelectorAll(".demo-bar-links a").forEach((a) => {
-      if ((a.getAttribute("href") || "") === `../${key}/`) a.setAttribute("aria-current", "page");
-    });
+    document.documentElement.dataset.demo = "b2";
+    document.getElementById("home-link").href = "../b2/";
+    document.getElementById("bio-link").href = "../bio/";
+    document.getElementById("news-link").href = "../news/";
 
     const grid = document.getElementById("grid");
     const yearsEl = document.getElementById("years");
