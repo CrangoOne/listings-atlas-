@@ -6,7 +6,7 @@
   <title>Levente Bertalan — Personal Training · Wien</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --demo-accent: #8eacc2;
@@ -205,8 +205,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      font-family: system-ui, sans-serif;
+      font-family: "Syne", system-ui, sans-serif;
       font-size: 0.62rem;
+      font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: rgba(238, 243, 247, 0.78);
@@ -301,37 +302,44 @@
     }
     .topnav {
       display: flex; justify-content: space-between; align-items: center;
+      gap: 1.5rem;
       margin-bottom: 10vh;
-      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute);
+      font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute);
     }
-    .topnav b { color: var(--paper); font-weight: 700; white-space: nowrap; }
-    .topnav div { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: flex-end; }
+    .topnav b { color: var(--paper); font-weight: 700; white-space: nowrap; font-size: 1.06em; letter-spacing: 0.12em; flex: 0 0 auto; }
+    .topnav div { display: flex; gap: 1.05rem; flex-wrap: nowrap; justify-content: flex-end; }
+    .topnav a { white-space: nowrap; }
 
     h1 {
       margin: 0;
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic; font-weight: 600;
-      font-size: clamp(3rem, 9vw, 5.8rem);
-      line-height: 0.95; color: var(--paper);
+      font-size: clamp(2.85rem, 6.2vw, 4.6rem);
+      line-height: 0.96; color: var(--paper);
     }
     .tag {
-      margin: 0.75rem 0 0.85rem;
-      font-size: clamp(0.9rem, 2vw, 1.05rem);
-      font-weight: 700; letter-spacing: 0.06em; color: var(--steel);
+      margin: 0.7rem 0 0.8rem;
+      font-size: clamp(0.88rem, 1.7vw, 1rem);
+      font-weight: 600; letter-spacing: 0.045em; color: var(--steel);
+      line-height: 1.35;
     }
     .quote {
       margin: 0 0 0.85rem;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic; font-size: 1.35rem; color: var(--warm);
+      font-style: italic; font-weight: 400;
+      font-size: clamp(1.28rem, 1.85vw, 1.7rem);
+      line-height: 1.25; color: var(--warm);
     }
     .lede {
       margin: 0 0 1.35rem; max-width: 30rem;
-      color: var(--mute); line-height: 1.55; font-weight: 500;
+      color: var(--mute); line-height: 1.55; font-weight: 400;
+      font-size: 1.02rem;
     }
     .ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; }
     .btn {
       padding: 0.85rem 1.25rem; border-radius: 2px;
-      font-weight: 700; font-size: 0.9rem;
+      font-weight: 700; font-size: 0.92rem;
+      letter-spacing: 0.02em;
       transition: transform 0.2s ease, background 0.2s ease;
     }
     .btn:hover { transform: translateY(-2px); }
@@ -361,11 +369,13 @@
     .section h2 {
       margin: 0 0 0.45rem;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic; font-size: clamp(2rem, 5vw, 2.7rem);
+      font-style: italic; font-size: clamp(1.9rem, 4.2vw, 2.45rem);
       font-weight: 600;
+      line-height: 1.1;
     }
     .section .sub {
       margin: 0 0 1.6rem; color: var(--mute); max-width: 36rem; line-height: 1.5;
+      font-size: 0.98rem; font-weight: 400;
     }
 
     .facts {
@@ -380,11 +390,12 @@
     }
     .fact strong {
       display: block;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
+      font-weight: 700;
       letter-spacing: 0.02em;
       margin-bottom: 0.25rem;
     }
-    .fact span { color: var(--mute); font-size: 0.86rem; line-height: 1.35; }
+    .fact span { color: var(--mute); font-size: 0.9rem; line-height: 1.4; }
 
     .place {
       margin-top: 0;
@@ -451,7 +462,7 @@
       gap: 0.85rem;
       align-items: baseline;
       padding: 1rem 1.1rem;
-      font-family: system-ui, sans-serif;
+      font-family: "Syne", system-ui, sans-serif;
     }
     .epoch summary::-webkit-details-marker { display: none; }
     .epoch-range {
@@ -511,13 +522,14 @@
       background: linear-gradient(180deg, rgba(142,172,194,0.06), transparent 70%);
     }
     .offer h3 {
-      margin: 0 0 0.45rem;
-      font-size: 1rem;
-      letter-spacing: 0.04em;
+      margin: 0 0 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--warm);
     }
-    .offer p { margin: 0; color: var(--mute); font-size: 0.92rem; line-height: 1.45; }
+    .offer p { margin: 0; color: var(--mute); font-size: 0.95rem; line-height: 1.5; font-weight: 400; }
 
     .quote-carousel {
       position: relative;
@@ -545,7 +557,8 @@
       margin: 0 0 0.65rem;
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
-      font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+      font-weight: 400;
+      font-size: clamp(1.18rem, 2.2vw, 1.38rem);
       line-height: 1.45;
       color: var(--paper);
     }
@@ -697,14 +710,19 @@
         object-position: center 58%;
       }
       .topnav {
-        margin-bottom: 2.25rem;
-        width: min(34rem, calc(100% - min(52vw, 560px) + 3rem));
+        margin-bottom: 2.1rem;
+        width: min(40rem, calc(100% - min(48vw, 520px) + 2rem));
         max-width: 100%;
+        align-items: baseline;
+        font-size: 0.76rem;
+        letter-spacing: 0.09em;
       }
       .topnav div {
         justify-content: flex-start;
-        gap: 1rem;
-        flex: 1;
+        gap: 0.95rem;
+        flex: 1 1 auto;
+        flex-wrap: nowrap;
+        min-width: 0;
       }
     }
     @media (max-width: 640px) {
@@ -759,12 +777,13 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 0.55rem;
-        margin-bottom: 1.35rem;
-        font-size: 0.68rem;
-        letter-spacing: 0.05em;
+        margin-bottom: 1.2rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
         width: 100%;
         max-width: none;
       }
+      .topnav b { font-size: 0.82rem; letter-spacing: 0.08em; }
       .topnav div {
         width: 100%;
         flex: none;
@@ -781,8 +800,10 @@
         flex: 0 0 auto;
         white-space: nowrap;
       }
-      @media (max-width: 340px) {
-        .topnav { font-size: 0.62rem; letter-spacing: 0.04em; }
+      h1 { font-size: clamp(2.65rem, 11vw, 3.15rem); }
+      .quote { font-size: 1.32rem; }
+      @media (max-width: 360px) {
+        .topnav { font-size: 0.66rem; letter-spacing: 0.03em; }
       }
       .facts, .offers { grid-template-columns: 1fr; }
     }
