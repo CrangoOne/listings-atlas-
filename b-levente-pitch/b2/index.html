@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Levente Bertalan — Personal Training · Wien</title>
+  <title>Levente B. — Segmente A · Rhythmus (Vorschlag)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,14 +18,42 @@
       --line: rgba(142, 172, 194, 0.28);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; overflow-x: clip; }
+    html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 5.5rem; }
     body { margin: 0; background: var(--bg); color: var(--paper); font-family: "Syne", system-ui, sans-serif; overflow-x: clip; }
     a { color: inherit; text-decoration: none; }
+
+    .demo-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+      display: flex; flex-direction: column; align-items: stretch; gap: 0.45rem;
+      padding: 0.55rem 0.85rem;
+      padding-top: calc(0.55rem + env(safe-area-inset-top, 0px));
+      background: rgba(7, 9, 14, 0.94);
+      border-bottom: 1px solid color-mix(in srgb, var(--demo-accent) 45%, transparent);
+      backdrop-filter: blur(10px);
+      font-size: 0.75rem;
+      font-family: "Syne", system-ui, sans-serif;
+    }
+    .demo-bar-label { line-height: 1.3; color: rgba(242,239,232,0.85); }
+    .demo-bar-label strong { color: var(--demo-accent); font-weight: 600; }
+    .demo-bar-links { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .demo-bar-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 2rem; min-height: 2rem; padding: 0.3rem 0.65rem;
+      border: 1px solid rgba(238,243,247,0.28); border-radius: 999px; line-height: 1; white-space: nowrap;
+    }
+    .demo-bar-links a:hover,
+    .demo-bar-links a[aria-current="page"] { border-color: var(--demo-accent); color: var(--demo-accent); }
+    @media (min-width: 720px) {
+      .demo-bar {
+        flex-direction: row; align-items: center; justify-content: space-between;
+        gap: 0.75rem; padding: 0.55rem 1rem;
+      }
+    }
 
     .hero {
       position: relative;
       min-height: 100svh;
-      padding-top: env(safe-area-inset-top, 0px);
+      padding-top: calc(3.4rem + env(safe-area-inset-top, 0px));
       overflow: hidden;
       display: grid;
       align-content: end;
@@ -354,25 +382,43 @@
       width: min(1100px, calc(100% - 2rem));
       max-width: 100%;
       margin: 0 auto;
-      padding: 3.25rem 0 0.5rem;
+      padding: 2.85rem 0 2.6rem;
+      border-top: 1px solid var(--line);
     }
-    #facts {
-      padding-top: 1.15rem;
-      padding-bottom: 0;
-    }
-    #angebot {
-      padding-top: 1.25rem;
-    }
-    #ort {
-      padding-top: 1.5rem;
+    #facts,
+    #angebot,
+    #ort,
+    #stimmen,
+    #close {
+      padding-top: 2.85rem;
+      padding-bottom: 2.6rem;
     }
     .section h2 {
-      margin: 0 0 0.45rem;
+      margin: 0 0 1.15rem;
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic; font-size: clamp(1.9rem, 4.2vw, 2.45rem);
       font-weight: 600;
       line-height: 1.1;
     }
+    .photo-pick {
+      position: relative; z-index: 5;
+      width: min(1100px, calc(100% - 2rem));
+      margin: 0 auto 0.85rem;
+      display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;
+      font-family: "Syne", system-ui, sans-serif; font-size: 0.72rem; color: var(--mute);
+    }
+    .photo-pick span { margin-right: 0.2rem; }
+    .photo-pick button {
+      appearance: none;
+      border: 1px solid rgba(238,243,247,0.28);
+      background: rgba(7,9,14,0.55);
+      color: var(--paper);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font: inherit;
+      cursor: pointer;
+    }
+    .photo-pick button[aria-pressed="true"] { border-color: var(--steel); color: var(--steel); }
     .section .sub {
       margin: 0 0 1.6rem; color: var(--mute); max-width: 36rem; line-height: 1.5;
       font-size: 0.98rem; font-weight: 400;
@@ -668,13 +714,11 @@
     .quote-dots button[aria-current="true"] { background: var(--warm); width: 1.1rem; }
 
     .close {
-      margin: 3rem auto 0;
-      padding: 2.5rem 0 3.5rem;
-      width: min(1100px, calc(100% - 2rem));
-      border-top: 1px solid var(--line);
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
+      display: flex; flex-wrap: wrap; gap: 1.25rem 2rem;
       justify-content: space-between; align-items: end;
     }
+    .close-main { flex: 1 1 16rem; max-width: 36rem; }
+    .close h2 { margin-bottom: 0.65rem; }
     .close p { margin: 0 0 0.4rem; color: var(--mute); max-width: 34rem; line-height: 1.45; }
     .close p a { color: var(--steel); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(142, 172, 194, 0.45); }
     .close p a:hover { text-decoration-color: var(--steel); }
@@ -728,10 +772,11 @@
     @media (max-width: 640px) {
       .hero {
         min-height: auto;
-        padding-top: env(safe-area-inset-top, 0px);
+        padding-top: calc(5.6rem + env(safe-area-inset-top, 0px));
         display: flex;
         flex-direction: column;
       }
+      .photo-pick { order: 1; margin-bottom: 0.5rem; }
       .media {
         position: relative;
         inset: auto;
@@ -771,8 +816,14 @@
         padding: 1rem 0 0.35rem;
         background: var(--bg);
       }
-      #facts { padding-top: 0.45rem; padding-bottom: 0; }
-      #angebot { padding-top: 1rem; }
+      #facts,
+      #angebot,
+      #ort,
+      #stimmen,
+      #close {
+        padding-top: 2.35rem;
+        padding-bottom: 2.1rem;
+      }
       .topnav {
         flex-direction: column;
         align-items: flex-start;
@@ -817,6 +868,15 @@
   </style>
 </head>
 <body>
+  <div class="demo-bar">
+    <div class="demo-bar-label"><strong>A · Rhythmus</strong> — einheitliche Abstände, Linien, Ort-Titel, Close als Segment</div>
+    <nav class="demo-bar-links" aria-label="Segment-Vorschlag wechseln">
+      <a href="./" aria-current="page">A · Rhythmus</a>
+      <a href="../c/">B · Bänder</a>
+      <a href="../d/">C · Neuordnung</a>
+    </nav>
+  </div>
+
   <header class="hero">
     <div class="media" id="hero-media" data-shot="pads" data-start="studio" data-hero-index="0">
       <div class="hero-rail" data-hero-carousel>
@@ -872,15 +932,21 @@
       <div class="wash" aria-hidden="true"></div>
     </div>
 
+    <div class="photo-pick" aria-label="Startbild wählen">
+      <span>Startbild:</span>
+      <button type="button" data-start="studio" aria-pressed="true">Studio Kick</button>
+      <button type="button" data-start="times" aria-pressed="false">Times Square</button>
+    </div>
+
     <div class="frame">
       <nav class="topnav" aria-label="Hauptnavigation">
         <b>Levente B.</b>
         <div>
           <a href="#facts">Qualifikationen</a>
-          <a href="../bio/">Bio</a>
-          <a href="../aufnahmen/">Aufnahmen</a>
+          <a href="../bio/?demo=a">Bio</a>
+          <a href="../aufnahmen/?demo=a">Aufnahmen</a>
           <a href="#stimmen">Stimmen</a>
-          <a href="../news/">News</a>
+          <a href="../news/?demo=a">News</a>
         </div>
       </nav>
       <h1>Levente Bertalan</h1>
@@ -930,7 +996,8 @@
     </div>
   </section>
 
-  <section class="section" id="ort" aria-label="Trainingsort">
+  <section class="section" id="ort" aria-labelledby="ort-title">
+    <h2 id="ort-title">Trainingsort</h2>
     <div class="place">
       <div class="place-intro">
         <p class="weg-note">
@@ -1000,9 +1067,10 @@
     </div>
   </section>
 
-  <div class="close">
-    <div>
-      <p>Erste Stunde: kennenlernen, Ziel klären, schon praktisch&nbsp;arbeiten.</p>
+  <section class="section close" id="close" aria-labelledby="close-title">
+    <div class="close-main">
+      <h2 id="close-title">Erste Stunde</h2>
+      <p>Kennenlernen, Ziel klären, schon praktisch&nbsp;arbeiten.</p>
       <p>
         <a href="mailto:trainwith@b-levente.at">trainwith@b-levente.at</a>
         ·
@@ -1011,9 +1079,9 @@
     </div>
     <div class="links">
       <a class="btn btn-main" href="mailto:trainwith@b-levente.at?subject=Personal%20Training%20Anfrage">Anfragen</a>
-      <a class="btn btn-ghost" href="../news/">Instagram News</a>
+      <a class="btn btn-ghost" href="../news/?demo=a">Instagram News</a>
     </div>
-  </div>
+  </section>
 
   <footer>
     Levente Bertalan · Wien ·
