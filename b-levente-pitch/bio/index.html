@@ -111,6 +111,32 @@
       .summary { grid-template-columns: 1fr; }
       .year { grid-template-columns: 1fr; gap: 0.35rem; }
     }
+
+    /* P1 · Phone-UX (demo=2): decade collapse */
+    html[data-demo="2"] .decade {
+      border: 1px solid var(--line);
+      background: rgba(238, 243, 247, 0.02);
+      margin: 0 0 0.65rem;
+    }
+    html[data-demo="2"] .decade > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    html[data-demo="2"] .decade > summary::-webkit-details-marker { display: none; }
+    html[data-demo="2"] .decade > summary span {
+      color: var(--mute);
+      font-weight: 500;
+      font-size: 0.82rem;
+    }
+    html[data-demo="2"] .decade .year:first-child { border-top: 1px solid rgba(142, 172, 194, 0.18); }
+    html[data-demo="2"] .decade .year { padding-left: 1rem; padding-right: 1rem; }
   </style>
 </head>
 <body>
@@ -301,9 +327,44 @@
   </main>
 
   <script>
+    const params = new URLSearchParams(location.search);
+    const demo = params.get("demo") === "2" ? "2" : "1";
+    document.documentElement.dataset.demo = demo;
     const back = document.getElementById("back-home");
-    back.href = "../b2/";
+    back.href = demo === "2" ? "../c/" : "../b2/";
     back.textContent = "← Zurück zur Homepage";
+
+    if (demo === "2") {
+      const timeline = document.querySelector(".timeline");
+      const years = [...timeline.querySelectorAll(".year")];
+      const groups = new Map();
+      years.forEach((el) => {
+        const label = (el.querySelector("time")?.textContent || "").trim();
+        const num = parseInt(label, 10);
+        let key = "Frühe Jahre";
+        if (!Number.isNaN(num)) {
+          const decade = Math.floor(num / 10) * 10;
+          key = `${decade}er`;
+        } else if (/früh/i.test(label)) {
+          key = "Frühe Jahre";
+        }
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(el);
+      });
+      timeline.innerHTML = "";
+      let first = true;
+      for (const [key, items] of groups) {
+        const details = document.createElement("details");
+        details.className = "decade";
+        if (first || key === "2020er") details.open = true;
+        first = false;
+        const summary = document.createElement("summary");
+        summary.innerHTML = `${key}<span>${items.length} Einträge</span>`;
+        details.appendChild(summary);
+        items.forEach((item) => details.appendChild(item));
+        timeline.appendChild(details);
+      }
+    }
   </script>
 </body>
 </html>
