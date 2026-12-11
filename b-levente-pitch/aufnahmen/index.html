@@ -88,6 +88,23 @@
     .years button[aria-pressed="true"],
     .years button:hover { border-color: var(--accent); color: var(--accent); }
 
+    /* P1 · Phone-UX (demo=2): swipeable year chips with edge fade */
+    html[data-demo="2"] .years {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 0.5rem;
+      padding-bottom: 1.1rem;
+      mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 1.4rem), transparent 100%);
+    }
+    html[data-demo="2"] .years::-webkit-scrollbar { display: none; }
+    html[data-demo="2"] .years button {
+      flex: 0 0 auto;
+      min-height: 2.35rem;
+      padding: 0.45rem 0.95rem;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -216,10 +233,13 @@
   </div>
 
   <script>
-    document.documentElement.dataset.demo = "b2";
-    document.getElementById("home-link").href = "../b2/";
-    document.getElementById("bio-link").href = "../bio/";
-    document.getElementById("news-link").href = "../news/";
+    const params = new URLSearchParams(location.search);
+    const demo = params.get("demo") === "2" ? "2" : "1";
+    document.documentElement.dataset.demo = demo;
+    const homeBase = demo === "2" ? "../c/" : "../b2/";
+    document.getElementById("home-link").href = homeBase;
+    document.getElementById("bio-link").href = `../bio/?demo=${demo}`;
+    document.getElementById("news-link").href = `../news/?demo=${demo}`;
 
     const grid = document.getElementById("grid");
     const yearsEl = document.getElementById("years");
