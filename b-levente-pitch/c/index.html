@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Levente B. — Segmente B · Bänder (Vorschlag)</title>
+  <title>Levente Bertalan — Personal Training · Wien</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -714,21 +714,57 @@
     .quote-dots button[aria-current="true"] { background: var(--warm); width: 1.1rem; }
 
 
-    /* Segment B: full-bleed chapter bands */
-    .band {
-      width: 100%;
-      max-width: none;
-      margin: 0;
-      padding: 0;
-      border-top: 1px solid var(--line);
-      background: rgba(238, 243, 247, 0.055);
+    /* P1 · Phone-UX */
+    .offer-cta {
+      margin: 0.85rem 0 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
-    .band > .section {
-      border-top: 0;
-      margin: 0 auto;
+    .offer-cta a {
+      color: var(--steel);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(142, 172, 194, 0.45);
     }
-    .band-soft {
-      background: linear-gradient(180deg, rgba(142,172,194,0.1), rgba(238,243,247,0.045) 50%, rgba(238,243,247,0.03));
+    .offer-cta a:hover { text-decoration-color: var(--steel); color: var(--warm); }
+    .sticky-cta {
+      display: none;
+    }
+    @media (max-width: 640px) {
+      .sticky-cta {
+        display: flex;
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 35;
+        gap: 0.55rem;
+        padding: 0.65rem 0.85rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+        background: rgba(7, 9, 14, 0.94);
+        border-top: 1px solid var(--line);
+        backdrop-filter: blur(10px);
+      }
+      .sticky-cta a {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
+        border-radius: 2px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        letter-spacing: 0.02em;
+      }
+      .sticky-cta .btn-main { background: var(--warm); color: #1a120e; }
+      .sticky-cta .btn-ghost { border: 1px solid rgba(238,243,247,0.4); }
+      body { padding-bottom: calc(4.4rem + env(safe-area-inset-bottom, 0px)); }
+      .topnav { font-size: 0.76rem; letter-spacing: 0.035em; }
+      .topnav a {
+        min-height: 2.55rem;
+        padding: 0.45rem 0.1rem;
+      }
+      @media (max-width: 360px) {
+        .topnav { font-size: 0.7rem; }
+      }
     }
 
     .close {
@@ -887,11 +923,10 @@
 </head>
 <body>
   <div class="demo-bar">
-    <div class="demo-bar-label"><strong>B · Bänder</strong> — wie A, plus helle Kapitel-Flächen für Angebot &amp; Stimmen</div>
-    <nav class="demo-bar-links" aria-label="Segment-Vorschlag wechseln">
-      <a href="../b2/">A · Rhythmus</a>
-      <a href="./" aria-current="page">B · Bänder</a>
-      <a href="../d/">C · Neuordnung</a>
+    <div class="demo-bar-label"><strong>2 · Phone-UX</strong> — sticky CTA, größere Taps, Angebot-Anfragen, Maps-Route, Bio/Aufnahmen-Feinschliff</div>
+    <nav class="demo-bar-links" aria-label="Vorschlag wechseln">
+      <a href="../b2/">1 · Basis</a>
+      <a href="./" aria-current="page">2 · Phone-UX</a>
     </nav>
   </div>
 
@@ -950,8 +985,8 @@
       <div class="wash" aria-hidden="true"></div>
     </div>
 
-    <div class="photo-pick" aria-label="Startbild wählen">
-      <span>Startbild:</span>
+    <div class="photo-pick" aria-label="Stadtbild wählen">
+      <span>Stadtbild:</span>
       <button type="button" data-start="studio" aria-pressed="true">Studio Kick</button>
       <button type="button" data-start="times" aria-pressed="false">Times Square</button>
     </div>
@@ -961,10 +996,10 @@
         <b>Levente B.</b>
         <div>
           <a href="#facts">Qualifikationen</a>
-          <a href="../bio/?demo=b">Bio</a>
-          <a href="../aufnahmen/?demo=b">Aufnahmen</a>
+          <a href="../bio/?demo=2">Bio</a>
+          <a href="../aufnahmen/?demo=2">Aufnahmen</a>
           <a href="#stimmen">Stimmen</a>
-          <a href="../news/?demo=b">News</a>
+          <a href="../news/?demo=2">News</a>
         </div>
       </nav>
       <h1>Levente Bertalan</h1>
@@ -996,25 +1031,26 @@
     </p>
   </section>
 
-  <div class="band band-soft" id="angebot-band">
   <section class="section" id="angebot" aria-labelledby="offer-title">
     <h2 id="offer-title">Drei Wege zum Training</h2>
     <div class="offers">
       <article class="offer">
         <h3>Personal Training</h3>
         <p>Maßgeschneidert zu flexiblen Zeiten. Fitness, Kampfsport, Rehabilitation &amp; Prävention — an dich angepasst.</p>
+        <p class="offer-cta"><a href="mailto:trainwith@b-levente.at?subject=Personal%20Training%20Anfrage">Anfragen →</a></p>
       </article>
       <article class="offer">
         <h3>Training Plus</h3>
         <p>Planung, gezielte Einheiten und Begleitung bis Wettkampf. Auch online, wenn du nicht vor Ort bist.</p>
+        <p class="offer-cta"><a href="mailto:trainwith@b-levente.at?subject=Training%20Plus%20Anfrage">Anfragen →</a></p>
       </article>
       <article class="offer">
         <h3>Workshops</h3>
         <p>Theorie und Praxis in kurzen Blöcken — ideal zum Einstieg oder für gezielte Themen.</p>
+        <p class="offer-cta"><a href="mailto:trainwith@b-levente.at?subject=Workshop%20Anfrage">Anfragen →</a></p>
       </article>
     </div>
   </section>
-  </div>
 
   <section class="section" id="ort" aria-labelledby="ort-title">
     <h2 id="ort-title">Trainingsort</h2>
@@ -1034,11 +1070,10 @@
           allowfullscreen
         ></iframe>
       </div>
-      <a class="place-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Team+TAE-KIBO+M%C3%BCnzgasse+3+1030+Wien" target="_blank" rel="noopener">In Google Maps öffnen →</a>
+      <a class="place-maps" href="https://www.google.com/maps/dir/?api=1&amp;destination=M%C3%BCnzgasse+3,+1030+Wien" target="_blank" rel="noopener">Route in Google Maps →</a>
     </div>
   </section>
 
-  <div class="band" id="stimmen-band">
   <section class="section" id="stimmen" aria-labelledby="quotes-title">
     <h2 id="quotes-title">Stimmen aus dem Training</h2>
     <div class="quote-carousel" data-carousel>
@@ -1087,7 +1122,6 @@
       </div>
     </div>
   </section>
-  </div>
 
   <section class="section close" id="close" aria-labelledby="close-title">
     <div class="close-main">
@@ -1101,10 +1135,15 @@
     </div>
     <div class="links">
       <a class="btn btn-main" href="mailto:trainwith@b-levente.at?subject=Personal%20Training%20Anfrage">Anfragen</a>
-      <a class="btn btn-ghost" href="../news/?demo=b">Instagram News</a>
+      <a class="btn btn-ghost" href="../news/?demo=2">Instagram News</a>
     </div>
   </section>
 
+
+  <nav class="sticky-cta" aria-label="Schnellkontakt">
+    <a class="btn-main" href="mailto:trainwith@b-levente.at?subject=Personal%20Training%20Anfrage">Anfragen</a>
+    <a class="btn-ghost" href="https://wa.me/436763282477" target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
   <footer>
     Levente Bertalan · Wien ·
     <a href="https://tae-kibo.at/" target="_blank" rel="noopener">tae-kibo.at</a>
