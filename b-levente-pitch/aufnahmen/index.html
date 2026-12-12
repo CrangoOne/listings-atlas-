@@ -233,13 +233,10 @@
   </div>
 
   <script>
-    const params = new URLSearchParams(location.search);
-    const demo = params.get("demo") === "2" ? "2" : "1";
-    document.documentElement.dataset.demo = demo;
-    const homeBase = demo === "2" ? "../c/" : "../b2/";
-    document.getElementById("home-link").href = homeBase;
-    document.getElementById("bio-link").href = `../bio/?demo=${demo}`;
-    document.getElementById("news-link").href = `../news/?demo=${demo}`;
+    document.documentElement.dataset.demo = "b2";
+    document.getElementById("home-link").href = "../b2/";
+    document.getElementById("bio-link").href = "../bio/";
+    document.getElementById("news-link").href = "../news/";
 
     const grid = document.getElementById("grid");
     const yearsEl = document.getElementById("years");
