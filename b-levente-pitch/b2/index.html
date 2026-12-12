@@ -18,42 +18,14 @@
       --line: rgba(142, 172, 194, 0.28);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 5.5rem; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body { margin: 0; background: var(--bg); color: var(--paper); font-family: "Syne", system-ui, sans-serif; overflow-x: clip; }
     a { color: inherit; text-decoration: none; }
-
-    .demo-bar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
-      display: flex; flex-direction: column; align-items: stretch; gap: 0.45rem;
-      padding: 0.55rem 0.85rem;
-      padding-top: calc(0.55rem + env(safe-area-inset-top, 0px));
-      background: rgba(7, 9, 14, 0.94);
-      border-bottom: 1px solid color-mix(in srgb, var(--demo-accent) 45%, transparent);
-      backdrop-filter: blur(10px);
-      font-size: 0.75rem;
-      font-family: "Syne", system-ui, sans-serif;
-    }
-    .demo-bar-label { line-height: 1.3; color: rgba(242,239,232,0.85); }
-    .demo-bar-label strong { color: var(--demo-accent); font-weight: 600; }
-    .demo-bar-links { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
-    .demo-bar-links a {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 2rem; min-height: 2rem; padding: 0.3rem 0.65rem;
-      border: 1px solid rgba(238,243,247,0.28); border-radius: 999px; line-height: 1; white-space: nowrap;
-    }
-    .demo-bar-links a:hover,
-    .demo-bar-links a[aria-current="page"] { border-color: var(--demo-accent); color: var(--demo-accent); }
-    @media (min-width: 720px) {
-      .demo-bar {
-        flex-direction: row; align-items: center; justify-content: space-between;
-        gap: 0.75rem; padding: 0.55rem 1rem;
-      }
-    }
 
     .hero {
       position: relative;
       min-height: 100svh;
-      padding-top: calc(3.4rem + env(safe-area-inset-top, 0px));
+      padding-top: env(safe-area-inset-top, 0px);
       overflow: hidden;
       display: grid;
       align-content: end;
@@ -309,7 +281,7 @@
       z-index: 2;
     }
     /* Neutral wash on B&W studio still */
-    .media[data-start="studio"][data-hero-index="0"] .wash {
+    .media[data-hero-index="0"] .wash {
       background:
         linear-gradient(90deg, rgba(7,9,14,0.97) 0%, rgba(7,9,14,0.78) 38%, rgba(7,9,14,0.22) 68%, rgba(7,9,14,0.4) 100%),
         linear-gradient(180deg, rgba(7,9,14,0.18) 0%, transparent 35%, rgba(7,9,14,0.9) 100%);
@@ -400,25 +372,6 @@
       font-weight: 600;
       line-height: 1.1;
     }
-    .photo-pick {
-      position: relative; z-index: 5;
-      width: min(1100px, calc(100% - 2rem));
-      margin: 0 auto 0.85rem;
-      display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;
-      font-family: "Syne", system-ui, sans-serif; font-size: 0.72rem; color: var(--mute);
-    }
-    .photo-pick span { margin-right: 0.2rem; }
-    .photo-pick button {
-      appearance: none;
-      border: 1px solid rgba(238,243,247,0.28);
-      background: rgba(7,9,14,0.55);
-      color: var(--paper);
-      border-radius: 999px;
-      padding: 0.35rem 0.75rem;
-      font: inherit;
-      cursor: pointer;
-    }
-    .photo-pick button[aria-pressed="true"] { border-color: var(--steel); color: var(--steel); }
     .section .sub {
       margin: 0 0 1.6rem; color: var(--mute); max-width: 36rem; line-height: 1.5;
       font-size: 0.98rem; font-weight: 400;
@@ -764,11 +717,10 @@
     @media (max-width: 640px) {
       .hero {
         min-height: auto;
-        padding-top: calc(5.6rem + env(safe-area-inset-top, 0px));
+        padding-top: env(safe-area-inset-top, 0px);
         display: flex;
         flex-direction: column;
       }
-      .photo-pick { order: 1; margin-bottom: 0.5rem; }
       .media {
         position: relative;
         inset: auto;
@@ -860,16 +812,8 @@
   </style>
 </head>
 <body>
-  <div class="demo-bar">
-    <div class="demo-bar-label"><strong>1 · Basis</strong> — Segment-Rhythmus A · Studio/Times-Stadtbild · Zahlen &amp; Pferdinand bleiben</div>
-    <nav class="demo-bar-links" aria-label="Vorschlag wechseln">
-      <a href="./" aria-current="page">1 · Basis</a>
-      <a href="../c/">2 · Phone-UX</a>
-    </nav>
-  </div>
-
   <header class="hero">
-    <div class="media" id="hero-media" data-shot="pads" data-start="studio" data-hero-index="0">
+    <div class="media" id="hero-media" data-shot="pads" data-hero-index="0">
       <div class="hero-rail" data-hero-carousel>
         <div class="hero-viewport" id="hero-viewport">
           <div class="hero-track" id="hero-track">
@@ -909,6 +853,18 @@
                 </span>
               </button>
             </div>
+            <div class="hero-slide is-photo" data-slide="times">
+              <img
+                class="hero-still is-times"
+                src="../assets/hero-times-square.jpg"
+                alt="Levente Bertalan — Kick in Times Square"
+                width="1080"
+                height="1920"
+                decoding="async"
+                loading="lazy"
+                draggable="false"
+              />
+            </div>
           </div>
         </div>
         <button type="button" class="hero-hint" id="hero-hint" aria-label="Zum Pads-Reel">
@@ -923,21 +879,15 @@
       <div class="wash" aria-hidden="true"></div>
     </div>
 
-    <div class="photo-pick" aria-label="Stadtbild wählen">
-      <span>Stadtbild:</span>
-      <button type="button" data-start="studio" aria-pressed="true">Studio Kick</button>
-      <button type="button" data-start="times" aria-pressed="false">Times Square</button>
-    </div>
-
     <div class="frame">
       <nav class="topnav" aria-label="Hauptnavigation">
         <b>Levente B.</b>
         <div>
           <a href="#facts">Qualifikationen</a>
-          <a href="../bio/?demo=1">Bio</a>
-          <a href="../aufnahmen/?demo=1">Aufnahmen</a>
+          <a href="../bio/">Bio</a>
+          <a href="../aufnahmen/">Aufnahmen</a>
           <a href="#stimmen">Stimmen</a>
-          <a href="../news/?demo=1">News</a>
+          <a href="../news/">News</a>
         </div>
       </nav>
       <h1>Levente Bertalan</h1>
@@ -1069,7 +1019,7 @@
     </div>
     <div class="links">
       <a class="btn btn-main" href="mailto:trainwith@b-levente.at?subject=Personal%20Training%20Anfrage">Anfragen</a>
-      <a class="btn btn-ghost" href="../news/?demo=1">Instagram News</a>
+      <a class="btn btn-ghost" href="../news/">Instagram News</a>
     </div>
   </section>
 
@@ -1081,7 +1031,6 @@
     const media = document.getElementById("hero-media");
     const video = document.getElementById("hero-video");
     const videoSlide = media.querySelector(".hero-slide.is-video");
-    const still = document.getElementById("hero-still");
     const playBtn = document.getElementById("pads-play");
     const track = document.getElementById("hero-track");
     const viewport = document.getElementById("hero-viewport");
@@ -1089,15 +1038,15 @@
     const heroHint = document.getElementById("hero-hint");
     const heroHintLabel = heroHint.querySelector(".hero-hint-label");
     const heroHintIcon = heroHint.querySelector(".hero-hint-icon svg path");
-    const startButtons = [...document.querySelectorAll(".photo-pick button[data-start]")];
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const slideCount = 2;
+    const slideCount = 3;
+    const slideLabels = ["Studio Kick", "Pads-Reel", "Times Square"];
     let heroIndex = 0;
     let dragX = null;
     let dragDx = 0;
     let cueUsed = false;
     const PLAY_PATH = "M8 5.5v13l11-6.5z";
-    const BACK_PATH = "M15.5 5.5v13L4.5 12z";
+    const NEXT_PATH = "M8 5.5v13l11-6.5z";
 
     function quietHeroCue() {
       if (cueUsed) return;
@@ -1105,40 +1054,12 @@
       media.classList.add("is-cue-quiet");
     }
 
-    const stillAssets = {
-      studio: {
-        src: "../assets/hero-kick.png",
-        alt: "Levente Bertalan — Kick vor schwarzem Hintergrund",
-        className: "hero-still is-studio",
-      },
-      times: {
-        src: "../assets/hero-times-square.jpg",
-        alt: "Levente Bertalan — Kick in Times Square",
-        className: "hero-still is-times",
-      },
-    };
-
-    function syncStartButtons(start) {
-      startButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.start === start)));
-    }
-
-    function setStart(start, { keepIndex = false } = {}) {
-      const next = start === "times" ? "times" : "studio";
-      const asset = stillAssets[next];
-      media.dataset.start = next;
-      still.src = asset.src;
-      still.alt = asset.alt;
-      still.className = asset.className;
-      syncStartButtons(next);
-      goHero(keepIndex ? heroIndex : 0, true);
-    }
-
     function renderDots() {
       dotsWrap.innerHTML = "";
       for (let i = 0; i < slideCount; i += 1) {
         const b = document.createElement("button");
         b.type = "button";
-        b.setAttribute("aria-label", i === 0 ? "Foto anzeigen" : "Pads-Reel anzeigen");
+        b.setAttribute("aria-label", `${slideLabels[i]} anzeigen`);
         b.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -1150,11 +1071,11 @@
     }
 
     function syncHeroHint() {
-      const onReel = heroIndex === 1;
-      heroHint.classList.toggle("is-back", onReel);
-      heroHintLabel.textContent = onReel ? "Foto" : "Pads-Reel";
-      heroHint.setAttribute("aria-label", onReel ? "Zum Foto" : "Zum Pads-Reel");
-      if (heroHintIcon) heroHintIcon.setAttribute("d", onReel ? BACK_PATH : PLAY_PATH);
+      const next = (heroIndex + 1) % slideCount;
+      heroHint.classList.toggle("is-back", heroIndex === slideCount - 1);
+      heroHintLabel.textContent = slideLabels[next];
+      heroHint.setAttribute("aria-label", `Zu ${slideLabels[next]}`);
+      if (heroHintIcon) heroHintIcon.setAttribute("d", NEXT_PATH);
     }
 
     function resetVideoWaiting() {
@@ -1198,10 +1119,6 @@
       }
     }
 
-    startButtons.forEach((btn) => {
-      btn.addEventListener("click", () => setStart(btn.dataset.start));
-    });
-
     playBtn.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -1211,7 +1128,7 @@
     heroHint.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
-      goHero(heroIndex === 0 ? 1 : 0);
+      goHero((heroIndex + 1) % slideCount);
       quietHeroCue();
     });
 
@@ -1238,10 +1155,11 @@
       const clicked = Math.abs(dragDx) < 8;
       let next = heroIndex;
       if (clicked) {
-        next = heroIndex === 0 ? 1 : 0;
+        next = (heroIndex + 1) % slideCount;
       } else {
         if (dragDx <= -threshold) next += 1;
         if (dragDx >= threshold) next -= 1;
+        next = Math.max(0, Math.min(slideCount - 1, next));
       }
       const changed = next !== heroIndex;
       dragX = null;
@@ -1257,8 +1175,7 @@
     viewport.style.cursor = "pointer";
 
     renderDots();
-    const startParam = new URLSearchParams(location.search).get("start");
-    setStart(startParam === "times" ? "times" : "studio");
+    goHero(0, true);
 
     (function initQuoteCarousel() {
       const root = document.querySelector("[data-carousel]");
