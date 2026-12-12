@@ -327,44 +327,9 @@
   </main>
 
   <script>
-    const params = new URLSearchParams(location.search);
-    const demo = params.get("demo") === "2" ? "2" : "1";
-    document.documentElement.dataset.demo = demo;
     const back = document.getElementById("back-home");
-    back.href = demo === "2" ? "../c/" : "../b2/";
+    back.href = "../b2/";
     back.textContent = "← Zurück zur Homepage";
-
-    if (demo === "2") {
-      const timeline = document.querySelector(".timeline");
-      const years = [...timeline.querySelectorAll(".year")];
-      const groups = new Map();
-      years.forEach((el) => {
-        const label = (el.querySelector("time")?.textContent || "").trim();
-        const num = parseInt(label, 10);
-        let key = "Frühe Jahre";
-        if (!Number.isNaN(num)) {
-          const decade = Math.floor(num / 10) * 10;
-          key = `${decade}er`;
-        } else if (/früh/i.test(label)) {
-          key = "Frühe Jahre";
-        }
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push(el);
-      });
-      timeline.innerHTML = "";
-      let first = true;
-      for (const [key, items] of groups) {
-        const details = document.createElement("details");
-        details.className = "decade";
-        if (first || key === "2020er") details.open = true;
-        first = false;
-        const summary = document.createElement("summary");
-        summary.innerHTML = `${key}<span>${items.length} Einträge</span>`;
-        details.appendChild(summary);
-        items.forEach((item) => details.appendChild(item));
-        timeline.appendChild(details);
-      }
-    }
   </script>
 </body>
 </html>
