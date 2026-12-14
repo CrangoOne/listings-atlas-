@@ -163,10 +163,12 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 			if (!response.ok) {
 				return Promise.reject(new Error(`Failed loading file '${file}'`));
 			}
-			const tr = getTrackedResponse(response, tracker[file]);
 			if (raw) {
-				return Promise.resolve(tr);
+				tracker[file].loaded = tracker[file].total || 0;
+				tracker[file].done = true;
+				return Promise.resolve(response);
 			}
+			const tr = getTrackedResponse(response, tracker[file]);
 			return tr.arrayBuffer();
 		});
 	}
@@ -543,14 +545,48 @@ const InternalConfig = function (initConfig) { // eslint-disable-line no-unused-
 				function done(result) {
 					onSuccess(result['instance'], result['module']);
 				}
-				if (typeof (WebAssembly.instantiateStreaming) !== 'undefined') {
-					WebAssembly.instantiateStreaming(Promise.resolve(r), imports).then(done);
-				} else {
-					r.arrayBuffer().then(function (buffer) {
-						WebAssembly.instantiate(buffer, imports).then(done);
+				function showStartError(err) {
+					console.error(err);
+					const notice = document.getElementById('status-notice');
+					const label = document.getElementById('status-label');
+					const progress = document.getElementById('status-progress');
+					const text = (err && err.message) ? err.message : String(err);
+					if (label) {
+						label.textContent = 'The engine did not start';
+					}
+					if (progress) {
+						progress.style.display = 'none';
+					}
+					if (notice) {
+						notice.style.display = 'block';
+						notice.textContent = text;
+					}
+				}
+				function compileBuffer(buffer) {
+					WebAssembly.instantiate(buffer, imports).then(done).catch(showStartError);
+				}
+				function fromBuffer(response) {
+					response.arrayBuffer().then(compileBuffer).catch(function (err) {
+						console.error(err);
+						fetch('index.wasm').then(function (retry) {
+							if (!retry.ok) {
+								throw new Error("Failed loading file 'index.wasm'.");
+							}
+							return retry.arrayBuffer();
+						}).then(compileBuffer).catch(showStartError);
 					});
 				}
+				const wasmResponse = r;
 				r = null;
+				if (wasmResponse && typeof (WebAssembly.instantiateStreaming) !== 'undefined') {
+					const backup = wasmResponse.clone();
+					WebAssembly.instantiateStreaming(Promise.resolve(wasmResponse), imports).then(done).catch(function (err) {
+						console.error(err);
+						fromBuffer(backup);
+					});
+				} else if (wasmResponse) {
+					fromBuffer(wasmResponse);
+				}
 				return {};
 			},
 			'locateFile': function (path) {
@@ -727,9 +763,9 @@ const Engine = (function () {
 										Engine.unload();
 									}
 									resolve();
-								});
-							});
-						});
+								}, reject);
+							}, reject);
+						}, reject);
 					});
 				}
 				preloader.setProgressFunc(this.config.onProgress);
