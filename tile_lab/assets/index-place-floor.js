@@ -32,7 +32,7 @@ const we = 1,
         object: "Objects",
         item: "On top"
     },
-    xe={"floor":{"layer":"floor","atlas":"periodic","period":4,"note":"Honey-oak wood floor. Seamless: atlas cell = (x mod 4, y mod 4). Place it to fill a missing cell. Erase stays locked."},"floor_stone":{"layer":"floor","tileset":"floor_stone","atlas":"periodic","period":4,"note":"Warm flagstone floor. Same seamless period as wood. Place it to fill a missing cell. Erase stays locked."},"floor_stone_large":{"layer":"floor","tileset":"floor_stone_large","atlas":"periodic","period":4,"note":"Floor-stone family: larger irregular flagstones (same painted palette as floor_stone)."},"floor_stone_cobble":{"layer":"floor","tileset":"floor_stone_cobble","atlas":"periodic","period":4,"note":"Floor-stone family: smaller cobble pavers (same painted palette as floor_stone)."},"floor_stone_worn":{"layer":"floor","tileset":"floor_stone_worn","atlas":"periodic","period":4,"note":"Floor-stone family: worn / chipped flagstones (same painted palette as floor_stone)."},"floor_stone_fix_a":{"layer":"floor","tileset":"floor_stone_fix_a","atlas":"periodic","period":4,"note":"Keeper seam fix A: stock seamless then edge-biased mortar re-darken (floor only)."},"floor_stone_fix_b":{"layer":"floor","tileset":"floor_stone_fix_b","atlas":"periodic","period":4,"note":"Keeper seam fix B: stock seamless then stronger global + edge joints (floor only)."},"floor_stone_fix_c":{"layer":"floor","tileset":"floor_stone_fix_c","atlas":"periodic","period":4,"note":"Keeper seam fix C: roll joint to seam, seamless, then re-darken (floor only)."},"floor_wood_b":{"layer":"floor","tileset":"floor_wood_b","atlas":"periodic","period":4,"note":"Honey-oak wood floor variant B. Same seamless period as wood A. Place it to fill a missing cell."},"floor_earthen_stone":{"layer":"floor","tileset":"floor_earthen_stone","atlas":"periodic","period":4,"note":"Tavern basement packed dirt floor (color-matched to chunky cellar mud-brick keeper #07). Same seamless period as other floors. Place it to fill a missing cell."},"floor_earthen_wood":{"layer":"floor","tileset":"floor_earthen_wood","atlas":"periodic","period":4,"note":"Earthen biome timber floor. Same seamless period as other floors. Place it to fill a missing cell."},"floor_earthen_umber":{"layer":"floor","tileset":"floor_earthen_umber","atlas":"periodic","period":4,"note":"Common-room umber timber floorboards (keeper #1). Same seamless period as other floors. Place it to fill a missing cell."},"floor_earthen_ashlar":{"layer":"floor","tileset":"floor_earthen_ashlar","atlas":"periodic","period":4,"note":"Common-room pale ashlar floor (keeper #3). Same seamless period as other floors. Place it to fill a missing cell."},"floor_earthen_brick":{"layer":"floor","tileset":"floor_earthen_brick","atlas":"periodic","period":4,"note":"Common-room brick herringbone floor (keeper #5). Same seamless period as other floors. Place it to fill a missing cell."},"floor_earthen_pine":{"layer":"floor","tileset":"floor_earthen_pine","atlas":"periodic","period":4,"note":"Common-room wide pine floorboards (keeper #6). Same seamless period as other floors. Place it to fill a missing cell."},"floor_proposal_a":{"layer":"floor","tileset":"floor_pa","atlas":"periodic","period":4,"note":"Sprite AI honey-oak floorboards (flat lighting, no frame). Seamless. Place it to fill a missing cell. Erase stays locked."},"carpet_round":{"layer":"carpet","atlas":[0,0]},"carpet_rect":{"layer":"carpet","atlas":[1,0]},"wall":{"layer":"wall","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Honey-oak timber wall. Facing = which room side the wall stands on. Atlas columns ne/nw/se/sw map to front-left/front-right/back-left/back-right. Tip corners: place both meeting facings on the same tip cell (e.g. back-left + back-right on [-3,-3]); one cell may hold multiple wall edges. Use front-left to close or divide along y = max (south)."},"wall_window":{"layer":"wall","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]}},"wall_door":{"layer":"wall","tileset":"wall_door","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Timber wall with a closed oak door. Straight facings only (no corner L)."},"wall_stone":{"layer":"wall","tileset":"wall_stone","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Basement mud-brick stone wall (unpaired). Same facings and slab thickness as timber."},"wall_stone_window":{"layer":"wall","tileset":"wall_stone","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Basement stone wall with a small barred window."},"wall_stone_comfy":{"layer":"wall","tileset":"wall_stone_comfy","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Comfy pair1 stone wall (floor-phase paired, 16 cols). Pair with floor_stone."},"wall_stone_large":{"layer":"wall","tileset":"wall_stone_large","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Floor-stone family wall paired to floor_stone_large."},"wall_stone_large_window":{"layer":"wall","tileset":"wall_stone_large","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Floor-stone family large wall with barred window."},"wall_stone_cobble":{"layer":"wall","tileset":"wall_stone_cobble","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Floor-stone family wall paired to floor_stone_cobble."},"wall_stone_cobble_window":{"layer":"wall","tileset":"wall_stone_cobble","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Floor-stone family cobble wall with barred window."},"wall_stone_worn":{"layer":"wall","tileset":"wall_stone_worn","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Floor-stone family wall paired to floor_stone_worn."},"wall_stone_worn_window":{"layer":"wall","tileset":"wall_stone_worn","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Floor-stone family worn wall with barred window."},"wall_stone_comfy_window":{"layer":"wall","tileset":"wall_stone_comfy","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Comfy pair1 stone wall with a small barred window."},"wall_ashlar":{"layer":"wall","tileset":"wall_ashlar","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Fine cool ashlar courses (unpaired, no floor climb). Pair with floor_stone."},"wall_ashlar_window":{"layer":"wall","tileset":"wall_ashlar","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Fine ashlar wall with a small barred window."},"wall_paired":{"layer":"wall","tileset":"wall_paired","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Floor-phase paired timber wall (16 cols). Soft-skirt join to the wood floor."},"wall_paired_window":{"layer":"wall","tileset":"wall_paired","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Paired timber wall with a small barred window."},"wall_corner_back":{"layer":"wall","atlas":[4,0],"note":"Outer-tip L se_sw (E-S-W foot, rises to N). Back tip [-3,-3] N."},"wall_corner_front":{"layer":"wall","atlas":[4,0],"note":"Same se_sw L as back: foot on outer S tip. Front tip [3,3]."},"wall_corner_left":{"layer":"wall","atlas":[5,0],"note":"Outer-tip L sw_nw (S-W-N foot). Left tip [-3,3] W."},"wall_corner_right":{"layer":"wall","atlas":[6,0],"note":"Outer-tip L ne_se (N-E-S foot). Right tip [3,-3] E."},"wall_stone_corner_back":{"layer":"wall","tileset":"wall_stone","atlas":[4,0],"note":"Stone se_sw L. Back tip [-3,-3]."},"wall_stone_corner_front":{"layer":"wall","tileset":"wall_stone","atlas":[4,0],"note":"Stone se_sw L. Front tip [3,3]."},"wall_stone_corner_left":{"layer":"wall","tileset":"wall_stone","atlas":[5,0],"note":"Stone sw_nw L. Left tip [-3,3]."},"wall_stone_corner_right":{"layer":"wall","tileset":"wall_stone","atlas":[6,0],"note":"Stone ne_se L. Right tip [3,-3]."},"wall_proposal_a":{"layer":"wall","tileset":"wall_pa","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Proposal A timber wall paired to the Sprite AI floor_pa albedo. Same facings as timber."},"wall_proposal_a_window":{"layer":"wall","tileset":"wall_pa","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Proposal A timber wall with a small barred window."},"wall_earthen":{"layer":"wall","tileset":"wall_earthen","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Earthen soft-skirt timber wall. Same facings as tavern timber; atlas also packs corner L columns."},"wall_earthen_window":{"layer":"wall","tileset":"wall_earthen","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Earthen timber wall with a small barred window."},"wall_earthen_corner_back":{"layer":"wall","tileset":"wall_earthen","atlas":[4,0],"note":"Earthen se_sw L. Back tip [-3,-3]."},"wall_earthen_corner_front":{"layer":"wall","tileset":"wall_earthen","atlas":[4,0],"note":"Earthen se_sw L. Front tip [3,3]."},"wall_earthen_corner_left":{"layer":"wall","tileset":"wall_earthen","atlas":[5,0],"note":"Earthen sw_nw L. Left tip [-3,3]."},"wall_earthen_corner_right":{"layer":"wall","tileset":"wall_earthen","atlas":[6,0],"note":"Earthen ne_se L. Right tip [3,-3]."},"wall_earthen_stone":{"layer":"wall","tileset":"wall_earthen_stone","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Basement shipping wall: mud-brick keeper #07 chunky cellar face (tip-safe soft-skirt bake). Same facings as timber; atlas packs corner L columns. Pair with floor_earthen_stone."},"wall_earthen_stone_window":{"layer":"wall","tileset":"wall_earthen_stone","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Earthen stone wall with a small barred window."},"wall_earthen_stone_corner_back":{"layer":"wall","tileset":"wall_earthen_stone","atlas":[4,0],"note":"Earthen stone se_sw L. Back tip [-3,-3]."},"wall_earthen_stone_corner_front":{"layer":"wall","tileset":"wall_earthen_stone","atlas":[4,0],"note":"Earthen stone se_sw L. Front tip [3,3]."},"wall_earthen_stone_corner_left":{"layer":"wall","tileset":"wall_earthen_stone","atlas":[5,0],"note":"Earthen stone sw_nw L. Left tip [-3,3]."},"wall_earthen_stone_corner_right":{"layer":"wall","tileset":"wall_earthen_stone","atlas":[6,0],"note":"Earthen stone ne_se L. Right tip [3,-3]."},"wall_earthen_umber":{"layer":"wall","tileset":"wall_earthen_umber","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Common-room umber timber wall with top beam (keeper #1). Same facings as timber."},"wall_earthen_ashlar":{"layer":"wall","tileset":"wall_earthen_ashlar","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Common-room pale ashlar wall, no timber top cap (keeper #3). Same facings as timber."},"wall_earthen_brick":{"layer":"wall","tileset":"wall_earthen_brick","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Common-room brick + half-timber wall, no timber top cap (keeper #5). Same facings as timber. Tip corners need both facings on the tip cell (no baked corner L in this atlas)."},"wall_earthen_pine":{"layer":"wall","tileset":"wall_earthen_pine","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Common-room fieldstone wall, no timber top cap (keeper #6). Same facings as timber."},"wall_mud_brick_sun_dried_ochre":{"layer":"wall","tileset":"wall_mud_brick_sun_dried_ochre","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Sun-dried ochre mud brick. Plain facings only (no window/corner row). Pair with floor_earthen_stone."},"wall_mud_brick_handmade_irregular":{"layer":"wall","tileset":"wall_mud_brick_handmade_irregular","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Handmade irregular mud brick. Plain facings only. Pair with floor_earthen_stone."},"wall_mud_brick_weathered_wash":{"layer":"wall","tileset":"wall_mud_brick_weathered_wash","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Weathered wash mud brick. Plain facings only. Pair with floor_earthen_stone."},"wall_mud_brick_chunky_cellar":{"layer":"wall","tileset":"wall_mud_brick_chunky_cellar","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Mud-brick keeper #07 chunky cellar (plain atlas, no window/corner row). Same face as wall_earthen_stone. Pair with floor_earthen_stone."},"wall_mud_brick_pale_dusty_clay":{"layer":"wall","tileset":"wall_mud_brick_pale_dusty_clay","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Pale dusty clay mud brick. Plain facings only. Pair with floor_earthen_stone."},"wall_mud_brick_reddish_mud":{"layer":"wall","tileset":"wall_mud_brick_reddish_mud","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Reddish mud brick. Plain facings only. Pair with floor_earthen_stone."},"wall_mud_brick_cool_gray_brown":{"layer":"wall","tileset":"wall_mud_brick_cool_gray_brown","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Cool gray-brown mud brick. Plain facings only. Pair with floor_earthen_stone."},"wall_mud_brick_flat_pixel_clay":{"layer":"wall","tileset":"wall_mud_brick_flat_pixel_clay","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Flat pixel clay mud brick. Plain facings only. Pair with floor_earthen_stone."},"counter_straight":{"layer":"object","tileset":"counter","atlas":[0,0],"art_facing":"front-right"},"counter_end_l":{"layer":"object","tileset":"counter","atlas":[1,0],"art_facing":"front-right"},"counter_end_r":{"layer":"object","tileset":"counter","atlas":[2,0],"art_facing":"front-right"},"counter_corner":{"layer":"object","tileset":"counter","atlas":[3,0],"art_facing":"front-right","note":"Baked L-bar unit. Its flat ends are part of the art, so alignment against the walls is an art task."},"bar_run_x":{"layer":"object","tileset":"counter","atlas":[4,0],"note":"Modular dark bar, runs along x (toward front-right). Arms end exactly on the cell boundary, so a run ending in a wall cell touches the wall."},"bar_run_y":{"layer":"object","tileset":"counter","atlas":[5,0],"note":"Modular dark bar, runs along y (toward front-left)."},"bar_end_x":{"layer":"object","tileset":"counter","atlas":[6,0],"note":"Open arm toward +x so it meets the elbow. The cap is the far end, toward -x (back-left wall)."},"bar_end_y":{"layer":"object","tileset":"counter","atlas":[7,0],"note":"Open arm toward +y so it meets the elbow. The cap is the far end, toward -y (back-right wall)."},"bar_elbow":{"layer":"object","tileset":"counter","atlas":[8,0],"note":"Elbow with arms toward -x and -y; encloses the back corner."},"table_round":{"layer":"object","tileset":"prop","atlas":[0,0],"note":"Wood A \u2014 warm honey round table (tables colored like chairs)."},"table_rect":{"layer":"object","tileset":"prop","atlas":[1,0],"note":"Wood A \u2014 warm honey rect table (tables colored like chairs)."},"chair":{"layer":"object","tileset":"prop","facings":{"front-right":[2,0],"front-left":[3,0],"back-left":[4,0],"back-right":[5,0]},"note":"Wood A \u2014 warm honey chair. Yaw = way a seated person looks. front-right sits on the -x side of a table, front-left on -y, back-left on +x, back-right on +y."},"table_round_b":{"layer":"object","tileset":"prop_wood_b","atlas":[0,0],"note":"Wood B \u2014 cool light-brown round table (chairs colored like table)."},"table_rect_b":{"layer":"object","tileset":"prop_wood_b","atlas":[1,0],"note":"Wood B \u2014 cool light-brown rect table (chairs colored like table)."},"chair_b":{"layer":"object","tileset":"prop_wood_b","facings":{"front-right":[2,0],"front-left":[3,0],"back-left":[4,0],"back-right":[5,0]},"note":"Wood B \u2014 cool light-brown chair (chairs colored like table). Same yaw rules as chair."},"tankard":{"layer":"item","tileset":"prop","atlas":[6,0],"note":"Wooden mug for the On top slot. Place it on a bar or table cell."},"glass":{"layer":"item","tileset":"prop","atlas":[7,0],"note":"Stemmed ale glass for the On top slot. Place it on a bar or table cell."},"barrel":{"layer":"object","tileset":"prop","atlas":[8,0],"note":"Upright oak barrel (refine01 #6, furniture-scale). Single yaw."},"barrel_tap":{"layer":"object","tileset":"prop","atlas":[9,0],"note":"Barrel with bronze tap. Same furniture scale; single yaw."},"barrel_foodkit":{"layer":"object","tileset":"prop","atlas":[10,0],"note":"Food-kit lid barrel (Kenney SE, #6 wood treatment). Single yaw."},"barrel_pair":{"layer":"object","tileset":"prop","atlas":[11,0],"note":"Paired/stacked barrels (Kenney pair). Wider footprint; furniture height."},"shelf_open":{"layer":"object","tileset":"prop","atlas":[12,0],"note":"Freestanding earthen-umber open shelf (Kenney SE + chair wood stain). Floor furniture scale."},"library_empty":{"layer":"object","tileset":"prop","facings":{"front-right":[13,0],"front-left":[14,0],"back-left":[15,0],"back-right":[16,0]},"note":"Floor Kenney library bookcase empty. 4 yaws (E/S/W/N). Open face = facing."},"library_half":{"layer":"object","tileset":"prop","facings":{"front-right":[17,0],"front-left":[18,0],"back-left":[19,0],"back-right":[20,0]},"note":"Floor Kenney library bookcase half-books. 4 yaws (E/S/W/N)."},"library_full":{"layer":"object","tileset":"prop","facings":{"front-right":[21,0],"front-left":[22,0],"back-left":[23,0],"back-right":[24,0]},"note":"Floor Kenney library bookcase full. 4 yaws (E/S/W/N)."},"wall_shelf":{"layer":"object","tileset":"wall_prop","facings":{"back-left":[0,0],"back-right":[1,0]},"note":"Kenney library empty hung on tall wall_prop (legacy wall mount). Prefer floor library_empty / library_half / library_full for room placement."},"wall_torch":{"layer":"object","tileset":"wall_prop","facings":{"back-left":[2,0],"back-right":[3,0]},"note":"Iron-bracket wall torch on wall_prop atlas. Hang height matches timber wall rise. Static flame."},"wall_lamp":{"layer":"object","tileset":"wall_prop","facings":{"back-left":[4,0],"back-right":[5,0]},"note":"Hanging iron lantern on wall_prop atlas. Facing = wall side. Static glow only."}},_e= {
+    xe={"floor":{"layer":"floor","atlas":"periodic","period":4,"note":"Honey-oak wood floor. Seamless: atlas cell = (x mod 4, y mod 4). Place it to fill a missing cell. Erase stays locked."},"floor_stone":{"layer":"floor","tileset":"floor_stone","atlas":"periodic","period":4,"note":"Warm flagstone floor. Same seamless period as wood. Place it to fill a missing cell. Erase stays locked."},"floor_stone_large":{"layer":"floor","tileset":"floor_stone_large","atlas":"periodic","period":4,"note":"Floor-stone family: larger irregular flagstones (same painted palette as floor_stone)."},"floor_stone_cobble":{"layer":"floor","tileset":"floor_stone_cobble","atlas":"periodic","period":4,"note":"Floor-stone family: smaller cobble pavers (same painted palette as floor_stone)."},"floor_stone_worn":{"layer":"floor","tileset":"floor_stone_worn","atlas":"periodic","period":4,"note":"Floor-stone family: worn / chipped flagstones (same painted palette as floor_stone)."},"floor_stone_fix_a":{"layer":"floor","tileset":"floor_stone_fix_a","atlas":"periodic","period":4,"note":"Keeper seam fix A: stock seamless then edge-biased mortar re-darken (floor only)."},"floor_stone_fix_b":{"layer":"floor","tileset":"floor_stone_fix_b","atlas":"periodic","period":4,"note":"Keeper seam fix B: stock seamless then stronger global + edge joints (floor only)."},"floor_stone_fix_c":{"layer":"floor","tileset":"floor_stone_fix_c","atlas":"periodic","period":4,"note":"Keeper seam fix C: roll joint to seam, seamless, then re-darken (floor only)."},"floor_wood_b":{"layer":"floor","tileset":"floor_wood_b","atlas":"periodic","period":4,"note":"Honey-oak wood floor variant B. Same seamless period as wood A. Place it to fill a missing cell."},"floor_earthen_stone":{"layer":"floor","tileset":"floor_earthen_stone","atlas":"periodic","period":4,"note":"Tavern basement packed dirt floor (color-matched to chunky cellar mud-brick keeper #07). Same seamless period as other floors. Place it to fill a missing cell."},"floor_earthen_wood":{"layer":"floor","tileset":"floor_earthen_wood","atlas":"periodic","period":4,"note":"Earthen biome timber floor. Same seamless period as other floors. Place it to fill a missing cell."},"floor_earthen_umber":{"layer":"floor","tileset":"floor_earthen_umber","atlas":"periodic","period":4,"note":"Common-room umber timber floorboards (keeper #1). Same seamless period as other floors. Place it to fill a missing cell."},"floor_earthen_ashlar":{"layer":"floor","tileset":"floor_earthen_ashlar","atlas":"periodic","period":4,"note":"Common-room pale ashlar floor (keeper #3). Same seamless period as other floors. Place it to fill a missing cell."},"floor_earthen_brick":{"layer":"floor","tileset":"floor_earthen_brick","atlas":"periodic","period":4,"note":"Common-room brick herringbone floor (keeper #5). Same seamless period as other floors. Place it to fill a missing cell."},"floor_earthen_pine":{"layer":"floor","tileset":"floor_earthen_pine","atlas":"periodic","period":4,"note":"Common-room wide pine floorboards (keeper #6). Same seamless period as other floors. Place it to fill a missing cell."},"floor_proposal_a":{"layer":"floor","tileset":"floor_pa","atlas":"periodic","period":4,"note":"Sprite AI honey-oak floorboards (flat lighting, no frame). Seamless. Place it to fill a missing cell. Erase stays locked."},"carpet_round":{"layer":"carpet","atlas":[0,0]},"carpet_rect":{"layer":"carpet","atlas":[1,0]},"wall":{"layer":"wall","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Honey-oak timber wall. Facing = which room side the wall stands on. Atlas columns ne/nw/se/sw map to front-left/front-right/back-left/back-right. Tip corners: place both meeting facings on the same tip cell (e.g. back-left + back-right on [-3,-3]); one cell may hold multiple wall edges. Use front-left to close or divide along y = max (south)."},"wall_window":{"layer":"wall","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]}},"wall_door":{"layer":"wall","tileset":"wall_door","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Timber wall with a closed oak door. Straight facings only (no corner L)."},"wall_stone":{"layer":"wall","tileset":"wall_stone","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Basement mud-brick stone wall (unpaired). Same facings and slab thickness as timber."},"wall_stone_window":{"layer":"wall","tileset":"wall_stone","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Basement stone wall with a small barred window."},"wall_stone_comfy":{"layer":"wall","tileset":"wall_stone_comfy","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Comfy pair1 stone wall (floor-phase paired, 16 cols). Pair with floor_stone."},"wall_stone_large":{"layer":"wall","tileset":"wall_stone_large","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Floor-stone family wall paired to floor_stone_large."},"wall_stone_large_window":{"layer":"wall","tileset":"wall_stone_large","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Floor-stone family large wall with barred window."},"wall_stone_cobble":{"layer":"wall","tileset":"wall_stone_cobble","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Floor-stone family wall paired to floor_stone_cobble."},"wall_stone_cobble_window":{"layer":"wall","tileset":"wall_stone_cobble","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Floor-stone family cobble wall with barred window."},"wall_stone_worn":{"layer":"wall","tileset":"wall_stone_worn","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Floor-stone family wall paired to floor_stone_worn."},"wall_stone_worn_window":{"layer":"wall","tileset":"wall_stone_worn","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Floor-stone family worn wall with barred window."},"wall_stone_comfy_window":{"layer":"wall","tileset":"wall_stone_comfy","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Comfy pair1 stone wall with a small barred window."},"wall_ashlar":{"layer":"wall","tileset":"wall_ashlar","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Fine cool ashlar courses (unpaired, no floor climb). Pair with floor_stone."},"wall_ashlar_window":{"layer":"wall","tileset":"wall_ashlar","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Fine ashlar wall with a small barred window."},"wall_paired":{"layer":"wall","tileset":"wall_paired","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Floor-phase paired timber wall (16 cols). Soft-skirt join to the wood floor."},"wall_paired_window":{"layer":"wall","tileset":"wall_paired","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Paired timber wall with a small barred window."},"wall_corner_back":{"layer":"wall","atlas":[4,0],"note":"Outer-tip L se_sw (E-S-W foot, rises to N). Back tip [-3,-3] N."},"wall_corner_front":{"layer":"wall","atlas":[4,0],"note":"Same se_sw L as back: foot on outer S tip. Front tip [3,3]."},"wall_corner_left":{"layer":"wall","atlas":[5,0],"note":"Outer-tip L sw_nw (S-W-N foot). Left tip [-3,3] W."},"wall_corner_right":{"layer":"wall","atlas":[6,0],"note":"Outer-tip L ne_se (N-E-S foot). Right tip [3,-3] E."},"wall_stone_corner_back":{"layer":"wall","tileset":"wall_stone","atlas":[4,0],"note":"Stone se_sw L. Back tip [-3,-3]."},"wall_stone_corner_front":{"layer":"wall","tileset":"wall_stone","atlas":[4,0],"note":"Stone se_sw L. Front tip [3,3]."},"wall_stone_corner_left":{"layer":"wall","tileset":"wall_stone","atlas":[5,0],"note":"Stone sw_nw L. Left tip [-3,3]."},"wall_stone_corner_right":{"layer":"wall","tileset":"wall_stone","atlas":[6,0],"note":"Stone ne_se L. Right tip [3,-3]."},"wall_proposal_a":{"layer":"wall","tileset":"wall_pa","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Proposal A timber wall paired to the Sprite AI floor_pa albedo. Same facings as timber."},"wall_proposal_a_window":{"layer":"wall","tileset":"wall_pa","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Proposal A timber wall with a small barred window."},"wall_earthen":{"layer":"wall","tileset":"wall_earthen","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Earthen soft-skirt timber wall. Same facings as tavern timber; atlas also packs corner L columns."},"wall_earthen_window":{"layer":"wall","tileset":"wall_earthen","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Earthen timber wall with a small barred window."},"wall_earthen_corner_back":{"layer":"wall","tileset":"wall_earthen","atlas":[4,0],"note":"Earthen se_sw L. Back tip [-3,-3]."},"wall_earthen_corner_front":{"layer":"wall","tileset":"wall_earthen","atlas":[4,0],"note":"Earthen se_sw L. Front tip [3,3]."},"wall_earthen_corner_left":{"layer":"wall","tileset":"wall_earthen","atlas":[5,0],"note":"Earthen sw_nw L. Left tip [-3,3]."},"wall_earthen_corner_right":{"layer":"wall","tileset":"wall_earthen","atlas":[6,0],"note":"Earthen ne_se L. Right tip [3,-3]."},"wall_earthen_stone":{"layer":"wall","tileset":"wall_earthen_stone","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Basement shipping wall: mud-brick keeper #07 chunky cellar face (tip-safe soft-skirt bake). Same facings as timber; atlas packs corner L columns. Pair with floor_earthen_stone."},"wall_earthen_stone_window":{"layer":"wall","tileset":"wall_earthen_stone","facings":{"front-left":[0,1],"front-right":[1,1],"back-left":[2,1],"back-right":[3,1]},"note":"Earthen stone wall with a small barred window."},"wall_earthen_stone_corner_back":{"layer":"wall","tileset":"wall_earthen_stone","atlas":[4,0],"note":"Earthen stone se_sw L. Back tip [-3,-3]."},"wall_earthen_stone_corner_front":{"layer":"wall","tileset":"wall_earthen_stone","atlas":[4,0],"note":"Earthen stone se_sw L. Front tip [3,3]."},"wall_earthen_stone_corner_left":{"layer":"wall","tileset":"wall_earthen_stone","atlas":[5,0],"note":"Earthen stone sw_nw L. Left tip [-3,3]."},"wall_earthen_stone_corner_right":{"layer":"wall","tileset":"wall_earthen_stone","atlas":[6,0],"note":"Earthen stone ne_se L. Right tip [3,-3]."},"wall_earthen_umber":{"layer":"wall","tileset":"wall_earthen_umber","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Common-room umber timber wall with top beam (keeper #1). Same facings as timber."},"wall_earthen_ashlar":{"layer":"wall","tileset":"wall_earthen_ashlar","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Common-room pale ashlar wall, no timber top cap (keeper #3). Same facings as timber."},"wall_earthen_brick":{"layer":"wall","tileset":"wall_earthen_brick","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Common-room brick + half-timber wall, no timber top cap (keeper #5). Same facings as timber. Tip corners need both facings on the tip cell (no baked corner L in this atlas)."},"wall_earthen_pine":{"layer":"wall","tileset":"wall_earthen_pine","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Common-room fieldstone wall, no timber top cap (keeper #6). Same facings as timber."},"wall_mud_brick_sun_dried_ochre":{"layer":"wall","tileset":"wall_mud_brick_sun_dried_ochre","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Sun-dried ochre mud brick. Plain facings only (no window/corner row). Pair with floor_earthen_stone."},"wall_mud_brick_handmade_irregular":{"layer":"wall","tileset":"wall_mud_brick_handmade_irregular","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Handmade irregular mud brick. Plain facings only. Pair with floor_earthen_stone."},"wall_mud_brick_weathered_wash":{"layer":"wall","tileset":"wall_mud_brick_weathered_wash","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Weathered wash mud brick. Plain facings only. Pair with floor_earthen_stone."},"wall_mud_brick_chunky_cellar":{"layer":"wall","tileset":"wall_mud_brick_chunky_cellar","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Mud-brick keeper #07 chunky cellar (plain atlas, no window/corner row). Same face as wall_earthen_stone. Pair with floor_earthen_stone."},"wall_mud_brick_pale_dusty_clay":{"layer":"wall","tileset":"wall_mud_brick_pale_dusty_clay","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Pale dusty clay mud brick. Plain facings only. Pair with floor_earthen_stone."},"wall_mud_brick_reddish_mud":{"layer":"wall","tileset":"wall_mud_brick_reddish_mud","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Reddish mud brick. Plain facings only. Pair with floor_earthen_stone."},"wall_mud_brick_cool_gray_brown":{"layer":"wall","tileset":"wall_mud_brick_cool_gray_brown","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Cool gray-brown mud brick. Plain facings only. Pair with floor_earthen_stone."},"wall_mud_brick_flat_pixel_clay":{"layer":"wall","tileset":"wall_mud_brick_flat_pixel_clay","facings":{"front-left":[0,0],"front-right":[1,0],"back-left":[2,0],"back-right":[3,0]},"note":"Flat pixel clay mud brick. Plain facings only. Pair with floor_earthen_stone."},"counter_straight":{"layer":"object","tileset":"counter","atlas":[0,0],"art_facing":"front-right"},"counter_end_l":{"layer":"object","tileset":"counter","atlas":[1,0],"art_facing":"front-right"},"counter_end_r":{"layer":"object","tileset":"counter","atlas":[2,0],"art_facing":"front-right"},"counter_corner":{"layer":"object","tileset":"counter","atlas":[3,0],"art_facing":"front-right","note":"Baked L-bar unit. Its flat ends are part of the art, so alignment against the walls is an art task."},"bar_run_x":{"layer":"object","tileset":"counter","atlas":[4,0],"note":"Modular dark bar, runs along x (toward front-right). Arms end exactly on the cell boundary, so a run ending in a wall cell touches the wall."},"bar_run_y":{"layer":"object","tileset":"counter","atlas":[5,0],"note":"Modular dark bar, runs along y (toward front-left)."},"bar_end_x":{"layer":"object","tileset":"counter","atlas":[6,0],"note":"Open arm toward +x so it meets the elbow. The cap is the far end, toward -x (back-left wall)."},"bar_end_y":{"layer":"object","tileset":"counter","atlas":[7,0],"note":"Open arm toward +y so it meets the elbow. The cap is the far end, toward -y (back-right wall)."},"bar_elbow":{"layer":"object","tileset":"counter","atlas":[8,0],"note":"Elbow with arms toward -x and -y; encloses the back corner."},"table_round":{"layer":"object","tileset":"prop","atlas":[0,0],"note":"Wood A \u2014 warm honey round table (tables colored like chairs)."},"table_rect":{"layer":"object","tileset":"prop","atlas":[1,0],"note":"Wood A \u2014 warm honey rect table (tables colored like chairs)."},"chair":{"layer":"object","tileset":"prop","facings":{"front-right":[2,0],"front-left":[3,0],"back-left":[4,0],"back-right":[5,0]},"note":"Wood A \u2014 warm honey chair. Yaw = way a seated person looks. front-right sits on the -x side of a table, front-left on -y, back-left on +x, back-right on +y."},"table_round_b":{"layer":"object","tileset":"prop_wood_b","atlas":[0,0],"note":"Wood B \u2014 cool light-brown round table (chairs colored like table)."},"table_rect_b":{"layer":"object","tileset":"prop_wood_b","atlas":[1,0],"note":"Wood B \u2014 cool light-brown rect table (chairs colored like table)."},"chair_b":{"layer":"object","tileset":"prop_wood_b","facings":{"front-right":[2,0],"front-left":[3,0],"back-left":[4,0],"back-right":[5,0]},"note":"Wood B \u2014 cool light-brown chair (chairs colored like table). Same yaw rules as chair."},"tankard":{"layer":"item","tileset":"prop","atlas":[6,0],"note":"Wooden mug for the On top slot. Place it on a bar or table cell."},"glass":{"layer":"item","tileset":"prop","atlas":[7,0],"note":"Stemmed ale glass for the On top slot. Place it on a bar or table cell."},"barrel":{"layer":"object","tileset":"prop","atlas":[8,0],"note":"Upright oak barrel (refine01 #6, furniture-scale). Single yaw."},"barrel_tap":{"layer":"object","tileset":"prop","atlas":[9,0],"note":"Barrel with bronze tap. Same furniture scale; single yaw."},"barrel_foodkit":{"layer":"object","tileset":"prop","atlas":[10,0],"note":"Food-kit lid barrel (Kenney SE, #6 wood treatment). Single yaw."},"barrel_pair":{"layer":"object","tileset":"prop","atlas":[11,0],"note":"Paired/stacked barrels (Kenney pair). Wider footprint; furniture height."},"shelf_open":{"layer":"object","tileset":"prop","atlas":[12,0],"note":"Freestanding earthen-umber open shelf (Kenney SE + chair wood stain). Floor furniture scale."},"library_empty":{"layer":"object","tileset":"prop","facings":{"front-right":[13,0],"front-left":[14,0],"back-left":[15,0],"back-right":[16,0]},"note":"Floor Kenney library bookcase empty. 4 yaws (E/S/W/N). Open face = facing."},"library_half":{"layer":"object","tileset":"prop","facings":{"front-right":[17,0],"front-left":[18,0],"back-left":[19,0],"back-right":[20,0]},"note":"Floor Kenney library bookcase half-books. 4 yaws (E/S/W/N)."},"library_full":{"layer":"object","tileset":"prop","facings":{"front-right":[21,0],"front-left":[22,0],"back-left":[23,0],"back-right":[24,0]},"note":"Floor Kenney library bookcase full. 4 yaws (E/S/W/N)."},"wall_shelf":{"layer":"object","tileset":"wall_prop","facings":{"back-left":[0,0],"back-right":[1,0]},"note":"Kenney library empty hung on tall wall_prop (legacy wall mount). Prefer floor library_empty / library_half / library_full for room placement."},"wall_torch":{"layer":"object","tileset":"wall_prop","facings":{"back-left":[2,0],"back-right":[3,0]},"note":"Banded wood torch on wall_prop atlas. Plate and wraps follow the 2:1 wall, centered, two thirds down the rise. Static flame."},"wall_lamp":{"layer":"object","tileset":"wall_prop","facings":{"back-left":[4,0],"back-right":[5,0]},"note":"Hanging iron lantern on wall_prop atlas. Facing = wall side. Static glow only."}},_e= {
         schema: 1,
         note: ve,
         layers: ke,
@@ -45,10 +45,11 @@ const we = 1,
     },
     // Cache-bust atlases with the same token as the shell scripts. JS-only
     // ?v= bumps do not invalidate PNG caches, so Klaus can keep seeing old walls.
+    // missingPreviews1: phoneDockCompact1 + floor_stone_fix_* wired in F.
     // lazyAtlas2: scene-only boot; palette thumbs fetch only when the folder/set
     // is narrowed (all-pieces used to pull every sheet, including 41 MiB paired
     // walls, and phones died with "Could not load the … atlas.").
-    AV = "lazyAtlas2",
+    AV = "missingPreviews1",
     S = e => `./atlases/${e}.png?v=${AV}`,
     F = {
         floor: {
@@ -81,6 +82,27 @@ const we = 1,
         },
         floor_stone_worn: {
             src: S("floor_stone_worn"),
+            cw: 256,
+            ch: 128,
+            dx: -128,
+            dy: -64
+        },
+        floor_stone_fix_a: {
+            src: S("floor_stone_fix_a"),
+            cw: 256,
+            ch: 128,
+            dx: -128,
+            dy: -64
+        },
+        floor_stone_fix_b: {
+            src: S("floor_stone_fix_b"),
+            cw: 256,
+            ch: 128,
+            dx: -128,
+            dy: -64
+        },
+        floor_stone_fix_c: {
+            src: S("floor_stone_fix_c"),
             cw: 256,
             ch: 128,
             dx: -128,
@@ -853,6 +875,8 @@ const g = _e,
         groupMovePick: !1,
         move: null,
         view: "all",
+        // Objects first; phone dock keeps Place/Erase on screen while the rail
+        // opens. Material sets use a select once Floor/Wall is chosen.
         pieceFolder: "object",
         pieceSet: "all",
         pieceSub: "all",
@@ -944,10 +968,16 @@ const X = () => l.groups.flat(),
             t = catalogBase(l.levelName);
         // Pinned bases from older sessions must still expose bounds or the
         // isometric Cells panel never lays out (and overflow clips it away).
-        return e && e.bounds || !t ? e : Object.assign({}, e, {
+        let base = e && e.bounds || !t ? e : Object.assign({}, e, {
             bounds: t.bounds,
             orientation: e.orientation || t.orientation
-        })
+        });
+        // Picker default: catalog layer locks must not block place / erase /
+        // rotate. Explicit lock ops still apply on top of this unlocked base.
+        if (base && (base.locks || []).length) base = Object.assign({}, base, {
+            locks: []
+        });
+        return base
     },
     I = () => {
         const e = D();
@@ -1875,6 +1905,14 @@ function scrollRowToOn(row, center) {
         : (low <= high ? low : high);
 }
 
+function fillSelect(e, t, n, r) {
+    if (!e) return;
+    e.innerHTML = "";
+    for (const o of t) e.append(new Option(o.label, o.id));
+    e.value = t.some(e => e.id === n) ? n : t[0] && t[0].id || "";
+    e.onchange = () => r(e.value)
+}
+
 function refreshPieceFilters() {
     const e = s("pieceFolderRow");
     if (!e) return;
@@ -1885,24 +1923,42 @@ function refreshPieceFilters() {
         id: e,
         label: layerLabel(e)
     }))], l.pieceFolder, e => {
-        l.pieceFolder = e, "floor" !== e && "wall" !== e && (l.pieceSet = "all"), "object" !== e && (l.pieceSub = "all"), refreshPieceFilters(), ue(), y("all" === e ? "Showing every piece." : "Folder: " + layerLabel(e))
+        l.pieceFolder = e;
+        if ("floor" === e || "wall" === e) {
+            // Narrow to Wood by default so thumbs can load and the grid stays short.
+            "all" === l.pieceSet && (l.pieceSet = "wood");
+        } else l.pieceSet = "all";
+        "object" !== e && (l.pieceSub = "all");
+        refreshPieceFilters(), ue(), y("all" === e ? "Showing every piece." : "Folder: " + layerLabel(e))
     });
-    const t = "all" === l.pieceFolder || "floor" === l.pieceFolder || "wall" === l.pieceFolder,
-        n = s("pieceSetRow");
-    n && (n.hidden = !t, t ? fillChipRow(n, [{
-        id: "all",
-        label: "All sets"
-    }, ...MATERIAL_SETS], l.pieceSet, e => {
-        l.pieceSet = e, refreshPieceFilters(), ue(), y("all" === e ? "All material sets." : "Set: " + (MATERIAL_SETS.find(t => t.id === e) || {}).label)
-    }) : l.pieceSet = "all");
+    const t = "floor" === l.pieceFolder || "wall" === l.pieceFolder,
+        setSel = document.getElementById("pieceSetSel"),
+        n = document.getElementById("pieceSetRow");
+    // Prefer one compact <select> over a tall chip wall of material sets.
+    // Hide the set control on All — mixing every material made a tall wall of thumbs.
+    if (setSel) {
+        setSel.hidden = !t;
+        t ? ("all" === l.pieceSet && (l.pieceSet = "wood"), fillSelect(setSel, MATERIAL_SETS, l.pieceSet, e => {
+            l.pieceSet = e, refreshPieceFilters(), ue(), y("Set: " + ((MATERIAL_SETS.find(t => t.id === e) || {}).label || e))
+        })) : (l.pieceSet = "all", setSel.innerHTML = "")
+    }
+    n && (n.hidden = !0);
     const r = "all" === l.pieceFolder || "object" === l.pieceFolder,
-        o = s("pieceSubRow");
-    o && (o.hidden = !r, r ? fillChipRow(o, [{
-        id: "all",
-        label: "All objects"
-    }, ...OBJECT_SUBS], l.pieceSub, e => {
-        l.pieceSub = e, refreshPieceFilters(), ue(), y("all" === e ? "All objects." : "Group: " + (OBJECT_SUBS.find(t => t.id === e) || {}).label)
-    }) : l.pieceSub = "all")
+        subSel = document.getElementById("pieceSubSel"),
+        o = document.getElementById("pieceSubRow");
+    if (subSel) {
+        // On the phone rail, keep object group as a select when folder is Objects;
+        // hide it for All (Find already spans groups).
+        const showSub = "object" === l.pieceFolder;
+        subSel.hidden = !showSub;
+        showSub ? fillSelect(subSel, [{
+            id: "all",
+            label: "All objects"
+        }, ...OBJECT_SUBS], l.pieceSub, e => {
+            l.pieceSub = e, refreshPieceFilters(), ue(), y("all" === e ? "All objects." : "Group: " + ((OBJECT_SUBS.find(t => t.id === e) || {}).label || e))
+        }) : (l.pieceSub = "all", subSel.innerHTML = "")
+    }
+    o && (o.hidden = !0)
 }
 
 function piecePassesFilters(e, t) {
@@ -1917,59 +1973,34 @@ function piecePassesFilters(e, t) {
 function ue() {
     const e = s("palette");
     e.innerHTML = "";
-    const t = Object.entries(g.pieces).filter(([e, t]) => piecePassesFilters(e, t)),
-        n = [],
-        r = new Map;
-
-    function o(e, t) {
-        if (l.pieceQuery) return t.layer;
-        return "all" === l.pieceFolder ? t.layer : ("floor" === l.pieceFolder || "wall" === l.pieceFolder) && "all" === l.pieceSet ? materialSetOf(e, t) || "other" : "object" === l.pieceFolder && "all" === l.pieceSub ? objectSubOf(e, t) || "other" : ""
-    }
-
-    function a(e) {
-        if (!e) return "";
-        if (g.layers.includes(e)) return layerLabel(e);
-        const t = MATERIAL_SETS.find(t => t.id === e);
-        if (t) return t.label;
-        const n = OBJECT_SUBS.find(t => t.id === e);
-        return n ? n.label : e
-    }
-    for (const [e, l] of t) {
-        const t = o(e, l);
-        r.has(t) || (r.set(t, []), n.push(t)), r.get(t).push([e, l])
-    }
+    // Flat rail: folder + set/sub selects (and Find) replace section headers.
+    const t = Object.entries(g.pieces).filter(([e, t]) => piecePassesFilters(e, t));
     if (!t.length) {
         const t = document.createElement("p");
         t.className = "legend", t.style.gridColumn = "1 / -1", t.textContent = "No pieces in this folder.", e.append(t)
     }
-    for (const t of n) {
-        const n = a(t);
-        if (n) {
-            const t = document.createElement("div");
-            t.className = "palette-section", t.textContent = n, e.append(t)
-        }
-        for (const [n, o] of r.get(t)) {
-            const t = document.createElement("button");
-            t.type = "button", l.piece === n && (t.className = "on");
-            const a = document.createElement("canvas");
-            a.width = 64, a.height = 64;
-            const thumbFacing = (l.piece === n && l.facing && o.facings && o.facings[l.facing]) ? l.facing : void 0;
-            We(a, o, thumbFacing);
-            const c = document.createElement("span");
-            c.textContent = pieceLabel(n), t.title = n, t.append(a, c),             t.addEventListener("click", () => {
-                l.piece = n, l.layer = o.layer, l.mode = "place", T();
-                const ts = o.tileset || o.layer,
-                    strip = CORNER_STRIP[ts],
-                    keys = [ts, strip].filter(key => key && F[key]);
-                Promise.all(keys.map(ensureAtlas)).then(() => {
-                    pe(), G(), ue(), W();
-                    const e = R(l.layer),
-                        floorPiece = "floor" === o.layer,
-                        hasFacings = !!(o.facings && Object.keys(o.facings).length);
-                    y(floorPiece ? "Piece: floor. Tap a cell to paint the floor. Erase stays locked." : hasFacings ? "Piece: " + pieceLabel(n) + " — pick a facing in the submenu, then place." + (e ? " (layer locked)" : "") : "Piece: " + pieceLabel(n) + " on " + layerLabel(l.layer) + (e ? " (layer locked)" : ""), floorPiece ? void 0 : e ? "bad" : void 0)
-                })
-            }), e.append(t)
-        }
+    for (const [n, o] of t) {
+        const btn = document.createElement("button");
+        btn.type = "button", l.piece === n && (btn.className = "on");
+        const a = document.createElement("canvas");
+        a.width = 64, a.height = 64;
+        const thumbFacing = (l.piece === n && l.facing && o.facings && o.facings[l.facing]) ? l.facing : void 0;
+        We(a, o, thumbFacing);
+        const c = document.createElement("span");
+        c.textContent = pieceLabel(n), btn.title = n, btn.append(a, c), btn.addEventListener("click", () => {
+            // Phone dock: picking a thumb arms Place so Select/Place/Erase stay put.
+            l.piece = n, l.layer = o.layer, l.mode = "place", T();
+            const ts = o.tileset || o.layer,
+                strip = CORNER_STRIP[ts],
+                keys = [ts, strip].filter(key => key && F[key]);
+            Promise.all(keys.map(ensureAtlas)).then(() => {
+                pe(), G(), ue(), W();
+                const e = R(l.layer),
+                    floorPiece = "floor" === o.layer,
+                    hasFacings = !!(o.facings && Object.keys(o.facings).length);
+                y(floorPiece ? "Piece: floor. Tap a cell to paint the floor. Erase stays locked." : hasFacings ? "Piece: " + pieceLabel(n) + " — pick a facing in the submenu, then place." + (e ? " (layer locked)" : "") : "Piece: " + pieceLabel(n) + " on " + layerLabel(l.layer) + (e ? " (layer locked)" : ""), floorPiece ? void 0 : e ? "bad" : void 0)
+            })
+        }), e.append(btn)
     }
     scrollRowToOn(e, true);
     he(), W()
@@ -2039,18 +2070,28 @@ function pe() {
 
 function he() {
     const e = s("lockRow");
+    if (!e) return;
     e.innerHTML = "";
-    for (const t of k.locks || []) {
-        const l = document.createElement("button");
-        l.type = "button", l.textContent = "Unlock " + t, l.addEventListener("click", () => {
+    const locks = k.locks || [];
+    // Catalog layer locks are stripped in D(); only explicit lock ops remain.
+    if (!locks.length) return;
+    const all = document.createElement("button");
+    all.type = "button", all.className = "primary", all.textContent = "Unlock all", all.addEventListener("click", () => {
+        const ops = locks.map(t => ({
+            verb: "unlock",
+            target: t
+        }));
+        L(ops) && x("Unlocked everything on this level.")
+    }), e.append(all);
+    for (const t of locks) {
+        const btn = document.createElement("button");
+        btn.type = "button", btn.textContent = "Unlock " + t, btn.addEventListener("click", () => {
             L([{
                 verb: "unlock",
                 target: t
-            }]) && x("Unlocked " + t + ". Locked things were locked on purpose.")
-        }), e.append(l)
+            }]) && x("Unlocked " + t + ".")
+        }), e.append(btn)
     }
-    const t = document.createElement("span");
-    t.className = "legend", t.textContent = (k.locks || []).length ? "Locked layers and objects stay put until unlocked." : "Nothing is locked.", e.append(t)
 }
 
 function Fe() {
@@ -2093,7 +2134,7 @@ function viewButtons() {
         n.type = "button";
         const r = "all" !== t && R(t);
         n.textContent = r ? layerLabel(t) + " locked" : layerLabel(t), l.view === t && (n.className = "on"), n.addEventListener("click", () => {
-            l.view = t, "all" !== t && (l.pieceFolder = t, "floor" !== t && "wall" !== t && (l.pieceSet = "all"), "object" !== t && (l.pieceSub = "all")), viewButtons(), refreshPieceFilters(), ue(), V(), Ie(), ze(), y("all" === t ? "Showing every layer." : "Showing the " + layerLabel(t) + " layer — palette filtered.")
+            l.view = t, "all" !== t && (l.pieceFolder = t, "floor" === t || "wall" === t ? l.pieceSet = "wood" : l.pieceSet = "all", "object" !== t && (l.pieceSub = "all")), viewButtons(), refreshPieceFilters(), ue(), V(), Ie(), ze(), y("all" === t ? "Showing every layer." : "Showing the " + layerLabel(t) + " layer — palette filtered.")
         }), e.append(n)
     }
 }
