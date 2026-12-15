@@ -45,11 +45,11 @@ const we = 1,
     },
     // Cache-bust atlases with the same token as the shell scripts. JS-only
     // ?v= bumps do not invalidate PNG caches, so Klaus can keep seeing old walls.
-    // missingPreviews1: phoneDockCompact1 + floor_stone_fix_* wired in F.
-    // lazyAtlas2: scene-only boot; palette thumbs fetch only when the folder/set
-    // is narrowed (all-pieces used to pull every sheet, including 41 MiB paired
-    // walls, and phones died with "Could not load the … atlas.").
-    AV = "missingPreviews1",
+    // missingPreviews2: floor* thumbs always fetch (Floor/All was blank for
+    // stone family). Keeps phoneDockCompact1 UI + floor_stone_fix_* in F.
+    // lazyAtlas2: scene-only boot; heavy wall sheets still wait for a narrowed
+    // set (paired walls are ~41 MiB and crashed phones on All).
+    AV = "missingPreviews2",
     S = e => `./atlases/${e}.png?v=${AV}`,
     F = {
         floor: {
@@ -1791,6 +1791,9 @@ function paletteMayFetchAtlas(tileset) {
     // The "all pieces" palette used to kick ensureAtlas for every catalog
     // tileset (including 41 MiB paired walls). Only auto-fetch thumbs when
     // the folder/set is narrowed, or for the small core sheets.
+    // Floor atlases are ~0.5 MiB each — always fetch so Floor/All (and the
+    // All-pieces rail) is not empty brown cards for stone/earthen variants.
+    if (tileset && 0 === tileset.indexOf("floor")) return !0;
     const core = {
         floor: 1,
         wall: 1,
@@ -1801,7 +1804,8 @@ function paletteMayFetchAtlas(tileset) {
         wall_corners: 1,
         wall_stone_corners: 1,
         wall_door: 1,
-        wall_stone: 1
+        wall_stone: 1,
+        wall_prop: 1
     };
     if (core[tileset]) return !0;
     if ("all" === l.pieceFolder) return !1;
