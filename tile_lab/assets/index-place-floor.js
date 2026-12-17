@@ -45,11 +45,11 @@ const we = 1,
     },
     // Cache-bust atlases with the same token as the shell scripts. JS-only
     // ?v= bumps do not invalidate PNG caches, so Klaus can keep seeing old walls.
-    // missingPreviews2: floor* thumbs always fetch (Floor/All was blank for
-    // stone family). Keeps phoneDockCompact1 UI + floor_stone_fix_* in F.
+    // missingPreviews3: redeploy of missingPreviews2 stack (floor* always
+    // fetch + phoneDockCompact1 UI + floor_stone_fix_* in F) for Safari.
     // lazyAtlas2: scene-only boot; heavy wall sheets still wait for a narrowed
     // set (paired walls are ~41 MiB and crashed phones on All).
-    AV = "missingPreviews2",
+    AV = "missingPreviews3",
     S = e => `./atlases/${e}.png?v=${AV}`,
     F = {
         floor: {
