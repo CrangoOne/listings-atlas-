@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Keeper Update restored (Quaternius vs Seed 8301)</title>
+<style>
+:root {
+  --bg: #1a1614;
+  --ink: #efe6d8;
+  --muted: #b5a994;
+  --line: #3a322c;
+  --panel: #241f1b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 16px 16px 48px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(1200px 600px at 20% -10%, #2c241c 0%, var(--bg) 55%);
+  color: var(--ink);
+  line-height: 1.4;
+}
+h1 {
+  font-size: 1.35rem;
+  font-weight: 650;
+  margin: 0 0 6px;
+  letter-spacing: 0.01em;
+}
+h2 {
+  font-size: 0.95rem;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.meta {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.notes {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 0 0 18px;
+}
+.notes p { margin: 0 0 8px; }
+.notes p:last-child { margin-bottom: 0; }
+.board {
+  display: grid;
+  gap: 16px;
+}
+figure {
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0 0 10px;
+}
+img, video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0e0c0b;
+}
+figcaption {
+  padding: 8px 12px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+footer {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Keeper Update restored (Quaternius vs Seed 8301)</h1>
+  <p class="meta">slug: keeper-update-quaternius-restore · 2026-12-17 22:01 UTC</p>
+</header>
+<section class="notes"><h2>Notes</h2><p>PR #359/#365 merged into the keeper-fist stack, not main. Restore PR #369 lands sheets + keeper_motion on main. Live pack18.pck still needs Godot export+publish after merge.</p></section>
+<main class="board">
+<figure><img src="compare_idle_main_vs_quaternius_phone.jpg" alt="Left: Seed 8301 still on main/live. Right: Quaternius SIZE A Style B from tip stack." loading="lazy"><figcaption>Left: Seed 8301 still on main/live. Right: Quaternius SIZE A Style B from tip stack.</figcaption></figure><figure><img src="main_preview_phone.jpg" alt="main preview (Seed 8301) — what live play still shows" loading="lazy"><figcaption>main preview (Seed 8301) — what live play still shows</figcaption></figure><figure><img src="tip_preview_phone.jpg" alt="Restored preview (Quaternius)" loading="lazy"><figcaption>Restored preview (Quaternius)</figcaption></figure><figure><img src="quaternius_clips_grid_phone.jpg" alt="Quaternius idle / walk / jog / attack frame samples" loading="lazy"><figcaption>Quaternius idle / walk / jog / attack frame samples</figcaption></figure>
+</main>
+<footer>Tile Lab review board · listings-atlas- Pages</footer>
+</body>
+</html>
