@@ -195,46 +195,61 @@
       font-weight: 600;
     }
 
-    .embed-shell {
+    .post-preview {
       position: relative;
+      display: block;
       border: 1px solid var(--line);
       border-radius: 8px;
       overflow: hidden;
-      background: color-mix(in srgb, var(--bg) 92%, #1a1d24);
-      min-height: 280px;
+      background: #111;
+      aspect-ratio: 4 / 5;
+      max-height: 520px;
     }
-    .embed-shell iframe {
+    .post-preview img {
       display: block;
       width: 100%;
-      height: min(720px, 85vh);
-      border: 0;
-      background: transparent;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      filter: contrast(1.04) saturate(0.92) brightness(0.88);
+      transition: transform 0.35s ease, filter 0.35s ease;
     }
-    .fallback {
+    .post-preview:hover img {
+      transform: scale(1.03);
+      filter: contrast(1.08) saturate(1) brightness(0.92);
+    }
+    .post-preview-veil {
+      position: absolute;
+      inset: 0;
       display: grid;
-      place-items: center;
-      gap: 0.35rem;
-      padding: 2.25rem 1.25rem;
+      place-content: end center;
+      gap: 0.75rem;
+      padding: 1.5rem 1.25rem 1.6rem;
       text-align: center;
-      color: var(--mute);
-      font-family: system-ui, sans-serif;
-      background: color-mix(in srgb, var(--bg) 92%, #1a1d24);
+      background:
+        linear-gradient(180deg, transparent 35%, rgba(7, 9, 14, 0.72) 68%, rgba(7, 9, 14, 0.94) 100%);
     }
-    .fallback p { margin: 0; max-width: 28rem; line-height: 1.45; }
-    .fallback a {
+    .post-preview-veil p {
+      margin: 0;
+      max-width: 26rem;
+      color: var(--paper);
+      line-height: 1.45;
+      font-size: 0.95rem;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+    }
+    .post-preview-cta {
       display: inline-block;
-      margin-top: 0.85rem;
-      padding: 0.75rem 1.1rem;
+      padding: 0.75rem 1.15rem;
       border-radius: 999px;
       background: var(--accent);
       color: var(--accent-text);
       font-weight: 600;
+      font-size: 0.9rem;
     }
-    body:not(.embed-ready):not(.embed-failed) .fallback { display: grid; }
-    body.embed-ready .fallback { display: none; }
-    body.embed-failed .fallback { display: grid; }
-    body.embed-failed iframe,
-    body:not(.embed-ready):not(.embed-failed) iframe { opacity: 0; height: 0; min-height: 0; }
+    @media (min-width: 720px) {
+      .post-preview { aspect-ratio: 16 / 10; max-height: 420px; }
+      .post-preview img { object-position: center 32%; }
+    }
 
     .note {
       margin: 0.85rem 0 0;
@@ -323,12 +338,26 @@
         <h2 id="posts-title">Posts</h2>
         <a href="https://www.instagram.com/levente.bertalan/" target="_blank" rel="noopener">@levente.bertalan ↗</a>
       </div>
-      <div class="embed-shell" role="note">
-        <div class="fallback" style="display:grid">
+      <a
+        class="post-preview"
+        href="https://www.instagram.com/levente.bertalan/"
+        target="_blank"
+        rel="noopener"
+        aria-label="Instagram-Profil von Levente Bertalan öffnen"
+      >
+        <img
+          src="../assets/hero-times-square.jpg"
+          alt="Vorschau: Levente Bertalan — aktueller Instagram-Feed"
+          width="1080"
+          height="1350"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="post-preview-veil">
           <p>Neue Beiträge, Fotos und Updates — im Instagram-Profil.</p>
-          <a href="https://www.instagram.com/levente.bertalan/" target="_blank" rel="noopener">Profil öffnen</a>
+          <span class="post-preview-cta">Profil öffnen</span>
         </div>
-      </div>
+      </a>
     </section>
   </main>
 
